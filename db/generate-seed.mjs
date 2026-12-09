@@ -31,12 +31,12 @@ const lines = [];
 const w = (s = '') => lines.push(s);
 const section = (t) => { w(); w(`-- ── ${t} ${'─'.repeat(Math.max(0, 60 - t.length))}`); };
 
-const NOW = new Date(Date.UTC(2026, 10, 17, 12, 0, 0)); // 17 nov 2026 09:00 UYT
-const BASE_DATE = new Date(Date.UTC(2026, 10, 17));
+const NOW = new Date(Date.UTC(2026, 11, 8, 12, 0, 0)); // 8 dic 2026 09:00 UYT
+const BASE_DATE = new Date(Date.UTC(2026, 11, 8));
 
-// fechas mensuales terminando en nov-2026 (orden; la etiqueta real va en `periodo`)
+// fechas mensuales terminando en dic-2026 (orden; la etiqueta real va en `periodo`)
 const monthDatesEnding = (n) => {
-  const end = 2026 * 12 + 10; // nov-2026
+  const end = 2026 * 12 + 11; // dic-2026
   return Array.from({ length: n }, (_, i) => {
     const idx = end - (n - 1 - i);
     const y = Math.floor(idx / 12);
@@ -68,10 +68,10 @@ const fechasKpi = (k, per) =>
 
 // fechas diarias terminando en BASE_DATE
 const dayDatesEnding = (n) =>
-  Array.from({ length: n }, (_, i) => ymd(new Date(Date.UTC(2026, 10, 17 - (n - 1 - i)))));
+  Array.from({ length: n }, (_, i) => ymd(new Date(Date.UTC(2026, 11, 8 - (n - 1 - i)))));
 
 w('-- AUTO-GENERADO por db/generate-seed.mjs — no editar a mano.');
-w('-- Datos del tablero (snapshot Uruguay 17 nov 2026), idénticos a src/data/mockData.ts.');
+w('-- Datos del tablero (snapshot Uruguay 8 dic 2026), idénticos a src/data/mockData.ts.');
 w('BEGIN;');
 w('SET search_path = public;');
 
@@ -248,7 +248,7 @@ const ubiRows = [];
 {
   const serie = MERCADOS.ubi.series;
   const n = serie.length;
-  const dates = monthDatesEnding(n + 1).slice(0, n); // cierres de mes hasta oct-2026
+  const dates = monthDatesEnding(n + 1).slice(0, n); // cierres de mes hasta nov-2026
   for (let i = 0; i < n; i++) {
     const last = i === n - 1;
     ubiRows.push(`  (${sub('indices_riesgo', 'codigo', 'EMBI')}, ${q(dates[i])}, ${num(serie[i])}, ${q(MERCADOS.ubi.periodos?.[i] ?? null)}, ${last ? num(MERCADOS.ubi.chg) : 'NULL'})`);
@@ -273,7 +273,7 @@ w(MERCADOS.ratings.map((r) =>
 // ── ipc_rubros ─────────────────────────────────────────────────────────
 section('ipc_rubros');
 w('INSERT INTO ipc_rubros (orden, label, valor, asof) VALUES');
-w(ACTIVIDAD.ipcRubros.map((r, i) => `  (${i}, ${q(r.label)}, ${num(r.value)}, ${q('sep-oct 2026')})`).join(',\n') + ';');
+w(ACTIVIDAD.ipcRubros.map((r, i) => `  (${i}, ${q(r.label)}, ${num(r.value)}, ${q('nov 2026')})`).join(',\n') + ';');
 
 // ── pib_sectores ───────────────────────────────────────────────────────
 section('pib_sectores');
@@ -318,6 +318,7 @@ const pm = (modulo, clave, valor, valorTexto = null, unidad = null, asof = null,
 // agro
 pm('agro', 'export_total', AGRO.exportTotalAgro, null, 'USD M', AGRO.asof, AGRO.fuente);
 pm('agro', 'participacion', AGRO.participacionAgro, null, '%');
+if (AGRO.destinosAsof) pm('agro', 'destinos_asof', null, AGRO.destinosAsof);
 pm('agro', 'novillo_precio', AGRO.novilloPrecio, null, 'USD/kg');
 pm('agro', 'novillo_var', AGRO.novilloVar, null, '% i/a');
 pm('agro', 'faena', AGRO.faena, null, 'mil cab.');
@@ -366,6 +367,7 @@ pm('externo', 'balanza_export', E.balanza.exportaciones, null, 'USD M', E.balanz
 pm('externo', 'balanza_import', E.balanza.importaciones, null, 'USD M', E.balanza.periodo, E.balanza.source);
 pm('externo', 'balanza_saldo', E.balanza.saldo, null, 'USD M', E.balanza.periodo, E.balanza.source);
 pm('externo', 'balanza_periodo', null, E.balanza.periodo);
+if (E.destinosAsof) pm('externo', 'destinos_asof', null, E.destinosAsof);
 pm('externo', 'turismo_ingresos', E.turismo.ingresosUsd, null, 'USD M', E.turismo.asof, E.turismo.source, E.turismo.nota);
 pm('externo', 'turismo_visitantes', E.turismo.visitantes, null, 'mil', E.turismo.asof, E.turismo.source);
 pm('externo', 'turismo_saldo', E.turismo.saldoUsd, null, 'USD M', E.turismo.asof, E.turismo.source);
@@ -447,7 +449,7 @@ w(vinRows.join(',\n') + ';');
 section('eventos (calendario 30 días)');
 w('INSERT INTO eventos (fecha, categoria_id, titulo, tono) VALUES');
 w(EVENTOS.map((e) => {
-  const fecha = ymd(new Date(Date.UTC(2026, 10, 17 + e.d)));
+  const fecha = ymd(new Date(Date.UTC(2026, 11, 8 + e.d)));
   return `  (${q(fecha)}, ${sub('categorias_evento', 'nombre', e.tag)}, ${q(e.title)}, ${q(e.tone)})`;
 }).join(',\n') + ';');
 

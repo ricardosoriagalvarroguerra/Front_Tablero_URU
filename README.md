@@ -4,11 +4,14 @@ Dashboard de inteligencia económica sobre Uruguay: un *command center* que
 consolida, en una sola vista, las señales relevantes para decisiones
 financieras, institucionales y de planificación.
 
-Portado de la estética del **Tablero Inteligente BOL / ARG**: densidad informativa
-(Bloomberg), tipografía y jerarquías (Linear), minimalismo (Vercel), calma
-visual (Are.na). Paleta monocromática + un acento ámbar funcional, modo
-claro/oscuro, tipografía Inter + JetBrains Mono. **React 18 + TypeScript + Vite +
-Tailwind CSS + d3**, backend **Fastify + `pg`**, BDR **PostgreSQL** (`uruguay`).
+Diseño **minimalista, tinta sobre papel**: tipografía Archivo, fondo claro u oscuro,
+reglas finas bajo cada título y color **sólo con significado** (azul = favorable,
+naranja = desfavorable). Cada pestaña **cabe en una pantalla sin desplazamiento**
+(≥ 1100 × 600 px): la grilla reparte el alto disponible, los gráficos se dibujan
+al tamaño real de su panel y las listas muestran sólo las filas que entran
+(«+N» indica las ocultas). Debajo de ese tamaño los paneles se apilan.
+**React 18 + TypeScript + Vite + Tailwind CSS + d3**, backend **Fastify + `pg`**,
+BDR **PostgreSQL** (`uruguay`).
 
 > **Regla de oro (igual que BOL/ARG): no inventar datos.** Cada cifra está
 > corroborada contra fuente oficial/primaria (INE, BCU, MEF/UGD, INAC, Uruguay
@@ -16,18 +19,21 @@ Tailwind CSS + d3**, backend **Fastify + `pg`**, BDR **PostgreSQL** (`uruguay`).
 > verificación cruzada de las cifras titulares. Lo no corroborable se marca `s/d`.
 > Ver [`docs/SOURCES.md`](docs/SOURCES.md).
 
-## Coyuntura (snapshot 17-nov-2026)
+## Coyuntura (snapshot 8-dic-2026)
 
 Yamandú Orsi (Frente Amplio) cerca de cumplir dos años de gobierno, con Gabriel Oddone
-en Economía. La economía **se estancó**: el PIB cayó **−0,5% i/a en el 2T** (−0,8% t/t)
-porque la sequía hundió al agro (**−22%**), aunque consumo, construcción e industria
-siguieron creciendo. La inflación subió a **4,87% (oct)**, por encima del centro de la
-meta (4,5%) pero dentro del rango 3–6%, y el BCU respondió con una **suba preventiva a
-6,00%** (8-oct), que mantuvo el 16-nov. El frente débil es **fiscal**: déficit del SPG
-de **−4,7% del PIB** (12m a sep) con la recaudación cayendo (−2,9% real en sep). Lo
-compensan un mercado laboral resistente (desempleo 7,1%), pobreza en mínimo (14,8%),
-**precios récord de la carne** (novillo ≥ US$6/kg) y el **grado inversor ratificado**
-por S&P (BBB+) y Moody's (Baa1) en noviembre. El peso sigue flotando libre (~$40,6).
+en Economía. La **inflación llegó a 5,04% en noviembre** (máximo en ~17 meses), cuarto
+mes sobre el centro de la meta (4,5%) aunque dentro del rango 3–6%, con el **dólar en
+máximos del año** ($41,23 el 4-dic; $41,14 el 7-dic). El BCU mantuvo la TPM en **6,00%**
+(16-nov) y vuelve a decidir el **23-dic**; los operadores esperan 6,25%. La actividad
+sigue débil: PIB **−0,5% i/a en el 2T** por la sequía (agro −22%), IMAE de septiembre
++1,2% i/a por la refinería, y el Gobierno ya reconoce un crecimiento de **~1,3–1,4%**
+en 2026. El **desempleo bajó a 6,5%** (oct), mínimo desde 2014, aunque por menor
+actividad. El déficit del SPG sigue en **−4,7% del PIB** (12m a oct) con intereses en
+alza; la DGI rebotó +5,6% real en octubre. Las exportaciones de noviembre crecieron
+**3%** (ene-nov +1%) con la carne al frente y Brasil de nuevo como primer destino.
+Uruguay colocó su **primer bono en euros desde 2005** (19-nov, 4,75%) y su riesgo país
+(**86 pb**) sigue siendo el menor de la región.
 
 ## Adaptación respecto de los tableros de Bolivia y Argentina
 
@@ -48,25 +54,31 @@ distintivo de su realidad económica:
   por índice de actividad económica (reemplaza el mapa de inflación regional
   manteniendo la identidad visual del mapa).
 
-## Módulos
+## Pestañas
 
-| ID | Pestaña / módulo | Descripción |
-|----|------------------|-------------|
-| A | Indicadores macro | Tira de 15 KPIs (IPC i/a y m/m, PIB, TPM, expectativas, dólar, reservas, desempleo, salario real, pobreza, novillo, exportaciones, resultado fiscal, deuda, UBI) + cinta de cotizaciones + modal con serie por período, estadísticas y lectura. |
-| H | **Histórico** | Series anuales 2015 → hoy de 13 indicadores con promedio, mínimo y máximo; línea de tiempo de calificaciones. |
-| R | **Región** | Comparador con 8 países de la región (FMI WEO 2015–2027): ranking por año y trayectoria vs mediana regional y Bolivia (tablero hermano). Se llena con la ingesta del backend. |
-| ! | Alertas | Reglas explícitas sobre los datos vigentes (`src/alertas.ts`, idéntico en el backend): tira en Panorama + contador en el encabezado. |
-| N | Nota ejecutiva | Botón «Nota» (atajo `N`): tesis, KPIs, semáforo, alertas y agenda en una hoja imprimible / PDF. |
-| Z | **Análisis** | Tesis, semáforo macro (8 dimensiones), indicadores derivados calculados en vivo, proyecciones de consenso, escenarios 2027 y mapa de riesgos/catalizadores. |
-| AG | **Agro** | Complejo agroexportador: novillo, faena, destinos y grilla de productos (módulo estrella). |
-| C | Mercados | **Grado inversor**: UBI, bonos USD/UYU/UI, SSLB, ratings de las 4 calificadoras. |
-| AC | Actividad & precios | PIB, industria, salario real, empleo, pobreza, IPC + **mapa departamental de actividad**. |
-| EN | **Energía** | Matriz renovable (eólica/hidro/solar/biomasa), exportación eléctrica, combustibles ANCAP, hidrógeno verde. |
-| EX | Externo & comercio | Balanza (Uruguay XXI), destinos, turismo (sensible a Argentina), IED, deuda, commodities agro. |
-| F$ | Fiscal & monetario | Resultado global/primario, **regla fiscal (3 pilares)**, deuda, recaudación DGI, TPM, reservas, expectativas BCU. |
-| D | Feed prioritario | Noticias reales filtrables, indicador *breaking* y modal de detalle. |
-| E | Calendario | Línea de 30 días con hitos del INE, el BCU (COPOM), Uruguay XXI, INAC, la UGD y feriados. |
-| F | Health-check | Estado, latencia y última actualización de cada fuente. |
+Todas comparten el mismo esqueleto: una fila de indicadores arriba y una grilla de
+paneles debajo. El título de cada gráfico lo amplía (con navegación ← →), cada
+tarjeta de indicador abre su serie, definición y lectura.
+
+| # | Pestaña | Contenido |
+|---|---------|-----------|
+| 1 | Resumen | 15 KPIs con sparkline, lectura del tablero, alertas, semáforo macro, noticias y agenda de 30 días. |
+| 2 | Precios y BCU | IPC i/a vs rango meta, TPM vs inflación, expectativas, IPC mensual, incidencia por rubro, dólar y reservas. |
+| 3 | Actividad | PIB trimestral y por sector, mapa departamental, desempleo, salario real, PIB anual. |
+| 4 | Fiscal | Resultado 12 meses y anual, déficit 2026 según cada fuente, deuda vs ancla, regla fiscal (Ley 20.446). |
+| 5 | Agro | Novillo, exportaciones y precios por producto, destinos y grilla de productos (módulo estrella). |
+| 6 | Externo | Exportaciones mensuales y anuales, destinos, cuenta corriente, competitividad, turismo y precios de exportación. |
+| 7 | Mercados | Riesgo país (EMBI) propio y regional, calificaciones, UBI histórico, rendimiento de bonos y SSLB. |
+| 8 | Energía | Matriz de generación, combustibles, intercambio regional y proyectos. |
+| 9 | Región | Uruguay frente a 8 países (FMI WEO 2015–2027): ranking por año y trayectoria vs mediana y Bolivia. |
+| – | Histórico | Series anuales 2015 → hoy de cada indicador, con promedio. |
+| – | Análisis | Indicadores derivados, proyecciones de consenso (PIB, inflación), escenarios 2027 y riesgos/oportunidades. |
+| 0 | **Biblioteca de gráficos** | Galería de **todos** los gráficos del tablero: búsqueda por texto (sin tildes), filtro por tipo (línea, barras, ranking, escala, mapa) y por tema; cada tarjeta se amplía. |
+
+Los gráficos salen de un único catálogo (`src/charts/catalog.tsx`), de modo que la
+pestaña y la biblioteca muestran exactamente lo mismo. La nota ejecutiva (`N`) arma
+una hoja imprimible con tesis, KPIs, semáforo, alertas y agenda; «Fuentes» (en el
+encabezado) muestra el estado de cada fuente.
 
 ## Arquitectura (full-stack)
 
@@ -87,7 +99,7 @@ npm install && npm run dev                   # :5180
 ```
 
 Si la API no responde, el frontend usa los datos embebidos
-(`src/data/mockData.ts`); el footer indica el origen («BDR en vivo» / «datos
+(`src/data/mockData.ts`); el encabezado indica el origen («BDR en vivo» / «datos
 locales»).
 
 > El **backend** vive en su propio repo (**Back_Tablero_URU**) y la **BDR** se
@@ -105,7 +117,7 @@ locales»).
 
 ## Atajos de teclado
 
-- `/` — enfocar búsqueda · `1–9` — cambiar de módulo · `N` — nota ejecutiva · `D` — modo claro/oscuro · `R` — refrescar · `Esc` — cerrar overlays
+- `/` — buscar gráficos (abre la biblioteca) · `1–9` — cambiar de pestaña · `0` o `B` — biblioteca de gráficos · `N` — nota ejecutiva · `D` — modo claro/oscuro · `R` — refrescar · `←/→` — gráfico anterior/siguiente en la vista ampliada · `Esc` — cerrar
 
 ## Desarrollo
 

@@ -97,6 +97,8 @@ export interface AgroData {
   faenaPeriodo: string;
   /** Destinos del complejo cárnico/agro (para el donut). */
   destinos: DestinoExport[];
+  /** Período de las participaciones por destino (si difiere de `asof`). */
+  destinosAsof?: string;
   asof: string;
   fuente: string;
   /** Descripción de coyuntura del complejo agroexportador. */
@@ -245,6 +247,8 @@ export interface ExternoData {
   };
   /** Exportaciones por destino (donut). */
   destinos: DestinoExport[];
+  /** Período de las participaciones por destino (si difiere de `asof`). */
+  destinosAsof?: string;
   /** Turismo — clave en Uruguay, sensible a la competitividad con Argentina. */
   turismo: {
     ingresosUsd: number | null; // USD millones

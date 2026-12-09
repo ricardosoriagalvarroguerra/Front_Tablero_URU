@@ -1,7 +1,19 @@
 # Diseño, análisis y decisiones · Tablero URU
 
-Estado al **17-nov-2026**. La sección 0 documenta la versión 0.2 (rediseño + capa
-analítica); las secciones 1–6 conservan las decisiones de la adaptación BOL/ARG → URU.
+Estado al **8-dic-2026**. La sección 00 documenta la versión 1.0 (una pantalla por
+pestaña + biblioteca de gráficos); la 0 la versión 0.9 y la 0.b la 0.2 (capa analítica);
+las secciones 1–6 conservan las decisiones de la adaptación BOL/ARG → URU.
+
+## 00. Versión 1.0 — una pantalla por pestaña y biblioteca de gráficos
+
+| Decisión | Detalle |
+|---|---|
+| Sistema de diseño | Tinta sobre papel (claro) o papel sobre tinta (oscuro), Archivo, regla de 1 px bajo cada título de panel, etiquetas en versalitas de 11 px. El color sólo comunica: azul = favorable, naranja = desfavorable; el resto es gris o tinta. Tokens en `src/index.css`. |
+| Sin desplazamiento | Con ventana ≥ 1100 × 600 px la app ocupa `100dvh` y cada pestaña es una grilla (`TabGrid`) con filas en fracciones. Los gráficos (`src/viz/`) miden su panel con `ResizeObserver` y se dibujan al tamaño real; las listas (`FitList`) muestran sólo las filas que caben y un «+N». Por debajo de ese tamaño los paneles se apilan con alto mínimo. |
+| Menos texto | Las lecturas largas pasan a los modales (KPI, gráfico, noticia, nota ejecutiva). En pestaña quedan cifras, gráficos y una línea por punto. |
+| Catálogo único | `src/charts/catalog.tsx` define cada gráfico una vez (título, tema, forma, fuente, fecha, etiquetas de búsqueda y `render`). Las pestañas y la **Biblioteca de gráficos** usan el mismo catálogo. |
+| Biblioteca | Búsqueda sin tildes por título, tema, forma, fuente y etiquetas; filtros por forma y tema; tarjetas con miniatura viva; vista ampliada con ← → entre los gráficos filtrados. La búsqueda del encabezado abre la biblioteca. |
+| Marcas | Un solo eje por gráfico, grilla fina, barras ≤ 24 px con extremo redondeado, líneas de 2 px con punto final y su valor, leyenda sólo con ≥ 2 series, tooltip al pasar el mouse. |
 
 ## 0. Versión 0.9 — «tablero vivo» (coordinada con el Tablero BOL)
 
