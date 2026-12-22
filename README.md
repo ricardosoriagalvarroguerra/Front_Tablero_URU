@@ -42,13 +42,13 @@ estrella **Dólar** (multi-cotización + brecha + bandas). Para Uruguay nada de 
 aplica (no hay brecha cambiaria), así que se reemplazó por lo verdaderamente
 distintivo de su realidad económica:
 
-- **Módulo estrella `Agro`** — el complejo agroexportador (carne/novillo,
+- **Módulo estrella `Agro y energía`** — el complejo agroexportador (carne/novillo,
   celulosa, soja, lácteos, arroz, trigo, madera): precios, exportaciones,
   participación y destinos (China/UE/EE.UU.). Es el motor de divisas del país.
 - **`Mercados` en clave grado inversor** — UBI (riesgo país), bonos globales en
   USD/pesos/UI, el **SSLB** (1er bono soberano del mundo atado a metas
   ambientales) y los ratings BBB de las 4 calificadoras.
-- **Pestaña `Energía`** — la matriz eléctrica **~98% renovable**, exportación de
+- **Energía junto al agro** — la matriz eléctrica **~98% renovable**, exportación de
   excedentes y proyectos de hidrógeno verde (un diferencial global de Uruguay).
 - **Mapa departamental de actividad** — coroplético de los **19 departamentos**
   por índice de actividad económica (reemplaza el mapa de inflación regional
@@ -56,24 +56,24 @@ distintivo de su realidad económica:
 
 ## Pestañas
 
-Todas comparten el mismo esqueleto: una fila de indicadores arriba y una grilla de
-paneles debajo. El título de cada gráfico lo amplía (con navegación ← →), cada
-tarjeta de indicador abre su serie, definición y lectura.
+Todas comparten el mismo esqueleto: una frase con la conclusión, una fila de
+indicadores sin recuadros y una grilla de paneles. El título de cada gráfico lo amplía
+(con navegación ← →) y cada indicador abre su serie, definición y lectura. Los años y
+meses sin dato se dibujan como hueco: nunca se unen puntos que no existen.
 
-| # | Pestaña | Contenido |
+| Tecla | Pestaña | Contenido |
 |---|---------|-----------|
-| 1 | Resumen | 15 KPIs con sparkline, lectura del tablero, alertas, semáforo macro, noticias y agenda de 30 días. |
-| 2 | Precios y BCU | IPC i/a vs rango meta, TPM vs inflación, expectativas, IPC mensual, incidencia por rubro, dólar y reservas. |
-| 3 | Actividad | PIB trimestral y por sector, mapa departamental, desempleo, salario real, PIB anual. |
-| 4 | Fiscal | Resultado 12 meses y anual, déficit 2026 según cada fuente, deuda vs ancla, regla fiscal (Ley 20.446). |
-| 5 | Agro | Novillo, exportaciones y precios por producto, destinos y grilla de productos (módulo estrella). |
-| 6 | Externo | Exportaciones mensuales y anuales, destinos, cuenta corriente, competitividad, turismo y precios de exportación. |
-| 7 | Mercados | Riesgo país (EMBI) propio y regional, calificaciones, UBI histórico, rendimiento de bonos y SSLB. |
-| 8 | Energía | Matriz de generación, combustibles, intercambio regional y proyectos. |
-| 9 | Región | Uruguay frente a 8 países (FMI WEO 2015–2027): ranking por año y trayectoria vs mediana y Bolivia. |
-| – | Histórico | Series anuales 2015 → hoy de cada indicador, con promedio. |
-| – | Análisis | Indicadores derivados, proyecciones de consenso (PIB, inflación), escenarios 2027 y riesgos/oportunidades. |
-| 0 | **Biblioteca de gráficos** | Galería de **todos** los gráficos del tablero: búsqueda por texto (sin tildes), filtro por tipo (línea, barras, ranking, escala, mapa) y por tema; cada tarjeta se amplía. |
+| 1 | Resumen | 7 indicadores, inflación y tasa de política 2015→hoy, PIB anual, semáforo macro, lectura con alertas, noticias y agenda. |
+| 2 | Precios y BCU | Inflación vs rango meta, expectativas, incidencia por rubro, inflación mensual, dólar y reservas. |
+| 3 | Actividad | PIB anual, trimestral y por sector, desempleo, salario real y mapa departamental. |
+| 4 | Fiscal | Resultado y deuda (serie anual y 12 meses), déficit 2026 según cada fuente, regla fiscal, déficit y deuda en la región. |
+| 5 | Externo | Exportaciones anuales y mensuales, destinos, cuenta corriente, competitividad, dólar y precios de exportación. |
+| 6 | Agro y energía | Novillo, productos de exportación, destinos del agro, matriz eléctrica y combustibles. |
+| 7 | Mercados | Riesgo país propio y regional, calificaciones 2015→hoy, rendimiento de bonos y bono atado a metas ambientales. |
+| 8 | Región | Uruguay frente a 8 países (FMI WEO 2015–2027): ranking por año, trayectoria, panorama en mapa de calor y déficit vs deuda. |
+| 9 | Análisis | Hoy frente a su historia (en desvíos estándar), proyecciones por fuente, riesgos y oportunidades, escenarios 2027. |
+| H | Histórico | Series anuales 2015 → hoy de cada indicador, con promedio. |
+| 0 / B | **Biblioteca de gráficos** | Todos los gráficos del tablero: búsqueda por texto (sin tildes), filtro por tipo y por tema; cada tarjeta se amplía. |
 
 Los gráficos salen de un único catálogo (`src/charts/catalog.tsx`), de modo que la
 pestaña y la biblioteca muestran exactamente lo mismo. La nota ejecutiva (`N`) arma

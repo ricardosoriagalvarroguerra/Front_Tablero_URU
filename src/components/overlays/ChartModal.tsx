@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import type { ChartDef, TabId } from '../../charts/catalog';
 
 const TAB_NOMBRE: Record<TabId, string> = {
-  resumen: 'Resumen', precios: 'Precios y BCU', actividad: 'Actividad', fiscal: 'Fiscal', agro: 'Agro', externo: 'Externo',
-  mercados: 'Mercados', energia: 'Energía', region: 'Región', historico: 'Histórico', analisis: 'Análisis', biblioteca: 'Biblioteca',
+  resumen: 'Resumen', precios: 'Precios y BCU', actividad: 'Actividad', fiscal: 'Fiscal', agro: 'Agro y energía', externo: 'Externo',
+  mercados: 'Mercados', region: 'Región', historico: 'Histórico', analisis: 'Análisis', biblioteca: 'Biblioteca',
 };
 
 /** Vista ampliada de un gráfico, con navegación ← → dentro de la selección actual. */

@@ -6,7 +6,7 @@
    Sistema de diseño · «tinta sobre papel»
    Una sola tinta (texto, líneas y marcas), papel de fondo y color SOLO donde
    el dato se mueve: azul = favorable, naranja = desfavorable. Líneas finas,
-   etiquetas pequeñas en mayúscula espaciada, cifras tabulares, Archivo.
+   cifras tabulares, Archivo.
    ───────────────────────────────────────────────────────────────────── */
 :root {
   --bg: #fbfbfa;
@@ -22,6 +22,9 @@
   --up-soft: rgba(42, 120, 214, 0.1);
   --dn-soft: rgba(221, 90, 43, 0.1);
   --band: rgba(22, 22, 22, 0.045);
+  /* identidad de series: tinta, azul y ocre (el naranja queda reservado para «desfavorable») */
+  --c2: #2a78d6;
+  --c3: #b0851a;
   --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --px: clamp(16px, 2.2vw, 32px);
 
@@ -57,6 +60,8 @@
   --up-soft: rgba(75, 147, 234, 0.14);
   --dn-soft: rgba(234, 117, 71, 0.14);
   --band: rgba(241, 241, 240, 0.06);
+  --c2: #4b93ea;
+  --c3: #b98d24;
   color-scheme: dark;
 }
 
@@ -116,6 +121,8 @@ header.top { display: flex; align-items: center; gap: 12px 24px; padding: 12px v
 .panel-h h2 button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .panel-h .meta { font-size: 12px; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .panel-b { flex: 1; min-height: 0; position: relative; padding-top: 10px; }
+.panel-b > .absolute { top: 10px; }
+.panel-b > .absolute.pegado { top: 0; }
 .panel-f { flex: none; font-size: 11.5px; color: var(--fg-3); padding-top: 6px; line-height: 1.35; }
 
 .label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); font-weight: 500; }
@@ -124,19 +131,25 @@ header.top { display: flex; align-items: center; gap: 12px 24px; padding: 12px v
 .t-up { color: var(--up); }
 .t-dn { color: var(--dn); }
 
-/* Tarjeta de indicador (mismo trazo que las tarjetas del sistema) */
-.kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 10px; padding: 8px 11px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); text-align: left; min-width: 0; cursor: pointer; transition: border-color 0.15s; }
-.kpi:hover { border-color: var(--fg-3); }
-.kpi .t { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); white-space: nowrap; overflow: hidden; }
-.kpi .t span:first-child { overflow: hidden; text-overflow: ellipsis; }
-.kpi .t span:last-child { letter-spacing: 0; text-transform: none; }
-.kpi .v { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; }
-.kpi .v small { font-size: 12px; font-weight: 500; color: var(--fg-3); margin-left: 3px; letter-spacing: 0; }
+/* Cifra de indicador: sin caja, separada de la siguiente por una línea fina */
+.kpi { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 10px; padding: 1px 0 1px 16px; border: 0; border-left: 1px solid var(--line); background: none; text-align: left; min-width: 0; cursor: pointer; }
+.kpi .t { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--fg-3); white-space: nowrap; overflow: hidden; }
+.kpi .t span:first-child { overflow: hidden; text-overflow: ellipsis; color: var(--fg-2); }
+.kpi:hover .t span:first-child { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--axis); }
+.kpi .v { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+.kpi .v small { font-size: 12px; font-weight: 400; color: var(--fg-3); margin-left: 4px; letter-spacing: 0; }
 .kpi .s { font-size: 12px; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.kpi.sm { padding: 7px 10px 8px; }
-.kpi.sm .v { font-size: 18px; }
-.kpi-row { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); }
-@media (max-width: 1099px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi.sm .v { font-size: 20px; }
+.kpi-row { display: grid; gap: 14px 16px; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); }
+.kpi-row > .kpi:nth-child(1) { border-left: 0; padding-left: 0; }
+@media (min-width: 1100px) and (max-width: 1340px) { .kpi-row .kpi svg { display: none; } }
+@media (max-width: 1099px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi-row > .kpi:nth-child(odd) { border-left: 0; padding-left: 0; } }
+
+/* Titular de la pestaña: la conclusión primero, en una frase */
+.lead { display: flex; align-items: baseline; gap: 6px 28px; flex-wrap: wrap; }
+.lead h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; max-width: 104ch; }
+.lead p { margin: 0; font-size: 13px; color: var(--fg-2); line-height: 1.45; max-width: 130ch; }
+.read { font-size: 13px; line-height: 1.5; color: var(--fg-2); }
 
 /* Listas con reglas finas */
 .rows { display: flex; flex-direction: column; }

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORIAS, type ChartDef, type Forma } from '../charts/catalog';
+import { CATEGORIAS, FORMAS, type ChartDef, type Forma } from '../charts/catalog';
 
-const FORMAS: Forma[] = ['Línea', 'Barras', 'Ranking', 'Escala', 'Mapa'];
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 

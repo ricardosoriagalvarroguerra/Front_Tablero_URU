@@ -76,6 +76,24 @@ function ColPlot({ labels, values, fmt, tickFmt, color, refs = [], labelMode = '
   }, [labels, values, fmt, tickFmt, refs, w, h]);
   const { y } = g;
   const N = values.length;
+  // El rótulo de una referencia va donde no pisa ninguna columna; si no hay lugar, se lee en la leyenda del tooltip.
+  const libre = (r: { value: number; label: string }): number | null => {
+    const tw = textW(r.label, 10.5);
+    const arriba = y(r.value) - 15;
+    const abajo = y(r.value) - 1;
+    for (let i = -1; i < N; i++) {
+      const x0 = i < 0 ? g.pl + 3 : g.cx(i) + g.bw / 2 + 3;
+      if (x0 + tw > w) return null;
+      const choca = values.some((v, j) => {
+        if (v == null) return false;
+        const a = g.cx(j) - g.bw / 2 - 2;
+        const [t, b] = [Math.min(y(0), y(v)) - (j === N - 1 ? 16 : 0), Math.max(y(0), y(v))];
+        return x0 < a + g.bw + 4 && x0 + tw > a && arriba < b && abajo > t;
+      });
+      if (!choca) return x0;
+    }
+    return null;
+  };
   const colorOf = (v: number, i: number) => (color ? color(v, i) : i === N - 1 ? 'var(--fg)' : 'var(--axis-cur)');
 
   return (
@@ -107,9 +125,11 @@ function ColPlot({ labels, values, fmt, tickFmt, color, refs = [], labelMode = '
       {refs.map((r) => (
         <g key={r.label}>
           <line x1={g.pl} x2={w} y1={y(r.value)} y2={y(r.value)} strokeDasharray="3 3" style={{ stroke: 'var(--axis-cur)' }} />
-          <text x={g.pl + 4} y={y(r.value) - 4} fontSize="10.5" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" style={{ fill: 'var(--fg-2)', stroke: 'var(--bg)' }}>
-            {r.label}
-          </text>
+          {libre(r) != null && (
+            <text x={libre(r)!} y={y(r.value) - 4} fontSize="10.5" style={{ fill: 'var(--fg-2)' }}>
+              {r.label}
+            </text>
+          )}
         </g>
       ))}
       {labels.map((l, i) =>
@@ -143,6 +163,8 @@ function ColPlot({ labels, values, fmt, tickFmt, color, refs = [], labelMode = '
 
 // ─── Barras horizontales (rankings, composición, variaciones) ─────────
 export interface HItem {
+  /** Fila que resume las que no caben. */
+  hueco?: boolean;
   label: string;
   value: number | null;
   color?: string;
@@ -173,9 +195,13 @@ function trim(s: string, max: number, size = 12): string {
   return t + '…';
 }
 
-function HPlot({ items, fmt = (v) => String(v), mode = 'share', polarity = 'none', emphasis, w, h }: HBarsProps & { w: number; h: number }) {
+function HPlot({ items: todos, fmt = (v) => String(v), mode = 'share', polarity = 'none', emphasis, w, h }: HBarsProps & { w: number; h: number }) {
   const { setTip } = useFrame();
   const [hi, setHi] = useState<number | null>(null);
+  // Si no caben todas las filas se dicen cuántas faltan: en un ranking con signo se conservan las dos puntas.
+  const max = Math.max(2, Math.floor(h / 16));
+  const corte = todos.length > max ? (mode === 'diverging' ? Math.ceil((max - 1) / 2) : max - 1) : -1;
+  const items: HItem[] = corte < 0 ? todos : [...todos.slice(0, corte), { label: `⋯ ${todos.length - max + 1} más`, value: null, hueco: true }, ...(mode === 'diverging' ? todos.slice(-(max - 1 - corte)) : [])];
   const N = items.length;
   const rh = Math.max(16, Math.min(30, h / Math.max(1, N)));
   const t = Math.max(6, Math.min(12, rh * 0.42));
@@ -220,7 +246,7 @@ function HPlot({ items, fmt = (v) => String(v), mode = 'share', polarity = 'none
             <text x={0} y={yy + rh / 2 + 4} fontSize={fs} fontWeight={it.strong ? 600 : 400} style={{ fill: it.strong || !anyStrong ? 'var(--fg)' : 'var(--fg-2)' }}>
               {trim(it.label, lw - 12, fs)}
             </text>
-            {v != null ? (
+            {it.hueco ? null : v != null ? (
               <>
                 <path d={hbarPath(x(0), x(v), yy + (rh - t) / 2, t)} style={{ fill: colorOf(it) }} />
                 <text

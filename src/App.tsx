@@ -20,7 +20,6 @@ import { Fiscal } from './tabs/Fiscal';
 import { Agro } from './tabs/Agro';
 import { Externo } from './tabs/Externo';
 import { Mercados } from './tabs/Mercados';
-import { Energia } from './tabs/Energia';
 import { Region } from './tabs/Region';
 import { Historico } from './tabs/Historico';
 import { Analisis } from './tabs/Analisis';
@@ -32,13 +31,12 @@ const TABS: (TabDef & { id: TabId })[] = [
   { id: 'precios', label: 'Precios y BCU' },
   { id: 'actividad', label: 'Actividad' },
   { id: 'fiscal', label: 'Fiscal' },
-  { id: 'agro', label: 'Agro' },
   { id: 'externo', label: 'Externo' },
+  { id: 'agro', label: 'Agro y energía' },
   { id: 'mercados', label: 'Mercados' },
-  { id: 'energia', label: 'Energía' },
   { id: 'region', label: 'Región' },
-  { id: 'historico', label: 'Histórico' },
   { id: 'analisis', label: 'Análisis' },
+  { id: 'historico', label: 'Histórico' },
   { id: 'biblioteca', label: 'Biblioteca de gráficos' },
 ];
 
@@ -50,7 +48,6 @@ const VIEWS: Record<Exclude<TabId, 'biblioteca'>, (p: TabProps) => JSX.Element> 
   agro: Agro,
   externo: Externo,
   mercados: Mercados,
-  energia: Energia,
   region: Region,
   historico: Historico,
   analisis: Analisis,
@@ -58,7 +55,7 @@ const VIEWS: Record<Exclude<TabId, 'biblioteca'>, (p: TabProps) => JSX.Element> 
 
 const temaInicial = (): Theme => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 const tabInicial = (): TabId => {
-  const h = window.location.hash.replace('#', '') as TabId;
+  const h = window.location.hash.replace('#', '').replace('energia', 'agro') as TabId; // «Energía» vive ahora en «Agro y energía»
   return TABS.some((t) => t.id === h) ? h : 'resumen';
 };
 
@@ -138,8 +135,10 @@ export default function App() {
         e.preventDefault();
         searchRef.current?.focus();
       } else if (/^[1-9]$/.test(e.key)) setTab(TABS[Number(e.key) - 1].id);
-      else if (e.key === '0') setTab('biblioteca');
-      else if (k === 'b') setTab('biblioteca');
+      else if (e.key === '0' || k === 'b') {
+        e.preventDefault(); // la biblioteca enfoca su buscador: que la tecla no se escriba ahí
+        setTab('biblioteca');
+      } else if (k === 'h') setTab('historico');
       else if (k === 'd') setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
       else if (k === 'n') setNota(true);
       else if (k === 'r') reload();

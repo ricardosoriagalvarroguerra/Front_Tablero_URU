@@ -16,10 +16,10 @@ export interface TabProps {
 }
 
 /** Panel que dibuja un gráfico del catálogo; el título lo amplía. */
-export function ChartPanel({ c, area, openChart, meta, mh, foot }: { c?: ChartDef; area: string; openChart: (id: string) => void; meta?: ReactNode; mh?: number; foot?: ReactNode }) {
+export function ChartPanel({ c, area, openChart, meta, mh, foot, className }: { c?: ChartDef; area: string; openChart: (id: string) => void; meta?: ReactNode; mh?: number; foot?: ReactNode; className?: string }) {
   if (!c) return null;
   return (
-    <Panel area={area} title={c.title} meta={meta ?? c.asof} onTitle={() => openChart(c.id)} mh={mh} foot={foot}>
+    <Panel area={area || undefined} className={className} title={c.title} meta={meta ?? c.asof} onTitle={() => openChart(c.id)} mh={mh} foot={foot}>
       {c.render()}
     </Panel>
   );
@@ -45,7 +45,7 @@ export function FitList<T>({ items, rowH, render, empty }: { items: T[]; rowH: n
   const est = h > 0 ? Math.max(1, Math.floor(h / rowH)) : items.length;
   const shown = items.slice(0, nFit ?? Math.max(est, items.length));
   return (
-    <div ref={ref} className="absolute inset-0 overflow-hidden">
+    <div ref={ref} className="absolute inset-0 pegado overflow-hidden">
       <div ref={list} className="rows">
         {shown.length ? shown.map(render) : empty}
       </div>
