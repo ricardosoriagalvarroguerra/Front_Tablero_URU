@@ -50,7 +50,7 @@ psql -d uruguay -v ON_ERROR_STOP=1 -f db/seed.sql
 
 | Vista | Sirve a |
 |-------|---------|
-| `v_indicadores_actuales` | tira de KPIs (valor, delta, extra, spark 12m) |
+| `v_indicadores_actuales` | tira de KPIs (valor, delta, extra, spark de 12 observaciones; 40 en las series diarias, con sus `fechas`) |
 | `v_productos_agro` | grilla de productos del complejo agro (con spark) |
 | `v_bonos_actuales` | tabla de bonos soberanos |
 | `v_calificaciones_actuales` | ratings vigentes |

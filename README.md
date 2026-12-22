@@ -19,20 +19,18 @@ BDR **PostgreSQL** (`uruguay`).
 > verificación cruzada de las cifras titulares. Lo no corroborable se marca `s/d`.
 > Ver [`docs/SOURCES.md`](docs/SOURCES.md).
 
-## Coyuntura (snapshot 8-dic-2026)
+## Coyuntura (snapshot 22-dic-2026)
 
 Yamandú Orsi (Frente Amplio) cerca de cumplir dos años de gobierno, con Gabriel Oddone
-en Economía. La **inflación llegó a 5,04% en noviembre** (máximo en ~17 meses), cuarto
-mes sobre el centro de la meta (4,5%) aunque dentro del rango 3–6%, con el **dólar en
-máximos del año** ($41,23 el 4-dic; $41,14 el 7-dic). El BCU mantuvo la TPM en **6,00%**
-(16-nov) y vuelve a decidir el **23-dic**; los operadores esperan 6,25%. La actividad
-sigue débil: PIB **−0,5% i/a en el 2T** por la sequía (agro −22%), IMAE de septiembre
-+1,2% i/a por la refinería, y el Gobierno ya reconoce un crecimiento de **~1,3–1,4%**
-en 2026. El **desempleo bajó a 6,5%** (oct), mínimo desde 2014, aunque por menor
-actividad. El déficit del SPG sigue en **−4,7% del PIB** (12m a oct) con intereses en
-alza; la DGI rebotó +5,6% real en octubre. Las exportaciones de noviembre crecieron
-**3%** (ene-nov +1%) con la carne al frente y Brasil de nuevo como primer destino.
-Uruguay colocó su **primer bono en euros desde 2005** (19-nov, 4,75%) y su riesgo país
+en Economía. El **PIB del 3T creció 1,5% i/a** (+1,1% desestacionalizado) y revirtió la caída
+del 2T, con energía, construcción y refinería al frente y el comercio en baja; en nueve meses
+suma +0,7% y el Gobierno sigue viendo **~1,3–1,4%** en 2026. La **inflación está en 5,04%**
+(nov), sobre el centro de la meta (4,5%) y dentro del rango 3–6%. El **dólar** tocó $41,81 el
+15-dic, máximo del año, y cedió a **$41,41** el 21-dic. El BCU decide la TPM (**6,00%**) el
+**23-dic**; los operadores esperan 6,25%. El **desempleo subió a 6,9%** (nov) porque más gente
+busca trabajo: el empleo también creció. La DGI sumó su segundo mes en alza (+4,7% real), pero
+el déficit del SPG sigue en **−4,7% del PIB** (12m a oct). El novillo se estabilizó en US$5,68
+y OPYPA proyecta que el PIB agropecuario pase de −0,6% en 2026 a +2,1% en 2027. El riesgo país
 (**86 pb**) sigue siendo el menor de la región.
 
 ## Adaptación respecto de los tableros de Bolivia y Argentina

@@ -1,4 +1,4 @@
-# Fuentes y procedencia de los datos · snapshot Uruguay 8-dic-2026
+# Fuentes y procedencia de los datos · snapshot Uruguay 22-dic-2026
 
 Datos revisados contra fuentes **oficiales/primarias** (INE, BCU, MEF/UGD, INAC/ACG,
 Uruguay XXI, DGI, MIEM/UTE/ADME, FMI) y, cuando la primaria no era accesible, contra
@@ -7,18 +7,16 @@ Búsqueda, Montevideo Portal, Infobae/EFE, Bloomberg Línea). **No se inventan c
 lo no verificable se marca `s/d`; lo que no pudo re-verificarse en este corte conserva
 su **fecha original** y se rotula **«sin actualizar»** en la interfaz.
 
-> **Método de este corte.** La verificación se hizo con búsqueda web sobre fragmentos
-> de las fuentes; los portales gub.uy, bcu.gub.uy, rafap.com.uy y uruguayxxi.gub.uy no
-> fueron accesibles desde el entorno, por lo que las cifras se tomaron de medios que
-> las citan. Confianza **Alta** = dos o más fuentes coinciden o aparece el comunicado
-> oficial; **Media** = una sola fuente secundaria.
+> **Método de este corte.** El dólar sale del **web service oficial del BCU** (17 cotizaciones,
+> 27-nov a 21-dic) y el empleo, la industria y OPYPA, de las páginas de gub.uy. El sitio
+> bcu.gub.uy no fue accesible (falla su certificado) y tampoco sus PDF de encuestas, por lo que
+> esas cifras se tomaron de medios que las citan, leídos completos. Confianza **Alta** = fuente
+> oficial o dos o más fuentes que coinciden; **Media** = una sola fuente secundaria.
 
-> **Coyuntura (8-dic-2026):** IPC nov 5,04% (máximo en ~17 meses; sobre el centro 4,5%,
-> dentro del rango 3–6%); dólar en máximos del año ($41,23 el 4-dic); TPM 6,00% (16-nov,
-> próxima reunión 23-dic); PIB 2T −0,5% i/a e IMAE sep +1,2% i/a; desempleo oct 6,5%;
-> déficit SPG −4,7% del PIB (12m a oct); exportaciones nov +3% (ene-nov +1%); EMBI 86 pb;
-> primer bono en euros desde 2005 (19-nov). Cumbre del Mercosur (4-dic) sin reparto de
-> las cuotas con la UE; Argentina asume la presidencia pro tempore.
+> **Coyuntura (22-dic-2026):** PIB 3T +1,5% i/a (+1,1% t/t; nueve meses +0,7%); IPC nov 5,04%
+> (sobre el centro 4,5%, dentro del rango 3–6%); dólar $41,413 (21-dic) tras el máximo del año
+> de $41,806 (15-dic); TPM 6,00% (próxima reunión **23-dic**); desempleo nov 6,9%; DGI nov +4,7%
+> real; déficit SPG −4,7% del PIB (12m a oct); exportaciones nov +3% (ene-nov +1%); EMBI 86 pb.
 
 ## Módulo A — Indicadores macro (15 KPIs)
 
@@ -27,22 +25,88 @@ su **fecha original** y se rotula **«sin actualizar»** en la interfaz.
 | IPC interanual | 5,04% (acum. 5,14%) | nov 2026 | INE ([comunicado](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-precios-del-consumo-ipc-noviembre-2026)) vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/la-inflacion-uruguay-volvio-acelerarse-y-llego-504-interanual-noviembre-n6066069), [Infobae/EFE](https://www.infobae.com/america/agencias/2026/12/03/la-inflacion-interanual-en-uruguay-sube-al-504-en-noviembre/) | Alta (subyacente 4,66% e incidencias: Media) |
 | Serie IPC i/a jun→sep | 4,25 · 4,27 · 4,55 · 4,68 | 2026 | [Ámbito (jul)](https://www.ambito.com/uruguay/la-inflacion-se-mantuvo-practicamente-estable-julio-y-alcanzo-el-427-n6307435), [Montevideo Portal (sep)](https://www.montevideo.com.uy/Noticias/Inflacion-interanual-subio-al-4-68-en-setiembre-por-encima-de-la-meta-del-BCU-uc977605) | Alta |
 | IPC mensual | 0,30% | nov 2026 | INE vía El Observador, Infobae/EFE | Alta |
-| PIB i/a | −0,5% (−0,8% t/t) | 2T 2026 | BCU vía [la diaria](https://ladiaria.com.uy/economia/articulo/2026/9/el-pib-se-contrajo-05-interanual-en-el-segundo-trimestre-segun-el-bcu/) | Alta |
+| PIB i/a | +1,5% (+1,1% t/t; 2T revisado a −0,6% t/t) | 3T 2026 | BCU vía [Búsqueda](https://www.busqueda.com.uy/economia/la-economia-repunto-el-tercer-trimestre-el-pib-crecio-15-frente-igual-periodo-del-ano-anterior-n5420502), [la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/la-economia-se-recupero-en-el-tercer-trimestre/), [Infobae](https://www.infobae.com/america/america-latina/2026/12/17/la-economia-uruguaya-recupero-impulso-en-el-tercer-trimestre-pero-crecera-menos-de-lo-esperado-en-2026/) | Alta |
 | TPM | 6,00% | COPOM 16-nov | BCU vía [Infobae/EFE](https://www.infobae.com/america/agencias/2026/11/16/uruguay-mantiene-en-6-su-tasa-de-politica-monetaria/), [El Observador](https://www.elobservador.com.uy/bcu-mantuvo-la-tasa-6-un-escenario-inflacion-controlada-n6064058) | Alta |
 | Suba a 6,00% | +25 pb | 8-oct-2026 | [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/uruguay/uruguay-sube-su-tasa-de-interes-al-6-tras-dos-meses-de-inflacion-sobre-el-objetivo/) | Alta |
-| Expectativas 24m | 4,57% (analistas); cierre 2026 5,07% | nov 2026 (dic sin publicar al 8-dic) | Encuesta BCU vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/las-expectativas-inflacion-subieron-levemente-y-apuntan-un-cierre-ano-51-n6063802) | Alta |
-| Dólar interbancario | $41,139 (7-dic); 30-nov 40,784 · 1-dic 40,914 · 4-dic 41,233 | 7-dic | BCU vía [Ámbito](https://www.ambito.com/uruguay/economia/el-dolar-retrocedio-encadenar-cuatro-jornadas-consecutivas-maximos-anuales-n6353421), [cotizacion.uy](https://cotizacion.uy/dolar-bcu/) | Alta (4-dic: Media) |
+| Expectativas 24m | 4,57% (analistas, nov); cierre 2026 5,10% (dic) | nov / dic 2026 | Encuesta BCU vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/las-expectativas-inflacion-subieron-levemente-y-apuntan-un-cierre-ano-51-n6063802) (nov) y [Búsqueda](https://www.busqueda.com.uy/economia/recaudacion-impositiva-pib-produccion-fabril-depositos-expectativas-analistas-uruguay-numeros-n5420455) (dic). El dato a 24 meses de diciembre no se pudo corroborar | Alta |
+| Dólar interbancario | $41,413 (21-dic); 30-nov 40,784 · 4-dic 41,233 · 10-dic 41,540 · **15-dic 41,806** · 18-dic 41,524 | 21-dic | **BCU, web service oficial de cotizaciones**; contraste con [Ámbito](https://www.ambito.com/uruguay/economia/el-dolar-cayo-cuarta-jornada-consecutiva-pero-se-mantuvo-encima-los-41-n6358292) y [Búsqueda](https://www.busqueda.com.uy/economia/el-dolar-oscila-torno-valores-maximos-el-ano-n5420501) | Alta |
 | Reservas BCU | US$18.216 M (nov s/d) | oct 2026 | BCU vía Trading Economics | Media |
-| Desempleo | 6,5% (empleo 59,8%, actividad 64,0%, informalidad 20,6%) | oct 2026 | [INE · ECH](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/actividad-empleo-desempleo-ech-octubre-2026), [Infobae/EFE](https://www.infobae.com/america/agencias/2026/11/23/el-desempleo-en-uruguay-baja-al-65-en-octubre-de-2026/) | Alta |
+| Desempleo | 6,9% (empleo 60,1%, actividad 64,5%, no registro 21,0%) | nov 2026 | [INE · ECH](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/actividad-empleo-desempleo-ech-noviembre-2026), [Ámbito](https://www.ambito.com/uruguay/economia/el-mercado-laboral-dio-marcha-atras-subio-el-desempleo-tocar-su-menor-nivel-casi-12-anos-n6358264), [Búsqueda](https://www.busqueda.com.uy/economia/nuevos-datos-del-mercado-laboral-dan-lugar-lecturas-disimiles-el-mef-hubo-un-buen-desempeno-n5420749) (EFE publica 21,1% de no registro) | Alta |
 | Salario real i/a | +1,02% (nominal +5,94%) | oct 2026 | [INE · IMS](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-medio-salarios-octubre-2026); real vía [Búsqueda](https://www.busqueda.com.uy/economia/exportaciones-deficit-fiscal-recaudacion-salario-costo-la-construccion-y-tipo-cambio-real-uruguay-numeros-n5419923) | Alta (nominal) / Media (real) |
 | Pobreza (personas) | 14,8% | 1S 2026 | INE vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/pobreza-uruguay-y-fue-148-el-primer-semestre-2026-n6059738), [Infobae](https://www.infobae.com/america/america-latina/2026/10/08/la-pobreza-cayo-casi-3-puntos-en-uruguay-95000-personas-salieron-de-esa-condicion-durante-el-2026/) | Alta |
-| Novillo gordo | US$5,76/kg (sem previa 5,81; récord 6,01 a inicios de nov) | sem 49 (1–7 dic) | ACG vía [Todo El Campo](https://todoelcampo.com.uy/archives/52434) | Media |
+| Novillo gordo | US$5,68/kg (sem previa 5,67; récord 6,01 a inicios de nov) | sem 51 (14–20 dic) | ACG vía [Blasina](https://blasinayasociados.com/vuelven-a-subir-los-precios-en-el-mercado-del-gordo-con-la-mirada-puesta-en-las-medidas-sindicales/) | Media |
 | Exportaciones | US$1.100 M (nov, +3%); US$12.524 M ene-nov (+1%) | nov 2026 | Uruguay XXI vía [la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/las-exportaciones-de-noviembre-alcanzaron-los-1100-millones-de-dolares-y-aumentaron-3-interanual-segun-uruguay-xxi/), Ámbito, Infobae/EFE (EFE da 12.554; 12.524 cuadra con ene-oct + nov) | Alta |
 | Resultado fiscal SPG | −4,7% PIB sin FSS (GC-BPS −4,1%; intereses 2,4%) | 12m oct 2026 | [MEF](https://www.gub.uy/ministerio-economia-finanzas/datos-y-estadisticas/estadisticas/resultado-del-sector-publico-octubre-2026) vía [Ámbito](https://www.ambito.com/uruguay/el-deficit-fiscal-alcanza-47-del-pib-y-la-carga-intereses-sigue-subiendo-n6351007) | Alta |
 | Deuda bruta SPG | 73,2% PIB | mar 2026 | BCU vía UCU Monitor de Coyuntura (jul-26) | Media-alta |
 | Riesgo país (EMBI) | 86 pb (nov; ~84 a inicios de dic) | nov 2026 | JP Morgan vía [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/asi-se-movio-el-riesgo-pais-en-america-latina-en-noviembre-argentina-y-brasil-en-los-extremos/), [ABC Color](https://www.abc.com.py/economia/2026/12/05/paraguay-mantiene-uno-de-los-menores-riesgos-pais-dentro-de-america-latina/) · serie jun 58 · jul 68 · ago 65 · sep 78 · oct 84 | Media-alta |
 
-## Corte 8-dic-2026 · qué se actualizó
+## Corte 22-dic-2026 · qué se actualizó
+
+- **PIB 3T (BCU, 15-dic):** electricidad, gas y agua +9,8%, construcción +6,0%, industria +3,5%,
+  agro, pesca y minería +1,3%, transporte y TIC −0,1%, comercio, alojamiento y comidas −0,9%.
+  **Servicios financieros: s/d** (ninguna fuente accesible lo publica). Demanda: hogares +0,8%,
+  inversión +14% (MEF), exportaciones −4,6% e importaciones +7,0% en volumen. Acumulado de nueve
+  meses +0,7% (la diaria; el CED publica +0,6%).
+- **Cálculo del tablero:** para cerrar 2026 en 1,3% el 4T tendría que crecer ~3% i/a, y ~2% para
+  cerrar en 1,0% (promedio simple de los cuatro trimestres con el acumulado de +0,7%).
+- **Industria oct (INE, IVFIM):** +7,4% i/a, +5,2% sin refinería, +3,5% m/m, personal −0,9%
+  ([INE](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-volumen-fisico-industria-manufacturera-ivfim-octubre-2026),
+  [Ámbito](https://www.ambito.com/uruguay/economia/la-industria-acelero-su-crecimiento-al-74-octubre-pero-sigue-perdiendo-empleo-n6356242)).
+- **DGI nov:** bruta $63.796 M, +4,7% real; IVA +9,8% (importaciones +17,9%), IRAE +0,9%, IRPF
+  +0,5%, IMESI −4,8%; ene-nov +1,9%
+  ([Montevideo Portal](https://www.montevideo.com.uy/Noticias/La-recaudacion-de-DGI-crecio-el-4-7-en-noviembre-con-el-IVA-como-principal-motor-uc985827)).
+  El +5,8% que circula corresponde a la recaudación **neta**.
+- **Encuesta BCU de diciembre:** IPC 2026 5,10%, PIB 2026 1,0% (22 analistas, 0,75–1,80), dólar
+  $41,15 a fin de 2026, $42,00 en 2027 y $43,00 en 2028. Búsqueda cita además una mediana de
+  −0,3% para el IPC de diciembre: **no se usa**, porque no cuadra con 5,10% anual (ene-nov ya
+  acumula 5,14%). El PIB 2027 (1,7%) es el de noviembre.
+- **Cinve:** IPC 5,3% en 2026 y 4,2% en 2027; bajo 5% desde mayo y bajo 4,5% en septiembre de 2027
+  ([Ámbito](https://www.ambito.com/uruguay/economia/la-inflacion-se-mantendra-encima-la-meta-casi-el-cuarto-trimestre-n6358131)).
+  **CEPAL, Balance Preliminar 2026:** Uruguay 1,0% en 2026 y 1,8% en 2027
+  ([PDF](https://repositorio.cepal.org/server/api/core/bitstreams/d33b1112-5681-499a-ae61-1980496134f8/content)).
+- **Previa del COPOM (23-dic):** [Ámbito](https://www.ambito.com/uruguay/finanzas/el-mercado-descuenta-una-suba-tasas-el-corto-plazo-la-previa-del-ultimo-copom-del-ano-n6358079).
+- **Carne:** faena de la semana al 19-dic 50.313 cab. y acumulado 2.027.906 (−13,4%)
+  ([Blasina](https://blasinayasociados.com/la-faena-vacuna-cruzo-las-50-mil-cabezas-en-la-ultima-semana-normal-hasta-febrero/)); Novillo Tipo nov US$2.207
+  ([Blasina](https://blasinayasociados.com/tras-maximo-historico-novillo-tipo-mostro-leve-baja-en-noviembre/)); precio medio de exportación
+  nov US$6.411/t y ganado en pie US$425 M en el año, récord
+  ([El Observador](https://www.elobservador.com.uy/agro/el-precio-del-ganado-gordo-no-encuentra-su-piso-pesar-del-alivio-la-lluvia-n6066949));
+  cierre 2026 de INAC ([El Observador](https://www.elobservador.com.uy/agro/uruguayos-logran-otro-record-consumo-carne-n6067315)); envíos a la UE
+  ([Ámbito](https://www.ambito.com/uruguay/economia/la-exportacion-carne-europa-alcanzo-su-mayor-volumen-15-meses-y-facturo-un-record-us-805-millones-n6357925));
+  paros de la FOICA ([El Observador](https://www.elobservador.com.uy/agro/la-medida-la-foica-rodeando-la-navidad-dos-paros-nacionales-24-horas-los-frigorificos-n6067908)).
+- **Exportación agro (US$7.102 M, 57%):** suma del tablero; el ganado en pie pasa de 368 (Uruguay
+  XXI) a 425 (cifra anual a dic). **No es comparable** con los ~US$10.000 M de OPYPA, que
+  incluyen toda la cadena agroindustrial y forestal.
+- **OPYPA (17-dic):** PIB agropecuario −0,6% en 2026 y +2,1% en 2027; exportaciones
+  agroindustriales ~US$10.000 M (−4%) y ~US$11.000 M
+  ([MGAP](https://www.gub.uy/ministerio-ganaderia-agricultura-pesca/comunicacion/mgap-presento-34-anuario-opypa-2026)).
+  Soja 2026/27: ~1,3 M ha ([Blasina](https://blasinayasociados.com/opypa-proyecta-la-mayor-area-de-soja-en-12-anos/)). Trigo y colza:
+  [El Observador](https://www.elobservador.com.uy/agro/era-una-zafra-valientes-y-uruguay-abrocho-la-mejor-cosecha-trigo-la-historia-n6067671).
+- **Precios:** GDT 418 (15-dic) LPE US$3.743/t (−3,3%), LPD US$3.981
+  ([El Observador](https://www.elobservador.com.uy/agro/ultima-subasta-internacional-lacteos-caida-los-valores-lo-que-uruguay-exporta-n6067472));
+  CBOT 21-dic soja ene-27 12,9525 y trigo mar-27 5,575
+  ([Brownfield](https://brownfieldagnews.com/news/closing-grain-and-livestock-futures-december-21-2026/)). La serie
+  del trigo cambia de contrato (dic-26 → mar-27).
+- **Energía:** UTE propone +4,6% ([El Observador](https://www.elobservador.com.uy/economia-y-empresas/ute-aprobo-proponer-una-suba-promedio-46-las-tarifas-enero-n6067884)),
+  Antel +4,2% ([El Observador](https://www.elobservador.com.uy/economia-y-empresas/antel-ajustara-sus-tarifas-un-42-promedio-el-1-enero-2027-n6067919)),
+  tres parques solares ([El Observador](https://www.elobservador.com.uy/economia-y-empresas/energia-solar-ute-preve-construir-tres-nuevos-parques-su-propiedad-una-inversion-cercana-los-us-90-millones-n6067911)),
+  acuerdo con HIF ([El Observador](https://www.elobservador.com.uy/nacional/con-una-inversion-inicial-us-2400-millones-hif-apuesta-exportar-combustibles-sinteticos-partir-2031-n6067336))
+  y cautelar sobre el offshore ([Ámbito](https://www.ambito.com/uruguay/politica/yamandu-orsi-defendio-la-busqueda-petroleo-el-mar-el-freno-judicial-el-pais-merece-mas-recursos-n6358388)).
+- **Deuda local:** Serie 13 en pesos (2030), US$101 M a 7,36%; 18 licitaciones en el semestre por
+  US$1.668 M ([Búsqueda](https://www.busqueda.com.uy/economia/gobierno-completo-plan-emisiones-del-ano-acciones-farmashop-buscan-su-precio-el-mercado-secundario-n5420567)).
+- **Turismo y frontera:** Ceres espera 1,285 M de visitantes dic-feb (+4%)
+  ([Ámbito](https://www.ambito.com/uruguay/economia/uruguay-espera-casi-13-millones-turistas-este-verano-pero-el-gasto-seguira-lejos-los-niveles-prepandemia-n6356866));
+  IPF Salto–Concordia ~25% en noviembre
+  ([la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/leve-repunte-del-diferencial-de-precios-entre-salto-y-concordia/), Media).
+- **Región:** Argentina 3T −1,6% y EMAE de octubre 0,0%; Brent ~US$90
+  ([Blasina](https://blasinayasociados.com/afloja-el-dolar-se-afirma-el-petroleo-y-en-europa-el-banco-central-aconseja-guarden-efectivo/)).
+- **Juicio del tablero que cambió:** actividad pasa de 2 a 3 en el semáforo (el gatillo «PIB 3T sin
+  nueva caída t/t» se cumplió) y el escenario base sube de 55% a 60%, a costa del de riesgo (25% → 20%).
+- **Sin dato nuevo al 22-dic (conservan su fecha):** reservas (oct), EMBI (nov), IPC (nov),
+  exportaciones (nov), salario real (oct), resultado fiscal (oct), deuda del SPG (mar), cuenta
+  corriente (12m a jun), pobreza (1S), matriz eléctrica (nov), celulosa (est. dic), arroz (nov),
+  IMAE de octubre y base monetaria.
+
+## Corte 8-dic-2026 · qué se había actualizado
 
 - **Agro (Uruguay XXI, ene-nov):** carne 2.495, celulosa 2.138, lácteos 860 (desplazan a la
   soja); noviembre: carne 278 (+4%), celulosa 139 (−8%), lácteos 89, concentrado 77.
