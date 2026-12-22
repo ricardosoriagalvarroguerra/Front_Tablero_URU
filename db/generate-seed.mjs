@@ -11,7 +11,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import {
-  KPIS, AGRO, MERCADOS, ACTIVIDAD, ENERGIA, EXTERNO, FISCAL, NOTICIAS, EVENTOS, FUENTES, ANALISIS,
+  SNAPSHOT, KPIS, AGRO, MERCADOS, ACTIVIDAD, ENERGIA, EXTERNO, FISCAL, NOTICIAS, EVENTOS, FUENTES, ANALISIS,
 } from '../src/data/mockData.ts';
 import { REGION } from '../src/data/region.ts';
 
@@ -31,12 +31,13 @@ const lines = [];
 const w = (s = '') => lines.push(s);
 const section = (t) => { w(); w(`-- ── ${t} ${'─'.repeat(Math.max(0, 60 - t.length))}`); };
 
-const NOW = new Date(Date.UTC(2026, 11, 8, 12, 0, 0)); // 8 dic 2026 09:00 UYT
-const BASE_DATE = new Date(Date.UTC(2026, 11, 8));
+// Todo se ancla en la fecha de corte del snapshot (SNAPSHOT.iso).
+const BASE_DATE = new Date(`${SNAPSHOT.iso}T00:00:00Z`);
+const NOW = new Date(BASE_DATE.getTime() + 12 * 3_600_000); // 09:00 UYT del día del corte
 
-// fechas mensuales terminando en dic-2026 (orden; la etiqueta real va en `periodo`)
+// fechas mensuales terminando en el mes del corte (orden; la etiqueta real va en `periodo`)
 const monthDatesEnding = (n) => {
-  const end = 2026 * 12 + 11; // dic-2026
+  const end = BASE_DATE.getUTCFullYear() * 12 + BASE_DATE.getUTCMonth();
   return Array.from({ length: n }, (_, i) => {
     const idx = end - (n - 1 - i);
     const y = Math.floor(idx / 12);
@@ -66,12 +67,8 @@ const fechasKpi = (k, per) =>
     ? k.fechas
     : k.spark.map((_, i) => fechaAtras(k.fecha ?? ymd(BASE_DATE), per, k.spark.length - 1 - i));
 
-// fechas diarias terminando en BASE_DATE
-const dayDatesEnding = (n) =>
-  Array.from({ length: n }, (_, i) => ymd(new Date(Date.UTC(2026, 11, 8 - (n - 1 - i)))));
-
 w('-- AUTO-GENERADO por db/generate-seed.mjs — no editar a mano.');
-w('-- Datos del tablero (snapshot Uruguay 8 dic 2026), idénticos a src/data/mockData.ts.');
+w(`-- Datos del tablero (snapshot Uruguay ${SNAPSHOT.fecha}), idénticos a src/data/mockData.ts.`);
 w('BEGIN;');
 w('SET search_path = public;');
 
@@ -125,6 +122,7 @@ const MEDIO_META = {
   'INE': ['nacional', 'UY'], 'S&P Global': ['agencia', 'US'], 'EFE': ['agencia', 'ES'],
   'Investing.com': ['internacional', 'US'], 'Shale24': ['internacional', 'AR'], 'Prensa Latina': ['agencia', 'CU'],
   'Bloomberg Línea': ['internacional', 'US'], 'FMI': ['internacional', 'US'], 'El Telégrafo': ['nacional', 'UY'],
+  'MGAP': ['nacional', 'UY'], 'Blasina y Asociados': ['nacional', 'UY'],
 };
 const medios = [...new Set(NOTICIAS.map((n) => n.fuente))];
 w('INSERT INTO medios (nombre, tipo, pais) VALUES');
@@ -449,7 +447,7 @@ w(vinRows.join(',\n') + ';');
 section('eventos (calendario 30 días)');
 w('INSERT INTO eventos (fecha, categoria_id, titulo, tono) VALUES');
 w(EVENTOS.map((e) => {
-  const fecha = ymd(new Date(Date.UTC(2026, 11, 8 + e.d)));
+  const fecha = ymd(new Date(BASE_DATE.getTime() + e.d * 86_400_000));
   return `  (${q(fecha)}, ${sub('categorias_evento', 'nombre', e.tag)}, ${q(e.title)}, ${q(e.tone)})`;
 }).join(',\n') + ';');
 

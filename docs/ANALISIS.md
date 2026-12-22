@@ -1,6 +1,6 @@
 # Diseño, análisis y decisiones · Tablero URU
 
-Estado al **8-dic-2026**. La sección 00 documenta la versión 1.0 (una pantalla por
+Estado al **22-dic-2026**. La sección 00 documenta la versión 1.0 (una pantalla por
 pestaña + biblioteca de gráficos); la 0 la versión 0.9 y la 0.b la 0.2 (capa analítica);
 las secciones 1–6 conservan las decisiones de la adaptación BOL/ARG → URU.
 
