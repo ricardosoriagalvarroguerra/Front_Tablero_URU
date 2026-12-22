@@ -62,7 +62,7 @@ function ColPlot({ labels, values, fmt, tickFmt, color, refs = [], labelMode = '
     const nT = Math.max(2, Math.min(5, Math.round((h - pt - pb) / 44)));
     const y = scaleLinear().domain([min, max]).range([h - pb, pt]).nice(nT);
     const ticks = y.ticks(nT);
-    const tf = tickFmt ?? axisFmt([...ticks, ...vals]);
+    const tf = tickFmt ?? axisFmt([...ticks, ...vals], ticks);
     const vf = fmt ?? tf;
     const pl = Math.max(...ticks.map((t) => textW(tf(t)))) + 8;
     const N = values.length;

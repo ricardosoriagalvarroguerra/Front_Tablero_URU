@@ -14,6 +14,7 @@ import { HeatGrid } from '../viz/HeatGrid';
 import { derivados, META, POTENCIAL } from '../analytics';
 import { polarityOf } from '../tone';
 import { n, sg } from '../fmt';
+import { MESES, corridos, posiciones } from '../tiempo';
 
 export type TabId =
   | 'resumen' | 'precios' | 'actividad' | 'fiscal' | 'agro' | 'externo' | 'mercados'
@@ -68,23 +69,6 @@ const prom = (vals: (number | null)[]) => {
   return v.reduce((a, b) => a + b, 0) / Math.max(1, v.length);
 };
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-/** Mes corrido de cada etiqueta («ago», «jun*»); null si alguna no es un mes. */
-function corridos(per: string[]): number[] | null {
-  let vuelta = 0;
-  let ant = -1;
-  const out: number[] = [];
-  for (const p of per) {
-    const m = MESES.indexOf(p.replace('*', ''));
-    if (m < 0) return null;
-    if (m <= ant) vuelta += 12;
-    ant = m;
-    out.push(m + vuelta);
-  }
-  return out;
-}
-/** Posición real en el tiempo de una serie corta: por fecha exacta o por mes. */
-const posiciones = (k: Kpi) => k.fechas?.map((f) => Date.parse(f)) ?? corridos(k.periodos ?? []) ?? undefined;
 /** Columnas mensuales con los meses sin dato como hueco, no comprimidos. */
 function conHuecos(k: Kpi): { labels: string[]; values: (number | null)[] } {
   const per = k.periodos ?? [];

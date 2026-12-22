@@ -56,11 +56,11 @@ function Plot({ points, xLabel, yLabel, xFmt, yFmt, xRef, yRef, corners, xDomain
   const pt = small ? 8 : 20;
   const y = scaleLinear().domain(yd).range([h - pb, pt]);
   const yT = y.ticks(Math.max(2, Math.min(6, Math.round(h / 60))));
-  const yf = axisFmt([...yT, 0]);
+  const yf = axisFmt([...yT, 0], yT);
   const pl = Math.max(...yT.map((t) => textW(yf(t)))) + 8;
   const x = scaleLinear().domain(xd).range([pl + 6, w - 10]);
   const xT = x.ticks(Math.max(2, Math.min(7, Math.round(w / 90))));
-  const xf = axisFmt([...xT, 0]);
+  const xf = axisFmt([...xT, 0], xT);
   const r = scaleSqrt().domain([0, Math.max(...points.map((p) => p.size ?? 1))]).range([2.5, small ? 9 : 17]);
   const rad = (p: SPoint) => (p.size != null ? r(p.size) : p.strong ? 5.5 : 4);
   const inside = points.filter((p) => p.x >= xd[0] && p.x <= xd[1] && p.y >= yd[0] && p.y <= yd[1]);

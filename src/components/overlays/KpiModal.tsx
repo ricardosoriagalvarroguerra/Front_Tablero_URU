@@ -5,6 +5,7 @@ import { LineChart } from '../../viz/LineChart';
 import { BarChart, toneColor } from '../../viz/BarChart';
 import { FEATURED_BAND } from '../../kpiLayout';
 import { TONE_CSS } from '../ui';
+import { posiciones } from '../../tiempo';
 
 /** Ficha de un indicador: serie reciente o anual, estadísticos, definición y lectura. */
 export function KpiModal({ kpi, onClose, lectura }: { kpi: Kpi | null; onClose: () => void; lectura?: string }) {
@@ -56,7 +57,7 @@ export function KpiModal({ kpi, onClose, lectura }: { kpi: Kpi | null; onClose: 
             {neg || hist ? (
               <BarChart labels={labels} values={data} fmt={f} labelMode="last" color={(v, i) => (neg && pol !== 'none' ? toneColor(v, pol, i === data.length - 1) : i === data.length - 1 ? 'var(--fg)' : 'var(--axis-cur)')} />
             ) : (
-              <LineChart labels={labels} series={[{ name: kpi.label, values: data }]} fmt={f} band={band ? { from: band[0], to: band[1], label: `rango meta ${band[0]}–${band[1]}%` } : undefined} />
+              <LineChart labels={labels} xs={posiciones(kpi)} series={[{ name: kpi.label, values: data }]} fmt={f} band={band ? { from: band[0], to: band[1], label: `rango meta ${band[0]}–${band[1]}%` } : undefined} />
             )}
           </div>
           <div className="grid grid-cols-4 gap-6 mt-4 pt-3" style={{ borderTop: '1px solid var(--line)' }}>

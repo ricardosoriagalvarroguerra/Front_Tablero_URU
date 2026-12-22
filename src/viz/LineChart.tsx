@@ -79,7 +79,7 @@ function LinePlot({
     const y = scaleLinear().domain([min, max]).range([h - pb, pt]);
     if (!domain) y.nice(nT);
     const ticks = tickOverride ?? y.ticks(nT);
-    const tf = tickFmt ?? axisFmt([...ticks, ...dataVals]);
+    const tf = tickFmt ?? axisFmt([...ticks, ...dataVals], ticks);
     const vf = fmt ?? tf;
     const pl = Math.max(...ticks.map((t) => textW(tf(t)))) + 8;
     const shownEnds = series.map((_s, i) => (endLabels === 'all' || (endLabels === 'first' && i === 0)));
