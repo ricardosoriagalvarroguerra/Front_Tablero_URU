@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { fechaEvento } from '../../agenda';
+import { fechaCorta } from '../../fmt';
 import { frescura } from '../../frescura';
 import type { Alerta } from '../../alertas';
 import type { AnalisisData, Evento, Kpi } from '../../types';
@@ -8,7 +10,6 @@ interface NotaEjecutivaProps {
   onClose: () => void;
   titulo: string;
   corte: string;
-  base: Date;
   analisis: AnalisisData;
   kpis: Kpi[];
   alertas: Alerta[];
@@ -17,21 +18,19 @@ interface NotaEjecutivaProps {
 
 const NIVEL = { alta: 'Alta', media: 'Media', info: 'Info' } as const;
 const ESTADO = { pos: 'Sólido', neutral: 'Atención', neg: 'Frágil' } as const;
-const corta = (d: Date) => d.toLocaleDateString('es-UY', { day: '2-digit', month: 'short', timeZone: 'UTC' }).replace('.', '');
 
 /**
  * Nota ejecutiva de una página: tesis, KPIs, semáforo, alertas y agenda. Se
  * imprime (o exporta a PDF) desde el navegador; el CSS de impresión oculta el
  * resto del tablero (ver index.css · .nota-abierta).
  */
-export function NotaEjecutiva({ abierta, onClose, titulo, corte, base, analisis, kpis, alertas, eventos }: NotaEjecutivaProps) {
+export function NotaEjecutiva({ abierta, onClose, titulo, corte, analisis, kpis, alertas, eventos }: NotaEjecutivaProps) {
   useEffect(() => {
     document.documentElement.classList.toggle('nota-abierta', abierta);
     return () => document.documentElement.classList.remove('nota-abierta');
   }, [abierta]);
 
   if (!abierta) return null;
-  const fecha = (d: number) => new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + d));
 
   return (
     <div className="nota fixed inset-0 z-50 overflow-y-auto" style={{ background: 'var(--bg)' }} role="dialog" aria-modal="true" aria-label="Nota ejecutiva">
@@ -119,7 +118,7 @@ export function NotaEjecutiva({ abierta, onClose, titulo, corte, base, analisis,
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-1.5 text-[12.5px]">
             {[...eventos].sort((a, b) => a.d - b.d).map((e, i) => (
               <li key={i} className="flex gap-3">
-                <span className="num subtle w-14 shrink-0">{corta(fecha(e.d))}</span>
+                <span className="num subtle w-14 shrink-0">{fechaCorta(fechaEvento(e.d), false)}</span>
                 <span>
                   {e.title} <span className="subtle">· {e.tag}</span>
                 </span>

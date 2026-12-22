@@ -1,5 +1,6 @@
 import { Area, KpiTile, Lead, Panel, TabGrid } from '../components/ui';
 import { SNAPSHOT } from '../data/mockData';
+import { fechaEvento } from '../agenda';
 import { fechaCorta } from '../fmt';
 import { ChartPanel, FitList, type TabProps } from './common';
 
@@ -8,8 +9,6 @@ const CLAVE = ['ipc_interanual', 'pib', 'tpm', 'tipo_cambio', 'desempleo', 'resu
 const CORTE: React.CSSProperties = { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
 
 export function Resumen({ d, C, K, openKpi, openChart, openNews }: TabProps) {
-  const base = new Date(`${SNAPSHOT.iso}T12:00:00Z`);
-  const fecha = (dd: number) => new Date(base.getTime() + dd * 86400000).toISOString().slice(0, 10);
   const eventos = [...d.eventos].sort((a, b) => a.d - b.d).filter((e) => e.d >= 0);
   const alertas = d.alertas.filter((a) => a.nivel !== 'info');
   const T = d.analisis.tesis;
@@ -52,10 +51,11 @@ export function Resumen({ d, C, K, openKpi, openChart, openNews }: TabProps) {
         <FitList
           items={eventos}
           rowH={31}
+          empty={<div className="row subtle">Sin eventos agendados.</div>}
           render={(e, i) => (
             <div key={i} className="row" title={e.title}>
               <span className="k" style={{ fontWeight: e.tone === 'accent' ? 600 : 400 }}>{e.title.replace(' (estim.)', '')}</span>
-              <span className="subtle num shrink-0">{fechaCorta(fecha(e.d), false)}</span>
+              <span className="subtle num shrink-0">{fechaCorta(fechaEvento(e.d), false)}</span>
             </div>
           )}
         />

@@ -108,9 +108,10 @@ locales»).
 ## Despliegue (Railway)
 
 - **Frontend** (este repo): build estático con `npm run build` → servir `dist/`.
-  Start command sugerido en Railway: `npx serve -s dist -l $PORT`. Setear, **antes
-  del build**, la variable `VITE_API_URL` con la URL pública del backend (Vite la
-  inlinea en build-time); si falta, el front cae a los datos locales.
+  Start command sugerido en Railway: `npx serve -s dist -l $PORT`. En producción usa
+  el backend de Railway; para apuntar a otro, setear `VITE_API_URL` **antes del
+  build** (Vite la inlinea). Si el backend no responde, el front cae a los datos
+  locales.
 - **Backend** (`Back_Tablero_URU`): Node + `npm start`; setear `DATABASE_URL`,
   `CORS_ORIGIN` (la URL de este front) y dejar que Railway inyecte `PORT`.
 - **BDR**: el backend aplica `db/schema.sql` + `db/seed.sql` **automáticamente al arrancar** cuando cambia la versión del seed (ver Back_Tablero_URU · `src/bootstrap.ts`). Tras regenerar el seed aquí, copiarlo al backend con `npm run sync:db` en ese repo. Manual: `psql "$DATABASE_URL" -f db/schema.sql && psql "$DATABASE_URL" -f db/seed.sql`.
