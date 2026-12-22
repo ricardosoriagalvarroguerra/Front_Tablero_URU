@@ -24,8 +24,22 @@ export function decimalsFor(values: number[]): number {
   return values.some((v) => Math.abs(v * 10 - Math.round(v * 10)) > 1e-6) ? 2 : 1;
 }
 
-/** Formateador compacto para ejes: 18.216 → 18,2 mil. */
-export function axisFmt(values: number[]): (v: number) => string {
+/**
+ * Formateador compacto para ejes: 18.216 → 18,2 mil. Si con ese redondeo dos
+ * marcas quedarían iguales (40,5 y 41 → «41»), usa los decimales que las separan.
+ */
+export function axisFmt(values: number[], ticks: number[] = []): (v: number) => string {
+  const base = compacto(values);
+  const distintas = (f: (v: number) => string) => new Set(ticks.map(f)).size === new Set(ticks).size;
+  if (distintas(base)) return base;
+  const mil = Math.max(...values.map((v) => Math.abs(v)), 0) >= 10000;
+  for (const d of [1, 2, 3]) {
+    const f = (v: number) => (mil ? n(v / 1000, d) + ' mil' : n(v, d));
+    if (distintas(f)) return f;
+  }
+  return base;
+}
+function compacto(values: number[]): (v: number) => string {
   const max = Math.max(...values.map((v) => Math.abs(v)), 0);
   if (max >= 10000) return (v) => n(v / 1000, Math.abs(v) % 1000 === 0 ? 0 : 1) + ' mil';
   if (max >= 1000) return (v) => n(v, 0);
