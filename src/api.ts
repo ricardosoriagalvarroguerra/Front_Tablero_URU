@@ -17,7 +17,9 @@ import type {
 } from './types';
 import type { Alerta } from './alertas';
 
-const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:5174';
+// VITE_API_URL manda (se lee al compilar). Sin ella: el backend de Railway en producción, el local en desarrollo.
+const BASE =
+  import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? 'https://backtablerouru-production.up.railway.app' : 'http://localhost:5174');
 
 async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${BASE}${path}`, { signal });

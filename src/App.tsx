@@ -157,7 +157,6 @@ export default function App() {
     go: setTab,
   };
   const View = tab === 'biblioteca' ? null : VIEWS[tab];
-  const base = useMemo(() => new Date(`${SNAPSHOT.iso}T12:00:00Z`), []);
   const origen = source === 'api' ? 'Backend (BDR) en vivo' : source === 'mock' ? 'Datos locales embebidos (sin backend)' : 'Conectando con el backend…';
 
   return (
@@ -204,7 +203,6 @@ export default function App() {
         onClose={() => setNota(false)}
         titulo="Tablero URU"
         corte={SNAPSHOT.fecha}
-        base={base}
         analisis={d.analisis}
         kpis={d.indicadores.filter((k) => !SOLO_HISTORICO.includes(k.id))}
         alertas={d.alertas}

@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { api, toKpi } from './api';
+import { desdeHoy } from './agenda';
 import {
   KPIS,
   AGRO,
@@ -64,7 +65,7 @@ function fromMock(): DashboardData {
     externo: EXTERNO,
     fiscal: FISCAL,
     noticias: NOTICIAS,
-    eventos: EVENTOS,
+    eventos: desdeHoy(EVENTOS),
     fuentes: FUENTES,
     analisis: ANALISIS,
     region: REGION,
