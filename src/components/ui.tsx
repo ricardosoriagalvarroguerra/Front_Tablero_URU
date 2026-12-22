@@ -74,24 +74,33 @@ export function Panel({ area, title, meta, foot, children, mh, onTitle, classNam
 
 export const TONE_CSS = { pos: 'var(--up)', neg: 'var(--dn)', neutral: 'var(--fg-2)', accent: 'var(--fg-2)' } as const;
 
-/** Tarjeta de indicador: etiqueta, valor, variación coloreada por polaridad y serie mínima. */
+/** Titular de la pestaña: la conclusión primero, en una frase. */
+export function Lead({ area, title, children }: { area: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <Area area={area} className="lead">
+      <h2>{title}</h2>
+      {children && <p>{children}</p>}
+    </Area>
+  );
+}
+
+/** Indicador: etiqueta, valor, variación coloreada por polaridad y serie mínima (el detalle, al abrirlo). */
 export function KpiTile({ k, onOpen, small, spark = true }: { k: Kpi; onOpen?: (k: Kpi) => void; small?: boolean; spark?: boolean }) {
   const tone = deltaTone(polarityOf(k.id), k.delta);
   const color = TONE_CSS[tone];
   return (
-    <button className={`kpi${small ? ' sm' : ''}`} onClick={() => onOpen?.(k)} title={`${k.label}: ver serie`}>
+    <button className={`kpi${small ? ' sm' : ''}`} onClick={() => onOpen?.(k)} title={`${k.label}${k.extra?.label ? ` · ${k.extra.label} ${k.extra.value ?? ''}` : ''}: ver serie`}>
       <span className="t">
         <span>{k.label}</span>
         <span>{k.asof}</span>
       </span>
       <span className="min-w-0">
         <span className="v num">
-          {k.fmt(k.value)}
+          {k.fmt(k.value).replace(/^-/, '−')}
           {k.unit && <small>{k.unit}</small>}
         </span>
         <span className="s block">
           <span style={{ color: tone === 'neutral' ? 'var(--fg-2)' : color, fontWeight: 500 }}>{k.deltaLabel}</span>
-          {k.extra?.label ? <span> · {k.extra.label}{k.extra.value ? ` ${k.extra.value}` : ''}</span> : null}
         </span>
       </span>
       {spark && k.spark.length > 1 && <Sparkline data={k.spark} w={small ? 52 : 64} h={small ? 20 : 24} tone={tone === 'neutral' ? 'var(--fg)' : color} />}
@@ -99,7 +108,7 @@ export function KpiTile({ k, onOpen, small, spark = true }: { k: Kpi; onOpen?: (
   );
 }
 
-/** Cifra suelta (sin serie) con la misma tarjeta. */
+/** Cifra suelta (sin serie) con la misma forma. */
 export function StatTile({ label, value, unit, sub, tone, right }: { label: string; value: ReactNode; unit?: string; sub?: ReactNode; tone?: 'pos' | 'neg' | 'neutral'; right?: ReactNode }) {
   return (
     <div className="kpi sm" style={{ cursor: 'default' }}>

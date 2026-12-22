@@ -15,6 +15,8 @@ export interface LSeries {
 
 export interface LineChartProps {
   labels: string[];
+  /** Posición real de cada punto (p. ej. fecha en ms) cuando las observaciones no son equidistantes. */
+  xs?: number[];
   series: LSeries[];
   fmt?: (v: number) => string;
   tickFmt?: (v: number) => string;
@@ -49,7 +51,7 @@ export function LineChart(props: LineChartProps) {
 }
 
 function LinePlot({
-  labels, series, fmt, tickFmt, band, refs = [], zero, curve = 'linear', shadeFrom, domain, ticks: tickOverride,
+  labels, xs, series, fmt, tickFmt, band, refs = [], zero, curve = 'linear', shadeFrom, domain, ticks: tickOverride,
   endLabels = 'first', area, w, h,
 }: LineChartProps & { w: number; h: number }) {
   const { setTip } = useFrame();
@@ -87,7 +89,19 @@ function LinePlot({
     });
     const pr = Math.max(8, ...series.map((s, i) => (shownEnds[i] && lastIdx[i] >= 0 ? textW(vf(s.values[lastIdx[i]]!), 11, 600) + 12 : 0)));
     const N = labels.length;
-    const x = scaleLinear().domain([0, Math.max(1, N - 1)]).range(N === 1 ? [(pl + w - pr) / 2, (pl + w - pr) / 2] : [pl + 4, w - pr]);
+    const pos = xs && xs.length === N && N > 1 ? xs : labels.map((_, i) => i);
+    const sx = scaleLinear().domain([pos[0], N > 1 ? pos[N - 1] : pos[0] + 1]).range(N === 1 ? [(pl + w - pr) / 2, (pl + w - pr) / 2] : [pl + 4, w - pr]);
+    // Índice (también fraccionario: medio paso antes de una proyección) → píxel.
+    const x = (i: number) => {
+      const a = Math.max(0, Math.min(N - 1, Math.floor(i)));
+      const b = Math.min(N - 1, a + 1);
+      return sx(pos[a] + (pos[b] - pos[a]) * (i - a));
+    };
+    const cerca = (px: number) => {
+      let k = 0;
+      for (let i = 1; i < N; i++) if (Math.abs(x(i) - px) < Math.abs(x(k) - px)) k = i;
+      return k;
+    };
     const gen = d3line<[number, number | null]>()
       .defined((d) => d[1] != null && Number.isFinite(d[1]))
       .x((d) => x(d[0]))
@@ -125,8 +139,8 @@ function LinePlot({
         edge = a;
       }
     }
-    return { x, y, ticks, tf, vf, pl, pr, paths, area: areaPath, xl, lastIdx, shownEnds, pt, pb };
-  }, [labels, series, fmt, tickFmt, band, refs, zero, curve, domain, tickOverride, endLabels, area, w, h]);
+    return { x, cerca, y, ticks, tf, vf, pl, pr, paths, area: areaPath, xl, lastIdx, shownEnds, pt, pb };
+  }, [labels, xs, series, fmt, tickFmt, band, refs, zero, curve, domain, tickOverride, endLabels, area, w, h]);
 
   const { x, y } = g;
   // Etiquetas finales separadas al menos 12px en vertical para que no se pisen.
@@ -146,7 +160,7 @@ function LinePlot({
   function move(e: React.MouseEvent<SVGRectElement>) {
     const r = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - r.left + g.pl;
-    const i = Math.max(0, Math.min(N - 1, Math.round(x.invert(px))));
+    const i = g.cerca(px);
     setHi(i);
     setTip({
       x: x(i),

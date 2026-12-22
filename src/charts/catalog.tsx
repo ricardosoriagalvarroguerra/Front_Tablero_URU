@@ -9,12 +9,14 @@ import { LineChart } from '../viz/LineChart';
 import { BarChart, HBars, toneColor } from '../viz/BarChart';
 import { DotScale } from '../viz/DotScale';
 import { MapaUY } from '../viz/MapaUY';
+import { Scatter } from '../viz/Scatter';
+import { HeatGrid } from '../viz/HeatGrid';
 import { derivados, META, POTENCIAL } from '../analytics';
 import { polarityOf } from '../tone';
 import { n, sg } from '../fmt';
 
 export type TabId =
-  | 'resumen' | 'precios' | 'actividad' | 'fiscal' | 'agro' | 'externo' | 'mercados' | 'energia'
+  | 'resumen' | 'precios' | 'actividad' | 'fiscal' | 'agro' | 'externo' | 'mercados'
   | 'region' | 'historico' | 'analisis' | 'biblioteca';
 
 export const CATEGORIAS = [
@@ -22,7 +24,8 @@ export const CATEGORIAS = [
 ] as const;
 export type Categoria = (typeof CATEGORIAS)[number];
 
-export type Forma = 'Línea' | 'Barras' | 'Ranking' | 'Escala' | 'Mapa';
+export type Forma = 'Línea' | 'Barras' | 'Ranking' | 'Escala' | 'Dispersión' | 'Calor' | 'Mapa';
+export const FORMAS: Forma[] = ['Línea', 'Barras', 'Ranking', 'Escala', 'Dispersión', 'Calor', 'Mapa'];
 
 export interface ChartDef {
   id: string;
@@ -43,12 +46,59 @@ const p2 = (v: number) => `${n(v, 2)}%`;
 const s1 = (v: number) => `${sg(v, 1)}%`;
 const usdM = (v: number) => `${n(v, 0)}`;
 
-/** Años del histórico: «2026*» = dato vigente del año en curso. */
+/** Años del histórico: «2026*» = dato vigente del año en curso. Un año sin dato queda como hueco visible. */
 function hist(k: Kpi | undefined) {
   const h = k?.historico ?? [];
-  return { labels: h.map((p) => p.periodo), values: h.map((p) => p.valor) };
+  const labels: string[] = [];
+  const values: (number | null)[] = [];
+  h.forEach((p, i) => {
+    const a = Number(p.periodo.slice(0, 4));
+    const prev = i ? Number(h[i - 1].periodo.slice(0, 4)) : NaN;
+    for (let y = prev + 1; y < a; y++) {
+      labels.push(String(y));
+      values.push(null);
+    }
+    labels.push(p.periodo);
+    values.push(p.valor);
+  });
+  return { labels, values };
 }
-const prom = (vals: number[]) => vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
+const prom = (vals: (number | null)[]) => {
+  const v = vals.filter((x): x is number => x != null);
+  return v.reduce((a, b) => a + b, 0) / Math.max(1, v.length);
+};
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** Mes corrido de cada etiqueta («ago», «jun*»); null si alguna no es un mes. */
+function corridos(per: string[]): number[] | null {
+  let vuelta = 0;
+  let ant = -1;
+  const out: number[] = [];
+  for (const p of per) {
+    const m = MESES.indexOf(p.replace('*', ''));
+    if (m < 0) return null;
+    if (m <= ant) vuelta += 12;
+    ant = m;
+    out.push(m + vuelta);
+  }
+  return out;
+}
+/** Posición real en el tiempo de una serie corta: por fecha exacta o por mes. */
+const posiciones = (k: Kpi) => k.fechas?.map((f) => Date.parse(f)) ?? corridos(k.periodos ?? []) ?? undefined;
+/** Columnas mensuales con los meses sin dato como hueco, no comprimidos. */
+function conHuecos(k: Kpi): { labels: string[]; values: (number | null)[] } {
+  const per = k.periodos ?? [];
+  const c = corridos(per);
+  if (!c) return { labels: per, values: k.spark };
+  const labels: string[] = [];
+  const values: (number | null)[] = [];
+  for (let m = c[0]; m <= c[c.length - 1]; m++) {
+    const i = c.indexOf(m);
+    labels.push(i >= 0 ? per[i] : MESES[m % 12]);
+    values.push(i >= 0 ? k.spark[i] : null);
+  }
+  return { labels, values };
+}
 
 const NOTCH_SP = ['BBB−', 'BBB', 'BBB+', 'A−'];
 const NOTCH_MO = ['Baa3', 'Baa2', 'Baa1', 'A3'];
@@ -81,7 +131,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'ipc_mensual', title: 'Inflación mensual', cat: 'Precios y BCU', tab: 'precios', forma: 'Barras',
       source: ipcm.source, asof: ipcm.asof, note: 'Variación del IPC en cada mes.', tags: ['ipc', 'inflación', 'mensual'],
-      render: () => <BarChart labels={ipcm.periodos ?? []} values={ipcm.spark} fmt={p2} tickFmt={(v) => n(v, 1)} />,
+      render: () => <BarChart {...conHuecos(ipcm)} fmt={p2} tickFmt={(v) => n(v, 1)} />,
     });
   }
   if (d.actividad.ipcRubros.length) {
@@ -93,14 +143,14 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
   }
   const tpm = kp('tpm');
   if (tpm && ipc) {
-    const anios = (tpm.historico ?? []).map((h) => h.periodo);
-    const ipcBy = Object.fromEntries((ipc.historico ?? []).map((h) => [h.periodo, h.valor]));
+    const hi = hist(ipc);
+    const ht = hist(tpm);
     add({
-      id: 'tpm_ipc', title: 'Tasa de política e inflación', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
-      source: 'BCU · INE', asof: tpm.asof, note: 'TPM a fin de año frente a la inflación del año (2026* = último dato).', tags: ['tpm', 'tasa', 'copom', 'ipc'],
+      id: 'tpm_ipc', title: 'Inflación y tasa de política', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
+      source: 'INE · BCU', asof: `${hi.labels[0]}–2026`, note: 'IPC dic/dic y TPM a fin de año; antes de sep-2020 el BCU no usaba tasa. Banda: rango meta vigente (3–6%).', tags: ['tpm', 'tasa', 'copom', 'ipc', 'histórico'],
       render: () => (
-        <LineChart labels={anios} series={[{ name: 'TPM', values: (tpm.historico ?? []).map((h) => h.valor) }, { name: 'IPC i/a', values: anios.map((a) => ipcBy[a] ?? null) }]}
-          fmt={p2} tickFmt={(v) => n(v, 0)} endLabels="all" />
+        <LineChart labels={hi.labels} series={[{ name: 'Inflación', values: hi.values }, { name: 'Tasa de política', values: hi.labels.map((a) => { const k = ht.labels.findIndex((x) => x.slice(0, 4) === a.slice(0, 4)); return k >= 0 ? ht.values[k] : null; }), color: 'var(--c2)' }]}
+          fmt={p2} tickFmt={(v) => n(v, 0)} band={{ from: META.piso, to: META.techo, label: 'meta 3–6%' }} endLabels="all" zero />
       ),
     });
   }
@@ -137,7 +187,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'dolar', title: 'Dólar interbancario', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
       source: tc.source, asof: tc.asof, note: 'Pesos por dólar; peso en flotación, sin intervención del BCU.', tags: ['dólar', 'tipo de cambio', 'peso'],
-      render: () => <LineChart labels={tc.periodos ?? []} series={[{ name: 'UYU/USD', values: tc.spark }]} fmt={(v) => n(v, 2)} tickFmt={(v) => n(v, 1)} />,
+      render: () => <LineChart labels={tc.periodos ?? []} xs={posiciones(tc)} series={[{ name: 'UYU/USD', values: tc.spark }]} fmt={(v) => n(v, 2)} tickFmt={(v) => n(v, 1)} />,
     });
   }
   const res = kp('reservas');
@@ -145,7 +195,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'reservas', title: 'Reservas internacionales', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
       source: res.source, asof: res.asof, note: 'Activos de reserva del BCU a fin de mes, en millones de US$.', tags: ['reservas', 'bcu'],
-      render: () => <LineChart labels={res.periodos ?? []} series={[{ name: 'US$ M', values: res.spark }]} fmt={usdM} />,
+      render: () => <LineChart labels={res.periodos ?? []} xs={posiciones(res)} series={[{ name: 'US$ M', values: res.spark }]} fmt={usdM} />,
     });
   }
 
@@ -173,7 +223,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'desempleo', title: 'Desempleo', cat: 'Actividad y empleo', tab: 'actividad', forma: 'Línea',
       source: des.source, asof: des.asof, note: 'Tasa de desempleo mensual (ECH).', tags: ['desempleo', 'empleo', 'ech', 'trabajo'],
-      render: () => <LineChart labels={des.periodos ?? []} series={[{ name: 'Desempleo', values: des.spark }]} fmt={p1} />,
+      render: () => <LineChart labels={des.periodos ?? []} xs={posiciones(des)} series={[{ name: 'Desempleo', values: des.spark }]} fmt={p1} />,
     });
   }
   const sal = kp('salario_real');
@@ -181,7 +231,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'salario_real', title: 'Salario real (i/a)', cat: 'Actividad y empleo', tab: 'actividad', forma: 'Barras',
       source: sal.source, asof: sal.asof, note: 'Variación interanual del salario real (IMS deflactado por IPC).', tags: ['salario', 'ingresos', 'ims'],
-      render: () => <BarChart labels={sal.periodos ?? []} values={sal.spark} fmt={(v) => `${sg(v, 2)}%`} color={(v, i) => toneColor(v, 'up', i === sal.spark.length - 1)} />,
+      render: () => { const c = conHuecos(sal); return <BarChart {...c} fmt={(v) => `${sg(v, 2)}%`} color={(v, i) => toneColor(v, 'up', i === c.values.length - 1)} />; },
     });
   }
 
@@ -225,7 +275,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'novillo', title: 'Novillo gordo', cat: 'Agro', tab: 'agro', forma: 'Línea',
       source: nov.source, asof: nov.asof, note: 'US$ por kg carcasa (grilla ACG).', tags: ['novillo', 'carne', 'ganado', 'precio'],
-      render: () => <LineChart labels={nov.periodos ?? []} series={[{ name: 'US$/kg', values: nov.spark }]} fmt={(v) => n(v, 2)} tickFmt={(v) => n(v, 1)} />,
+      render: () => <LineChart labels={nov.periodos ?? []} xs={posiciones(nov)} series={[{ name: 'US$/kg', values: nov.spark }]} fmt={(v) => n(v, 2)} tickFmt={(v) => n(v, 1)} />,
     });
   }
   const prodExp = G.productos.filter((p) => p.exportUsd != null).sort((a, b) => (b.exportUsd ?? 0) - (a.exportUsd ?? 0));
@@ -253,7 +303,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     add({
       id: 'export_mensual', title: 'Exportaciones mensuales', cat: 'Externo', tab: 'externo', forma: 'Barras',
       source: ex.source, asof: ex.asof, note: 'Millones de US$ por mes (incluye zonas francas).', tags: ['exportaciones', 'comercio'],
-      render: () => <BarChart labels={ex.periodos ?? []} values={ex.spark} fmt={usdM} />,
+      render: () => <BarChart {...conHuecos(ex)} fmt={usdM} />,
     });
   }
   add({
@@ -313,12 +363,12 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
   // ── Energía ────────────────────────────────────────────────────────
   const N = d.energia;
   add({
-    id: 'matriz', title: 'Matriz de generación eléctrica', cat: 'Energía', tab: 'energia', forma: 'Ranking',
+    id: 'matriz', title: 'Matriz de generación eléctrica', cat: 'Energía', tab: 'agro', forma: 'Ranking',
     source: N.source, asof: N.asof.split('·')[0].trim(), note: '% de la generación por fuente.', tags: ['energía', 'renovable', 'eólica', 'hidráulica'],
     render: () => <HBars items={[...N.matriz].sort((a, b) => b.pct - a.pct).map((m) => ({ label: m.nombre, value: m.pct, strong: m.id !== 'termica' }))} fmt={p1} emphasis={false} />,
   });
   add({
-    id: 'combustibles', title: 'Precios de combustibles', cat: 'Energía', tab: 'energia', forma: 'Ranking',
+    id: 'combustibles', title: 'Precios de combustibles', cat: 'Energía', tab: 'agro', forma: 'Ranking',
     source: 'URSEA · ANCAP', asof: (N.asof.split('·')[1] ?? N.asof).trim(), note: 'Pesos por litro (supergás por kg), precio máximo de venta al público.', tags: ['combustibles', 'nafta', 'gasoil', 'ancap'],
     render: () => <HBars items={N.combustibles.map((c) => ({ label: c.producto, value: c.precio, note: c.unidad }))} fmt={(v) => n(v, 2)} />,
   });
@@ -331,12 +381,12 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     const base = h.values.slice(0, h.labels.findIndex((l) => l.includes('*')) >= 0 ? h.labels.findIndex((l) => l.includes('*')) : undefined);
     const avg = prom(base.length ? base : h.values);
     // Solo se colorea cuando la serie cambia de signo (si todo es déficit, el color no informa).
-    const neg = h.values.some((v) => v < 0) && h.values.some((v) => v > 0);
+    const neg = h.values.some((v) => v != null && v < 0) && h.values.some((v) => v != null && v > 0);
     add({
       id: `hist_${k.id}`, title: `${k.label} · serie anual`, cat: 'Histórico', tab: 'historico', forma: 'Barras',
       source: k.source, asof: k.historicoNota ?? k.asof, note: k.historicoNota, tags: ['histórico', 'anual', k.label.toLowerCase()],
       render: () => (
-        <BarChart labels={h.labels.map((l) => (l.length > 4 ? l.replace(/^20/, '’') : l.replace(/^20/, '’')))} values={h.values} fmt={(v) => k.fmt(v)}
+        <BarChart labels={h.labels.map((l) => (l.length > 4 ? l.replace(/^20/, '’') : l.replace(/^20/, '’')))} values={h.values} fmt={(v) => k.fmt(v).replace(/^-/, '−')}
           refs={[{ value: avg, label: `prom. ${n(avg, Math.abs(avg) >= 100 ? 0 : 1)}` }]}
           color={(v, i) => (neg && pol !== 'none' ? toneColor(v, pol, i === h.values.length - 1) : i === h.values.length - 1 ? 'var(--fg)' : 'var(--axis-cur)')} />
       ),
@@ -361,14 +411,49 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     });
     add({
       id: `region_tray_${ind.id}`, title: `${ind.label} · Uruguay vs región`, cat: 'Región', tab: 'region', forma: 'Línea',
-      source: 'FMI · WEO', asof: R.vintage ?? '', note: 'Uruguay frente a la mediana de 9 países y Bolivia; zona sombreada = proyección.', tags: ['región', 'fmi', ind.label.toLowerCase()],
+      source: 'FMI · WEO', asof: R.vintage ?? '', note: 'Uruguay frente a la mediana de nueve países, Brasil y Paraguay; zona sombreada = proyección.', tags: ['región', 'fmi', ind.label.toLowerCase()],
       render: () => <RegionTrayectoria data={R} indId={ind.id} />,
     });
     void nombre; void f;
   });
 
+  const val = (ind: string, iso: string, a: number) => R.datos[ind]?.[iso]?.find((p) => p.anio === a)?.valor ?? null;
+  const anioR = Math.max(0, ...Object.values(R.datos.NGDP_RPCH ?? {}).flatMap((s) => s.filter((p) => p.anio <= 2026).map((p) => p.anio)));
+  if (anioR && R.datos.GGXCNL_NGDP && R.datos.GGXWDG_NGDP) {
+    add({
+      id: 'region_fiscal', title: 'Déficit y deuda en la región', cat: 'Región', tab: 'region', forma: 'Dispersión',
+      source: 'FMI · WEO', asof: `${anioR} (proy.)`, note: 'Resultado fiscal y deuda bruta del gobierno, % del PIB. Cruces: mediana de los nueve países.', tags: ['fiscal', 'deuda', 'comparación', 'región'],
+      render: () => {
+        const pts = R.paises.flatMap((p) => { const x = val('GGXCNL_NGDP', p.iso, anioR); const y = val('GGXWDG_NGDP', p.iso, anioR); return x != null && y != null ? [{ id: p.iso, label: p.nombre, x, y, strong: p.iso === 'URY' }] : []; });
+        return <Scatter points={pts} xLabel="resultado fiscal, % PIB" yLabel="deuda, % PIB" xFmt={s1} yFmt={p1} xRef={mediana(pts.map((p) => p.x)) ?? undefined} yRef={mediana(pts.map((p) => p.y)) ?? undefined} corners={['más deuda y déficit', 'más deuda, menos déficit', 'menos deuda, más déficit', 'más holgura']} />;
+      },
+    });
+    add({
+      id: 'region_panorama', title: 'Panorama regional', cat: 'Región', tab: 'region', forma: 'Calor',
+      source: 'FMI · WEO', asof: String(anioR), note: 'Color según la distancia al promedio de los nueve países: azul favorable, naranja desfavorable.', tags: ['comparación', 'países', 'región'],
+      render: () => <RegionPanorama data={R} anio={anioR} />,
+    });
+  }
+
   // ── Análisis ───────────────────────────────────────────────────────
   const Z = d.analisis;
+  const sig = d.indicadores.flatMap((k) => {
+    const h = (k.historico ?? []).filter((p) => !p.periodo.includes('*')).map((p) => p.valor);
+    if (h.length < 6 || ['tipo_cambio', 'exportaciones', 'novillo', 'ubi_hist'].includes(k.id)) return [];
+    const m = prom(h);
+    const sd = Math.sqrt(prom(h.map((v) => (v - m) ** 2)));
+    return sd > 0 ? [{ k, z: (k.value - m) / sd, m, desde: k.historico![0].periodo }] : [];
+  });
+  if (sig.length >= 4) {
+    add({
+      id: 'hoy_vs_historia', title: 'Hoy frente a su historia', cat: 'Análisis', tab: 'analisis', forma: 'Escala',
+      source: 'Cálculo propio con las series anuales', asof: Z.asof, note: 'Distancia del dato actual al promedio 2015–2025 de cada serie, en desvíos estándar. Más allá de ±1 es inusual.', tags: ['desvíos', 'histórico', 'comparación'],
+      render: () => (
+        <DotScale domain={[-3, 3]} ticks={[-2, -1, 0, 1, 2]} fmt={(v) => sg(v, 0)} band={{ from: -1, to: 1 }} cuts={[{ value: 0 }]}
+          rows={[...sig].sort((a, b) => b.z - a.z).map(({ k, z, m, desde }) => { const pol = polarityOf(k.id); return { label: k.label, value: Math.max(-3, Math.min(3, z)), display: `${sg(z, 1)} σ`, tone: Math.abs(z) < 1 || pol === 'none' ? 'ink' as const : (pol === 'up') === z > 0 ? 'up' as const : 'dn' as const, note: `hoy ${k.fmt(k.value)}${k.unit ? ' ' + k.unit : ''} · promedio ${n(m, 1)} desde ${desde}` }; })} />
+      ),
+    });
+  }
   add({
     id: 'semaforo', title: 'Semáforo macro', cat: 'Análisis', tab: 'resumen', forma: 'Escala',
     source: 'Lectura del tablero', asof: Z.asof, note: 'Puntaje 1 (frágil) a 5 (sólido) por dimensión; azul sólido, naranja frágil.', tags: ['semáforo', 'diagnóstico'],
@@ -441,7 +526,25 @@ export function RegionTrayectoria({ data, indId }: { data: RegionData; indId: st
       series={[
         { name: 'Uruguay', values: anios.map((a) => val('URY', a)) },
         { name: 'Mediana regional', values: med, color: 'var(--fg-3)', dash: true },
-        { name: 'Bolivia', values: anios.map((a) => val('BOL', a)), color: 'var(--up)' },
+        { name: 'Brasil', values: anios.map((a) => val('BRA', a)), color: 'var(--c2)' },
+        { name: 'Paraguay', values: anios.map((a) => val('PRY', a)), color: 'var(--c3)' },
       ]} />
   );
+}
+
+/** Nueve países por seis indicadores en un año: dónde está mejor y peor cada uno. */
+export function RegionPanorama({ data, anio }: { data: RegionData; anio: number }) {
+  const cols = data.indicadores.map((i) => ({ id: i.id, label: ({ NGDP_RPCH: 'PIB', PCPIEPCH: 'Inflación', GGXWDG_NGDP: 'Deuda', GGXCNL_NGDP: 'Fiscal', BCA_NGDPD: 'Cta. cte.', LUR: 'Desempleo' } as Record<string, string>)[i.id] ?? i.label, polarity: i.polaridad }));
+  const celda = (ind: string, iso: string) => data.datos[ind]?.[iso]?.find((p) => p.anio === anio)?.valor ?? null;
+  // Distancia robusta (mediana y desvío absoluto mediano): Argentina no tapa a los demás.
+  const est = Object.fromEntries(cols.map((c) => {
+    const v = data.paises.map((p) => celda(c.id, p.iso)).filter((x): x is number => x != null);
+    const m = mediana(v) ?? 0;
+    return [c.id, { m, s: (mediana(v.map((x) => Math.abs(x - m))) ?? 0) * 1.4826 || 1 }];
+  }));
+  const rows = [...data.paises].sort((a, b) => Number(b.iso === 'URY') - Number(a.iso === 'URY')).map((p) => ({
+    id: p.iso, label: p.nombre, strong: p.iso === 'URY',
+    cells: Object.fromEntries(cols.map((c) => { const v = celda(c.id, p.iso); return [c.id, { v, z: v != null ? (v - est[c.id].m) / est[c.id].s : null }]; })),
+  }));
+  return <HeatGrid cols={cols} rows={rows} fmt={(v) => n(v, 1)} />;
 }
