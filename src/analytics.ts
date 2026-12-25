@@ -26,7 +26,6 @@ export interface Derivado {
 }
 
 const c = (v: number, d = 1) => v.toFixed(d).replace('.', ',');
-const sg = (v: number, d = 1) => `${v > 0 ? '+' : ''}${c(v, d)}`;
 
 function val(kpis: Kpi[], id: string): number | null {
   const k = kpis.find((x) => x.id === id);
