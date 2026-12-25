@@ -1,6 +1,6 @@
 import { Area, KpiTile, Lead, Panel, StatTile, TabGrid } from '../components/ui';
 import { n, sg } from '../fmt';
-import { ChartPanel, type TabProps } from './common';
+import { ChartPanel, FitTable, type TabProps } from './common';
 
 /** Agro y energía: lo que el país produce y con qué lo mueve. */
 export function Agro({ d, C, K, openKpi, openChart }: TabProps) {
@@ -9,7 +9,7 @@ export function Agro({ d, C, K, openKpi, openChart }: TabProps) {
   const H = N.hidrogeno;
   return (
     <TabGrid areas={['l l l', 'k k k', 'a t t', 'e m c']} cols="1fr 1fr 1fr" rows="auto auto minmax(0, 1.35fr) minmax(0, 1fr)">
-      <Lead area="l" title={`El agro aporta ${n(G.participacionAgro, 0)}% de las exportaciones y la electricidad es ${n(N.renovablePct, 0)}% renovable`}>
+      <Lead area="l" fecha={d.analisis.asof} title={`El agro aporta ${n(G.participacionAgro, 0)}% de las exportaciones y la electricidad es ${n(N.renovablePct, 0)}% renovable`}>
         {d.analisis.lecturas.agro} {d.analisis.lecturas.energia}
       </Lead>
       <Area area="k">
@@ -23,11 +23,11 @@ export function Agro({ d, C, K, openKpi, openChart }: TabProps) {
         </div>
       </Area>
       <ChartPanel c={C.novillo} area="a" openChart={openChart} meta="US$/kg carcasa" />
-      <Panel area="t" title="Productos de exportación" meta={G.asof}>
-        <table className="tbl">
-          <thead><tr><th>Producto</th><th>Precio</th><th>Var.</th><th>Export. US$ M</th><th style={{ width: '30%' }}>% del total</th></tr></thead>
-          <tbody>
-            {G.productos.map((p) => (
+      <Panel area="t" title="Productos de exportación" meta={G.asof} mh={300}>
+        <FitTable
+          head={<><th>Producto</th><th>Precio</th><th>Var.</th><th>Export. US$ M</th><th style={{ width: '30%' }}>% del total</th></>}
+          items={G.productos}
+          render={(p) => (
               <tr key={p.id} title={p.nota}>
                 <td>{p.nombre}</td>
                 <td>
@@ -45,9 +45,8 @@ export function Agro({ d, C, K, openKpi, openChart }: TabProps) {
                   ) : <span className="subtle">—</span>}
                 </td>
               </tr>
-            ))}
-          </tbody>
-        </table>
+          )}
+        />
       </Panel>
       <ChartPanel c={C.agro_destinos} area="e" openChart={openChart} />
       <ChartPanel c={C.matriz} area="m" openChart={openChart} />

@@ -19,19 +19,22 @@ BDR **PostgreSQL** (`uruguay`).
 > verificación cruzada de las cifras titulares. Lo no corroborable se marca `s/d`.
 > Ver [`docs/SOURCES.md`](docs/SOURCES.md).
 
-## Coyuntura (snapshot 22-dic-2026)
+## Coyuntura (snapshot 24-dic-2026)
 
 Yamandú Orsi (Frente Amplio) cerca de cumplir dos años de gobierno, con Gabriel Oddone
-en Economía. El **PIB del 3T creció 1,5% i/a** (+1,1% desestacionalizado) y revirtió la caída
-del 2T, con energía, construcción y refinería al frente y el comercio en baja; en nueve meses
-suma +0,7% y el Gobierno sigue viendo **~1,3–1,4%** en 2026. La **inflación está en 5,04%**
-(nov), sobre el centro de la meta (4,5%) y dentro del rango 3–6%. El **dólar** tocó $41,81 el
-15-dic, máximo del año, y cedió a **$41,41** el 21-dic. El BCU decide la TPM (**6,00%**) el
-**23-dic**; los operadores esperan 6,25%. El **desempleo subió a 6,9%** (nov) porque más gente
-busca trabajo: el empleo también creció. La DGI sumó su segundo mes en alza (+4,7% real), pero
-el déficit del SPG sigue en **−4,7% del PIB** (12m a oct). El novillo se estabilizó en US$5,68
-y OPYPA proyecta que el PIB agropecuario pase de −0,6% en 2026 a +2,1% en 2027. El riesgo país
-(**86 pb**) sigue siendo el menor de la región.
+en Economía. El **BCU subió la tasa de política a 6,25%** el 23-dic, la segunda suba en tres
+reuniones, con la **inflación en 5,04%** (nov), sobre el centro de la meta (4,5%) y dentro del
+rango 3–6%; espera un techo cerca de 6% en febrero. La próxima decisión es el 11-feb-2027. El
+**PIB del 3T creció 1,5% i/a** (+1,1% desestacionalizado), con energía, construcción y refinería
+al frente y el comercio en baja; en nueve meses suma +0,7%. El **dólar** tocó $41,81 el 15-dic,
+máximo del año, y cedió a **$41,30**. El **desempleo subió a 6,9%** (nov) porque más gente busca
+trabajo. La DGI sumó su segundo mes en alza (+4,7% real), pero el déficit del SPG sigue en
+**−4,7% del PIB** (12m a oct). El novillo se estabilizó en US$5,68 y el riesgo país (**86 pb**)
+sigue siendo el menor de la región.
+
+De los 17 indicadores principales, 14 se actualizan solos dos veces por día desde la fuente
+oficial (ver el README de **Back_Tablero_URU**). El novillo de la ACG, el riesgo país (EMBI y UBI), las
+noticias, la agenda y el análisis se cargan a mano y llevan su fecha.
 
 ## Adaptación respecto de los tableros de Bolivia y Argentina
 

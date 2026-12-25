@@ -1,4 +1,4 @@
-# Fuentes y procedencia de los datos · snapshot Uruguay 22-dic-2026
+# Fuentes y procedencia de los datos · snapshot Uruguay 24-dic-2026
 
 Datos revisados contra fuentes **oficiales/primarias** (INE, BCU, MEF/UGD, INAC/ACG,
 Uruguay XXI, DGI, MIEM/UTE/ADME, FMI) y, cuando la primaria no era accesible, contra
@@ -7,16 +7,15 @@ Búsqueda, Montevideo Portal, Infobae/EFE, Bloomberg Línea). **No se inventan c
 lo no verificable se marca `s/d`; lo que no pudo re-verificarse en este corte conserva
 su **fecha original** y se rotula **«sin actualizar»** en la interfaz.
 
-> **Método de este corte.** El dólar sale del **web service oficial del BCU** (17 cotizaciones,
-> 27-nov a 21-dic) y el empleo, la industria y OPYPA, de las páginas de gub.uy. El sitio
-> bcu.gub.uy no fue accesible (falla su certificado) y tampoco sus PDF de encuestas, por lo que
-> esas cifras se tomaron de medios que las citan, leídos completos. Confianza **Alta** = fuente
-> oficial o dos o más fuentes que coinciden; **Media** = una sola fuente secundaria.
+> **Método de este corte.** Catorce de los 17 indicadores principales salen de la publicación oficial leída por la
+> ingesta (tabla de tareas en el README de Back_Tablero_URU) y se comprobó que el valor cargado acá es el mismo.
+> El resto conserva la fuente citada abajo. Confianza **Alta** = fuente oficial o dos o más fuentes que
+> coinciden; **Media** = una sola fuente secundaria.
 
-> **Coyuntura (22-dic-2026):** PIB 3T +1,5% i/a (+1,1% t/t; nueve meses +0,7%); IPC nov 5,04%
-> (sobre el centro 4,5%, dentro del rango 3–6%); dólar $41,413 (21-dic) tras el máximo del año
-> de $41,806 (15-dic); TPM 6,00% (próxima reunión **23-dic**); desempleo nov 6,9%; DGI nov +4,7%
-> real; déficit SPG −4,7% del PIB (12m a oct); exportaciones nov +3% (ene-nov +1%); EMBI 86 pb.
+> **Coyuntura (24-dic-2026):** TPM 6,25% desde el **23-dic** (próxima reunión 11-feb-2027); IPC nov 5,04%
+> (sobre el centro 4,5%, dentro del rango 3–6%); PIB 3T +1,5% i/a (+1,1% t/t; nueve meses +0,7%); dólar $41,300
+> (24-dic) tras el máximo del año de $41,806 (15-dic); desempleo nov 6,9%; DGI nov +4,7% real; déficit SPG
+> −4,7% del PIB (12m a oct); exportaciones nov +3% (ene-nov +1%); reservas US$18.527 M (23-dic); EMBI 86 pb.
 
 ## Módulo A — Indicadores macro (15 KPIs)
 
@@ -26,19 +25,46 @@ su **fecha original** y se rotula **«sin actualizar»** en la interfaz.
 | Serie IPC i/a jun→sep | 4,25 · 4,27 · 4,55 · 4,68 | 2026 | [Ámbito (jul)](https://www.ambito.com/uruguay/la-inflacion-se-mantuvo-practicamente-estable-julio-y-alcanzo-el-427-n6307435), [Montevideo Portal (sep)](https://www.montevideo.com.uy/Noticias/Inflacion-interanual-subio-al-4-68-en-setiembre-por-encima-de-la-meta-del-BCU-uc977605) | Alta |
 | IPC mensual | 0,30% | nov 2026 | INE vía El Observador, Infobae/EFE | Alta |
 | PIB i/a | +1,5% (+1,1% t/t; 2T revisado a −0,6% t/t) | 3T 2026 | BCU vía [Búsqueda](https://www.busqueda.com.uy/economia/la-economia-repunto-el-tercer-trimestre-el-pib-crecio-15-frente-igual-periodo-del-ano-anterior-n5420502), [la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/la-economia-se-recupero-en-el-tercer-trimestre/), [Infobae](https://www.infobae.com/america/america-latina/2026/12/17/la-economia-uruguaya-recupero-impulso-en-el-tercer-trimestre-pero-crecera-menos-de-lo-esperado-en-2026/) | Alta |
-| TPM | 6,00% | COPOM 16-nov | BCU vía [Infobae/EFE](https://www.infobae.com/america/agencias/2026/11/16/uruguay-mantiene-en-6-su-tasa-de-politica-monetaria/), [El Observador](https://www.elobservador.com.uy/bcu-mantuvo-la-tasa-6-un-escenario-inflacion-controlada-n6064058) | Alta |
+| TPM | **6,25%** | COPOM 23-dic | [BCU, comunicado](https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=583); [la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/la-inflacion-pierde-su-contrapeso-y-el-bcu-eleva-la-tasa-de-interes/), [Ámbito](https://www.ambito.com/uruguay/economia/guillermo-tolosa-anticipo-que-la-inflacion-tocara-un-techo-febrero-y-comenzara-bajar-marzo-n6359340) | Alta |
 | Suba a 6,00% | +25 pb | 8-oct-2026 | [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/uruguay/uruguay-sube-su-tasa-de-interes-al-6-tras-dos-meses-de-inflacion-sobre-el-objetivo/) | Alta |
-| Expectativas 24m | 4,57% (analistas, nov); cierre 2026 5,10% (dic) | nov / dic 2026 | Encuesta BCU vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/las-expectativas-inflacion-subieron-levemente-y-apuntan-un-cierre-ano-51-n6063802) (nov) y [Búsqueda](https://www.busqueda.com.uy/economia/recaudacion-impositiva-pib-produccion-fabril-depositos-expectativas-analistas-uruguay-numeros-n5420455) (dic). El dato a 24 meses de diciembre no se pudo corroborar | Alta |
-| Dólar interbancario | $41,413 (21-dic); 30-nov 40,784 · 4-dic 41,233 · 10-dic 41,540 · **15-dic 41,806** · 18-dic 41,524 | 21-dic | **BCU, web service oficial de cotizaciones**; contraste con [Ámbito](https://www.ambito.com/uruguay/economia/el-dolar-cayo-cuarta-jornada-consecutiva-pero-se-mantuvo-encima-los-41-n6358292) y [Búsqueda](https://www.busqueda.com.uy/economia/el-dolar-oscila-torno-valores-maximos-el-ano-n5420501) | Alta |
-| Reservas BCU | US$18.216 M (nov s/d) | oct 2026 | BCU vía Trading Economics | Media |
+| Expectativas 24m | 4,54% (12 meses 4,56%; cierre 2026 5,10%) | dic 2026 | BCU, encuesta de expectativas (mediana de analistas, CSV) | Alta |
+| Dólar interbancario | $41,300 (24-dic); 30-nov 40,784 · **15-dic 41,806** · 21-dic 41,413 · 22-dic 41,454 · 23-dic 41,363 | 24-dic | **BCU, web service oficial de cotizaciones** | Alta |
+| Reservas BCU | US$18.527 M (30-nov 19.060; récord diario 21.082 el 11-dic-2025) | 23-dic | BCU, serie diaria de activos de reserva | Alta |
 | Desempleo | 6,9% (empleo 60,1%, actividad 64,5%, no registro 21,0%) | nov 2026 | [INE · ECH](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/actividad-empleo-desempleo-ech-noviembre-2026), [Ámbito](https://www.ambito.com/uruguay/economia/el-mercado-laboral-dio-marcha-atras-subio-el-desempleo-tocar-su-menor-nivel-casi-12-anos-n6358264), [Búsqueda](https://www.busqueda.com.uy/economia/nuevos-datos-del-mercado-laboral-dan-lugar-lecturas-disimiles-el-mef-hubo-un-buen-desempeno-n5420749) (EFE publica 21,1% de no registro) | Alta |
-| Salario real i/a | +1,02% (nominal +5,94%) | oct 2026 | [INE · IMS](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-medio-salarios-octubre-2026); real vía [Búsqueda](https://www.busqueda.com.uy/economia/exportaciones-deficit-fiscal-recaudacion-salario-costo-la-construccion-y-tipo-cambio-real-uruguay-numeros-n5419923) | Alta (nominal) / Media (real) |
+| Salario real i/a | +1,02% (nominal +5,94%, precios +4,87%) | oct 2026 | Cálculo del tablero con [INE · IMS](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/indice-medio-salarios-octubre-2026) e IPC: (1+IMS)/(1+IPC)−1 | Alta |
 | Pobreza (personas) | 14,8% | 1S 2026 | INE vía [El Observador](https://www.elobservador.com.uy/economia-y-empresas/pobreza-uruguay-y-fue-148-el-primer-semestre-2026-n6059738), [Infobae](https://www.infobae.com/america/america-latina/2026/10/08/la-pobreza-cayo-casi-3-puntos-en-uruguay-95000-personas-salieron-de-esa-condicion-durante-el-2026/) | Alta |
 | Novillo gordo | US$5,68/kg (sem previa 5,67; récord 6,01 a inicios de nov) | sem 51 (14–20 dic) | ACG vía [Blasina](https://blasinayasociados.com/vuelven-a-subir-los-precios-en-el-mercado-del-gordo-con-la-mirada-puesta-en-las-medidas-sindicales/) | Media |
 | Exportaciones | US$1.100 M (nov, +3%); US$12.524 M ene-nov (+1%) | nov 2026 | Uruguay XXI vía [la diaria](https://ladiaria.com.uy/economia/articulo/2026/12/las-exportaciones-de-noviembre-alcanzaron-los-1100-millones-de-dolares-y-aumentaron-3-interanual-segun-uruguay-xxi/), Ámbito, Infobae/EFE (EFE da 12.554; 12.524 cuadra con ene-oct + nov) | Alta |
 | Resultado fiscal SPG | −4,7% PIB sin FSS (GC-BPS −4,1%; intereses 2,4%) | 12m oct 2026 | [MEF](https://www.gub.uy/ministerio-economia-finanzas/datos-y-estadisticas/estadisticas/resultado-del-sector-publico-octubre-2026) vía [Ámbito](https://www.ambito.com/uruguay/el-deficit-fiscal-alcanza-47-del-pib-y-la-carga-intereses-sigue-subiendo-n6351007) | Alta |
-| Deuda bruta SPG | 73,2% PIB | mar 2026 | BCU vía UCU Monitor de Coyuntura (jul-26) | Media-alta |
+| Deuda bruta SPG | 72,5% PIB (US$64.489 M); neta 45,8%; 59% en moneda nacional | jun 2026 | BCU, informe de finanzas públicas | Alta |
 | Riesgo país (EMBI) | 86 pb (nov; ~84 a inicios de dic) | nov 2026 | JP Morgan vía [Bloomberg Línea](https://www.bloomberglinea.com/latinoamerica/asi-se-movio-el-riesgo-pais-en-america-latina-en-noviembre-argentina-y-brasil-en-los-extremos/), [ABC Color](https://www.abc.com.py/economia/2026/12/05/paraguay-mantiene-uno-de-los-menores-riesgos-pais-dentro-de-america-latina/) · serie jun 58 · jul 68 · ago 65 · sep 78 · oct 84 | Media-alta |
+
+## Corte 24-dic-2026 · suba de la tasa y lectura automática
+
+- **COPOM (23-dic):** +25 pb, a 6,25%. Expectativas a dos años: analistas 4,5%, operadores 4,6%, empresas 5%. El BCU
+  ve la inflación subir de forma transitoria sin salir del rango, bajar desde el 2T-27 y converger a 4,5% más
+  despacio que antes; riesgos equilibrados con sesgo al alza en el corto plazo. Reuniones de 2027: 11-feb, 17-mar,
+  5-may, 9-jun, 28-jul, 2-set, 21-oct y 22-dic ([comunicado](https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=583)). Techo cerca de 6% en febrero y muy cerca de
+  4,5% a fines de 2027: el presidente del BCU en Ámbito. Los ~0,8 puntos por debajo de la neutral: la diaria.
+- **Correcciones de este corte**, al leer la fuente primaria:
+  - **Deuda neta y ancla.** El 54,0% que figuraba no era el dato del BCU (45,8% del SPG a junio), y el ancla de
+    65% no se mide sobre el SPG sino sobre la deuda neta de **GC-BPS**: 57,6% a junio según el MEF
+    ([decreto 141/2026](https://www.impo.com.uy/bases/decretos/141-2026),
+    [MEF](https://www.gub.uy/ministerio-economia-finanzas/comunicacion/publicaciones/ancla-deuda-publica-sostenibilidad-fiscal-uruguay)).
+  - **Serie anual de deuda:** mezclaba metodologías; ahora es entera del informe del BCU (2016–2026).
+  - **Intereses:** el titular fiscal restaba el primario de GC-BPS al déficit del SPG y daba 3,0% del PIB; el MEF
+    informa 2,4%.
+  - **Reservas:** la serie estaba corrida un mes (venía de un agregador). Hoy, serie diaria del BCU.
+  - **Base monetaria:** $178.633 M (23-dic); el valor anterior (113.072) no correspondía a la serie oficial.
+  - **Balanza de bienes:** octubre oficial del BCU, FOB sin zonas francas (844 − 1.331 = −487), en lugar de una
+    aproximación.
+  - **PIB:** serie revisada por el BCU con dos decimales y los 10 sectores, incluidos servicios financieros (+2,4%).
+  - **Exportaciones:** agosto oficial US$1.121 M (era una estimación de 1.155).
+  - Las series con meses salteados tenían fechas mal inferidas; ahora están completas o llevan fecha explícita.
+- **Novillo:** se agrega el promedio de INAC en 4ª balanza (US$5,95) como precio aparte. No reemplaza al de la ACG
+  (US$5,68), que es una referencia de consignatarios: son dos mediciones distintas.
+- **Sin dato nuevo (conservan su fecha):** EMBI, bonos y calificaciones, precios internacionales, energía, turismo,
+  destinos, incidencia del IPC por rubro.
 
 ## Corte 22-dic-2026 · qué se actualizó
 
@@ -235,25 +261,24 @@ PIB base 2005 → 2016 (ratios fiscales hasta 2019), ingresos FSS desde 2018, EC
 |---|---|---|---|---|
 | Inflación | 2015–2025 | dic/dic (INE) | INE, Presidencia, BBVA, Bloomberg Línea, Montevideo Portal | Alta (2016 y 2019 Media) |
 | PIB | 2015–2025 | var. anual, base 2016, vintage mar-2026 | UCU Indicadores may-26, Itaú, Banco Mundial | Media-Alta (2019: 0,9 vs 0,35 según vintage) |
-| Tasa de política | 2020–2025 | TPM a fin de año (no existía antes de sep-2020) | BCU, Focus Economics, El Observador | Alta |
+| Tasa de política | 2020–2026 | TPM a fin de año (no existía antes de sep-2020) | BCU, comunicados del COPOM | Alta |
 | Dólar | 2020–2025 | cierre de diciembre, interbancario | El Observador, Ámbito, Montevideo Portal | Media-Alta (2025 calculado) |
-| Reservas | 2015–2025 | activos de reserva a fin de año | Banco Mundial/FMI, Focus, Trading Economics | Media-Alta |
+| Reservas | 2015–2025 | activos de reserva, último día del año | BCU, serie diaria | Alta |
 | Desempleo | 2015–2025 (sin 2021) | promedio anual ECH | INE, CEPAL, MEF, Cuesta Duarte | Media |
 | Salario real | 2015–2025 (sin 2019) | var. del promedio anual | Cuesta Duarte, MEF | Media |
 | Pobreza | 2019, 2023–2025 | personas, método 2017 | INE vía Montevideo Portal, Bloomberg Línea | Media-Alta |
 | Exportaciones | 2017–2019, 2021–2025 | anual, Uruguay XXI c/zonas francas | Uruguay XXI, MercoPress, Presidencia | Media |
 | Resultado fiscal | 2015–2025 | SPG % PIB, sin FSS desde 2018 | MEF, Montevideo Portal, El Observador | Media-Alta |
-| Deuda bruta | 2019–2025 | SPG % PIB, base 2016 | BCU vía UCU Indicadores jul-26 | Media (salto 2025 a confirmar) |
+| Deuda bruta | 2016–2025 | SPG % PIB | BCU, informe de finanzas públicas (una sola metodología) | Alta |
 | Riesgo país UBI | 2019–2025 | UBI fin de año (no se encadena con el EMBI) | República AFAP vía UCU | Media |
-| Cuenta corriente | 2016–2025 | % PIB | BCU vía UCU, Focus, OMC | Media (2016–2018 Baja-Media) |
+| Cuenta corriente | 2016–2025 | % PIB | BCU (2024–2025, cálculo del tablero); antes, BCU vía UCU, Focus, OMC | Alta 2024–2025 · Media antes (2016–2018 Baja-Media) |
 | Calificaciones | 2015–2026 | S&P y Moody's a fin de año | MEF/UGD, Bloomberg Línea, El Observador | Alta en años con acción |
 
 Sin serie anual verificable: novillo (promedio anual), expectativas a 24 meses (sólo 2022–2023),
-dólar 2015–2019, deuda 2015–2018.
+dólar 2015–2019, deuda 2015.
 
-> **Exportaciones de octubre 2026 (US$1.089 M):** coincide con el valor que Uruguay XXI publicó
-> para octubre 2025; el acumulado ene-oct (US$11.430 M vs 11.356 en 2025) sí difiere. Se mantiene
-> con confianza **Media** hasta cotejar el informe mensual oficial.
+> **Exportaciones de octubre 2026 (US$1.089 M):** confirmado con el informe mensual oficial de Uruguay XXI,
+> igual que los otros diez meses del año.
 
 ## Comparador regional (FMI WEO)
 

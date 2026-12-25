@@ -1,6 +1,6 @@
 # Diseño, análisis y decisiones · Tablero URU
 
-Estado al **22-dic-2026**. La sección 00 documenta la versión 1.0 (una pantalla por
+Estado al **24-dic-2026**. La sección 00 documenta la versión 1.0 (una pantalla por
 pestaña + biblioteca de gráficos); la 0 la versión 0.9 y la 0.b la 0.2 (capa analítica);
 las secciones 1–6 conservan las decisiones de la adaptación BOL/ARG → URU.
 
@@ -42,7 +42,7 @@ de fuente del juicio:
 |---|---|---|
 | **Tesis** | Lectura de conjunto: titular, bajada y 6 puntos clave | `ANALISIS.tesis` |
 | **Semáforo macro** | 8 dimensiones con estado, score 1–5, tendencia y dato ancla | `ANALISIS.semaforo` |
-| **Indicadores derivados** | Tasa real ex-ante, brecha vs centro de la meta, anclaje de expectativas, índice de miseria, carga de intereses implícita, crecimiento vs potencial — **calculados en vivo** con fórmula visible y reglas de interpretación | `src/analytics.ts` |
+| **Indicadores derivados** | Tasa real ex-ante, brecha vs centro de la meta, anclaje de expectativas, índice de miseria, carga de intereses (MEF), crecimiento vs potencial — **calculados en vivo** con fórmula visible y reglas de interpretación | `src/analytics.ts` |
 | **Proyecciones** | Tabla MEF / BCU / encuesta / FMI / calificadoras / CEPAL / BBVA, con rango de dispersión | `ANALISIS.proyecciones` |
 | **Escenarios 2027** | Base / optimista / riesgo con probabilidad subjetiva y gatillos observables | `ANALISIS.escenarios` |
 | **Riesgos y catalizadores** | Mapa filtrable ordenado por impacto | `ANALISIS.riesgos` |
@@ -52,9 +52,11 @@ En la BDR vive como documento `jsonb` en la tabla `analisis` (clave `vigente`) y
 en `GET /api/analisis`. Si el backend no expone el endpoint, el front usa la capa
 embebida (no rompe el resto de los datos en vivo).
 
-Reglas de los derivados (umbrales explícitos en `analytics.ts`): tasa real ≥1,5 pp
-contractiva · brecha |≤0,25 pp| «en el centro» · anclaje |≤0,3 pp| «anclado» · índice de
-miseria ≤11 bajo / ≤13,5 intermedio · potencial 1,9% (Comité de Expertos del MEF).
+Reglas de los derivados (umbrales explícitos en `analytics.ts`): tasa real contra una
+neutral de ~2,5% (con la TPM en 6,25% faltaban ~0,8 puntos): ±0,5 pp «cerca de la neutral»,
+por debajo «todavía expansiva» · brecha |≤0,25 pp| «en el centro» · anclaje |≤0,3 pp|
+«anclado» · índice de miseria ≤11 bajo / ≤13,5 intermedio · potencial 1,9% (Comité de
+Expertos del MEF).
 
 ### 0.2 Rediseño de la interfaz
 

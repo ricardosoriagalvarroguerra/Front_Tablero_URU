@@ -1,22 +1,20 @@
 import { Area, KpiTile, Lead, Panel, StatTile, TabGrid } from '../components/ui';
-import { derivados } from '../analytics';
 import { n, sg } from '../fmt';
 import { ChartPanel, FitList, type TabProps } from './common';
 
 export function Fiscal({ d, C, K, openKpi, openChart }: TabProps) {
   const F = d.fiscal;
-  const intereses = derivados(d.indicadores, F).find((x) => x.id === 'intereses');
   const R = F.reglaFiscal;
   const pilares = [
     { k: 'Resultado estructural', v: R.resultadoEstructural != null ? `${n(R.resultadoEstructural, 1)}% PIB` : 's/d', ok: R.resultadoEstructural != null ? R.resultadoEstructural >= -4.0 : null, meta: 'meta 2026: −4,0%' },
     { k: 'Gasto primario real', v: R.topeGastoReal != null ? `${sg(R.topeGastoReal, 1)}%` : 's/d', ok: false, meta: 'superó el tope (2025)' },
     { k: 'Endeudamiento neto', v: R.deudaNetaTope != null ? `tope US$ ${n(R.deudaNetaTope, 0)} M` : 's/d', ok: true, meta: 'bajo el tope (2025)' },
-    { k: 'Ancla de deuda neta', v: '65% PIB', ok: (F.deuda.netaPct ?? 0) <= 65, meta: `hoy ${n(F.deuda.netaPct, 1)}%` },
+    { k: 'Ancla de deuda neta', v: '65% PIB', ok: F.deuda.netaGcPct != null ? F.deuda.netaGcPct <= 65 : null, meta: F.deuda.netaGcPct != null ? `GC-BPS: ${n(F.deuda.netaGcPct, 1)}% (${F.deuda.netaGcAsof})` : 's/d' },
   ];
   const rg = F.resultadoGlobal.pctPib;
   return (
     <TabGrid areas={['l l l', 'k k k', 'b d s', 'a r s']} cols="1.1fr 1.1fr 1fr" rows="auto auto minmax(0, 1fr) minmax(0, 1fr)">
-      <Lead area="l" title={rg != null ? `${rg < 0 ? 'Déficit' : 'Superávit'} de ${n(Math.abs(rg), 1)}% del PIB${intereses?.value != null ? `: ${n(intereses.value, 1)} puntos son intereses` : ''}` : 'Cuentas públicas'}>
+      <Lead area="l" fecha={d.analisis.asof} title={rg != null ? `${rg < 0 ? 'Déficit' : 'Superávit'} de ${n(Math.abs(rg), 1)}% del PIB${F.interesesPct != null ? `; la deuda le cuesta al Gobierno ${n(F.interesesPct, 1)}% en intereses` : ''}` : 'Cuentas públicas'}>
         {d.analisis.lecturas.fiscal}
       </Lead>
       <Area area="k">

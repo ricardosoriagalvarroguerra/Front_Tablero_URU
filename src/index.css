@@ -214,3 +214,8 @@ table.tbl tr:last-child td { border-bottom: 0; }
   html.nota-abierta { --bg: #fff; --fg: #161616; --fg-2: #585858; --fg-3: #8f8f8c; --line: #e7e7e4; }
   @page { margin: 16mm; }
 }
+
+/* Panel secundario que se omite cuando la pantalla es baja y su vecino quedaría cortado. */
+@media (min-width: 1100px) and (max-height: 719px) {
+  .solo-alto { display: none; }
+}

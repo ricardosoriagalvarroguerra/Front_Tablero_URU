@@ -57,3 +57,28 @@ export function FitList<T>({ items, rowH, render, empty }: { items: T[]; rowH: n
     </div>
   );
 }
+
+/** Tabla que muestra sólo las filas que entran en el panel; «+N» cuenta las ocultas. En pantallas apiladas entran todas. */
+export function FitTable<T>({ head, items, render }: { head: ReactNode; items: T[]; render: (it: T) => ReactNode }) {
+  const [ref, { h }] = useSize<HTMLDivElement>();
+  const tabla = useRef<HTMLTableElement>(null);
+  const [nFit, setNFit] = useState(items.length);
+  useLayoutEffect(() => {
+    const t = tabla.current;
+    const fila = t?.tBodies[0].rows[0]?.offsetHeight;
+    if (!t || !fila || h <= 0) return;
+    const entran = (alto: number) => Math.floor((alto - t.tHead!.offsetHeight + 1) / fila);
+    setNFit(entran(h) >= items.length ? items.length : Math.max(1, entran(h - 18)));
+  }, [h, items]);
+  return (
+    <div ref={ref} className="absolute inset-0 overflow-hidden">
+      <table ref={tabla} className="tbl">
+        <thead><tr>{head}</tr></thead>
+        <tbody>{items.slice(0, nFit).map(render)}</tbody>
+      </table>
+      {items.length > nFit && (
+        <div className="absolute bottom-0 right-0 text-[11.5px] subtle" style={{ background: 'var(--bg)', paddingLeft: 8 }}>+{items.length - nFit}</div>
+      )}
+    </div>
+  );
+}

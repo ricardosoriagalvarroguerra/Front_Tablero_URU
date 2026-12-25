@@ -14,7 +14,7 @@ export function Resumen({ d, C, K, openKpi, openChart, openNews }: TabProps) {
   const T = d.analisis.tesis;
   return (
     <TabGrid areas={['l l l', 'k k k', 'g s n', 'h t a']} cols="1.25fr 1fr 1fr" rows="auto auto minmax(0, 1fr) minmax(0, 1fr)">
-      <Lead area="l" title={T.titulo}>{T.bajada}</Lead>
+      <Lead area="l" fecha={d.analisis.asof} title={T.titulo}>{T.bajada}</Lead>
       <Area area="k">
         <div className="kpi-row" style={{ ['--n' as string]: CLAVE.length }}>
           {CLAVE.map((id) => K[id] && <KpiTile key={id} k={K[id]!} onOpen={openKpi} />)}

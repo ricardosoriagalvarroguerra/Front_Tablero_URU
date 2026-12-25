@@ -131,7 +131,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
     const ht = hist(tpm);
     add({
       id: 'tpm_ipc', title: 'Inflación y tasa de política', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
-      source: 'INE · BCU', asof: `${hi.labels[0]}–2026`, note: 'IPC dic/dic y TPM a fin de año; antes de sep-2020 el BCU no usaba tasa. Banda: rango meta vigente (3–6%).', tags: ['tpm', 'tasa', 'copom', 'ipc', 'histórico'],
+      source: 'INE · BCU', asof: `${hi.labels[0]}–${hi.labels[hi.labels.length - 1].slice(0, 4)}`, note: 'IPC dic/dic y TPM a fin de año; antes de sep-2020 el BCU no usaba tasa. Banda: rango meta vigente (3–6%).', tags: ['tpm', 'tasa', 'copom', 'ipc', 'histórico'],
       render: () => (
         <LineChart labels={hi.labels} series={[{ name: 'Inflación', values: hi.values }, { name: 'Tasa de política', values: hi.labels.map((a) => { const k = ht.labels.findIndex((x) => x.slice(0, 4) === a.slice(0, 4)); return k >= 0 ? ht.values[k] : null; }), color: 'var(--c2)' }]}
           fmt={p2} tickFmt={(v) => n(v, 0)} band={{ from: META.piso, to: META.techo, label: 'meta 3–6%' }} endLabels="all" zero />
@@ -178,7 +178,7 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
   if (res) {
     add({
       id: 'reservas', title: 'Reservas internacionales', cat: 'Precios y BCU', tab: 'precios', forma: 'Línea',
-      source: res.source, asof: res.asof, note: 'Activos de reserva del BCU a fin de mes, en millones de US$.', tags: ['reservas', 'bcu'],
+      source: res.source, asof: res.asof, note: 'Activos de reserva del BCU, en millones de US$: cierre de cada mes y último dato diario.', tags: ['reservas', 'bcu'],
       render: () => <LineChart labels={res.periodos ?? []} xs={posiciones(res)} series={[{ name: 'US$ M', values: res.spark }]} fmt={usdM} />,
     });
   }
@@ -229,12 +229,12 @@ export function buildCatalog(d: DashboardData): ChartDef[] {
   if (F.deuda.brutaPct != null) {
     add({
       id: 'deuda_ancla', title: 'Deuda frente al ancla', cat: 'Fiscal y deuda', tab: 'fiscal', forma: 'Escala',
-      source: F.deuda.source, asof: F.deuda.asof, note: 'Deuda del Sector Público Global en % del PIB; la muesca es el ancla de deuda neta (65%).', tags: ['deuda', 'ancla', 'regla fiscal'],
+      source: F.deuda.source, asof: F.deuda.asof, note: 'Deuda del Sector Público Global (BCU) en % del PIB. La muesca es el ancla de 65%, que se mide sobre la deuda neta de Gobierno Central y BPS (MEF).', tags: ['deuda', 'ancla', 'regla fiscal'],
       render: () => (
         <DotScale rows={[
-          { label: 'Deuda bruta', value: F.deuda.brutaPct, tone: 'ink' },
-          { label: 'Deuda neta', value: F.deuda.netaPct, tone: (F.deuda.netaPct ?? 0) > 65 ? 'dn' : 'ink', note: 'ancla de deuda neta: 65% del PIB' },
-          { label: 'En moneda local', value: F.deuda.monedaLocalPct, tone: 'up', note: '% del total' },
+          { label: 'Bruta, sector público', value: F.deuda.brutaPct, tone: 'ink' },
+          { label: 'Neta, sector público', value: F.deuda.netaPct, tone: 'ink' },
+          { label: 'Neta, Gob. Central y BPS', value: F.deuda.netaGcPct ?? null, tone: (F.deuda.netaGcPct ?? 0) > 65 ? 'dn' : 'ink', note: `ancla: 65% del PIB${F.deuda.netaGcAsof ? ` · dato a ${F.deuda.netaGcAsof}` : ''}` },
         ]} domain={[0, 100]} fmt={p1} cuts={[{ value: 65 }]} ticks={[0, 25, 50, 65, 75, 100]} />
       ),
     });

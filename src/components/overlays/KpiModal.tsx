@@ -8,7 +8,7 @@ import { TONE_CSS } from '../ui';
 import { posiciones } from '../../tiempo';
 
 /** Ficha de un indicador: serie reciente o anual, estadísticos, definición y lectura. */
-export function KpiModal({ kpi, onClose, lectura }: { kpi: Kpi | null; onClose: () => void; lectura?: string }) {
+export function KpiModal({ kpi, onClose, lectura, lecturaFecha }: { kpi: Kpi | null; onClose: () => void; lectura?: string; lecturaFecha?: string }) {
   const tieneHist = (kpi?.historico?.length ?? 0) >= 5;
   const [vista, setVista] = useState<'reciente' | 'historico'>('reciente');
   useEffect(() => setVista('reciente'), [kpi]);
@@ -57,7 +57,7 @@ export function KpiModal({ kpi, onClose, lectura }: { kpi: Kpi | null; onClose: 
             {neg || hist ? (
               <BarChart labels={labels} values={data} fmt={f} labelMode="last" color={(v, i) => (neg && pol !== 'none' ? toneColor(v, pol, i === data.length - 1) : i === data.length - 1 ? 'var(--fg)' : 'var(--axis-cur)')} />
             ) : (
-              <LineChart labels={labels} xs={posiciones(kpi)} series={[{ name: kpi.label, values: data }]} fmt={f} band={band ? { from: band[0], to: band[1], label: `rango meta ${band[0]}–${band[1]}%` } : undefined} />
+              <LineChart labels={labels} xs={posiciones(kpi)} series={[{ name: kpi.label, values: data }]} fmt={f} curve={kpi.id === 'tpm' ? 'step' : undefined} band={band ? { from: band[0], to: band[1], label: `rango meta ${band[0]}–${band[1]}%` } : undefined} />
             )}
           </div>
           <div className="grid grid-cols-4 gap-6 mt-4 pt-3" style={{ borderTop: '1px solid var(--line)' }}>
@@ -71,7 +71,7 @@ export function KpiModal({ kpi, onClose, lectura }: { kpi: Kpi | null; onClose: 
           <p className="text-[13px] leading-relaxed muted mt-4 mb-0">{kpi.def}</p>
           {lectura && (
             <p className="text-[13px] leading-relaxed mt-3 mb-0 pl-3" style={{ borderLeft: '2px solid var(--fg)' }}>
-              <span className="label mr-2">Lectura</span>
+              <span className="label mr-2">Lectura{lecturaFecha ? ` · ${lecturaFecha}` : ''}</span>
               {lectura}
             </p>
           )}
