@@ -195,7 +195,7 @@ export default function App() {
           setTab(t);
         }}
       />
-      <KpiModal kpi={kpi} onClose={() => setKpi(null)} lectura={kpi ? d.analisis.kpiLecturas[kpi.id] : undefined} />
+      <KpiModal kpi={kpi} onClose={() => setKpi(null)} lectura={kpi ? d.analisis.kpiLecturas[kpi.id] : undefined} lecturaFecha={d.analisis.asof} />
       <NewsModal noticia={news} onClose={() => setNews(null)} />
       <FuentesModal abierta={fuentes} fuentes={d.fuentes} origen={origen} onClose={() => setFuentes(false)} />
       <NotaEjecutiva

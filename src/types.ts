@@ -291,6 +291,8 @@ export interface FiscalData {
     source: string;
   };
   resultadoPrimario: { pctPib: number | null; periodo: string; source: string };
+  /** Intereses que pagó el Gobierno Central con BPS en 12 meses, % del PIB (MEF). */
+  interesesPct?: number | null;
   /** Regla fiscal (3 pilares): resultado estructural, tope de gasto, tope de deuda. */
   reglaFiscal: {
     resultadoEstructural: number | null; // % PIB
@@ -303,6 +305,9 @@ export interface FiscalData {
   deuda: {
     brutaPct: number | null; // % PIB
     netaPct: number | null;
+    /** Deuda neta de Gobierno Central y BPS: la que se compara con el ancla de 65% (Ley 20.446). */
+    netaGcPct?: number | null;
+    netaGcAsof?: string;
     monedaLocalPct: number | null; // % de la deuda en moneda local (pesos/UI)
     asof: string;
     source: string;

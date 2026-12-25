@@ -9,7 +9,7 @@ export function Mercados({ d, C, K, openKpi, openChart }: TabProps) {
   const primero = reg[0]?.pais === 'Uruguay';
   return (
     <TabGrid areas={['l l l', 'k k k', 'd c b', 'a e f']} cols="1fr 1fr 1fr" rows="auto auto minmax(0, 1fr) minmax(0, 1fr)">
-      <Lead area="l" title={`Riesgo país de ${n(e, 0)} pb${primero ? ', el más bajo de la región' : ''}, con grado inversor en ${M.gradoInversor.agencias} de ${M.ratings.length} agencias`}>
+      <Lead area="l" fecha={d.analisis.asof} title={`Riesgo país de ${n(e, 0)} pb${primero ? ', el más bajo de la región' : ''}, con grado inversor en ${M.gradoInversor.agencias} de ${M.ratings.length} agencias`}>
         {d.analisis.lecturas.mercados}
       </Lead>
       <Area area="k">

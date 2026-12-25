@@ -1,19 +1,21 @@
-// Datos del "Tablero Inteligente URU" — snapshot REAL de Uruguay al 22-dic-2026.
+// Datos del "Tablero Inteligente URU" — snapshot REAL de Uruguay al 24-dic-2026.
 // Revisado contra fuentes OFICIALES/primarias (INE, BCU, MEF/UGD, INAC/ACG, Uruguay
 // XXI, DGI, MIEM/UTE/ADME, FMI) y medios reputados que las citan (El Observador, la
 // diaria, Ámbito, Búsqueda, Montevideo Portal, Infobae/EFE, Bloomberg Línea). Lo no
 // corroborable se marca s/d; lo que no pudo re-verificarse conserva su fecha
 // original y se señala «sin actualizar». Ver docs/SOURCES.md.
 //
-// Coyuntura (22-dic-2026): el PIB del 3T creció 1,5% i/a (+1,1% desestacionalizado) y
-// revirtió la caída del 2T, con energía, construcción y refinería al frente y el comercio
-// en baja; en nueve meses suma +0,7%. La inflación sigue en 5,04% (nov), sobre el centro
-// de la meta (4,5%) y dentro del rango 3–6%. El dólar tocó $41,81 el 15-dic (máximo del
-// año) y cedió a $41,41 el 21-dic. El BCU decide la TPM (6,00%) el 23-dic; los operadores
-// esperan 6,25%. El desempleo subió a 6,9% en noviembre con más gente buscando trabajo y
-// el empleo en alza. La DGI creció 4,7% real en noviembre (segundo mes), pero el déficit
-// del SPG sigue en −4,7% del PIB (12m oct). El novillo se estabilizó en US$5,68 tras seis
-// semanas de baja y la leche en polvo volvió a caer en el GDT.
+// Coyuntura (24-dic-2026): el BCU subió la TPM a 6,25% el 23-dic, la segunda suba en tres
+// reuniones, con la inflación en 5,04% (nov), sobre el centro de la meta (4,5%) y dentro del
+// rango 3–6%; espera un techo cerca de 6% en febrero. El PIB del 3T creció 1,5% i/a (+1,1%
+// desestacionalizado), con energía, construcción y refinería al frente y el comercio en baja;
+// en nueve meses suma +0,7%. El dólar tocó $41,81 el 15-dic (máximo del año) y cedió a $41,30.
+// El desempleo subió a 6,9% en noviembre con más gente buscando trabajo y el empleo en alza.
+// La DGI creció 4,7% real en noviembre (segundo mes), pero el déficit del SPG sigue en −4,7%
+// del PIB (12m oct). El novillo se estabilizó en US$5,68 tras seis semanas de baja.
+//
+// Los indicadores que la ingesta actualiza sola (Back_Tablero_URU/src/ingest) llevan acá el
+// último valor publicado; en `def`, lo que sigue a «Contexto al …» es texto redactado y fechado.
 
 import type {
   Kpi, AgroData, MercadosData, ActividadData, EnergiaData, ExternoData, FiscalData,
@@ -26,7 +28,7 @@ const miles = (v: number) => v.toLocaleString('es-UY');
 const tc = (v: number) => '$' + v.toFixed(2).replace('.', ',');
 
 /** Fecha de corte del snapshot (ancla del calendario y de las noticias). */
-export const SNAPSHOT = { fecha: '22-dic-2026', iso: '2026-12-22' };
+export const SNAPSHOT = { fecha: '24-dic-2026', iso: '2026-12-24' };
 
 // ─────────────────────────────────────────────────────────────────────
 // MÓDULO A — Indicadores macro (15 KPIs; series con anclas reales y período)
@@ -41,59 +43,57 @@ export const KPIS: Kpi[] = [
     delta: 0.17,
     deltaLabel: '+0,17 pp',
     sentiment: 'neg',
-    // INE, var. 12 meses (abr 3,16 · may 3,77 · jun 4,25 · jul 4,27 · ago 4,55 · sep 4,68 · oct 4,87 · nov 5,04)
-    spark: [3.16, 3.77, 4.25, 4.27, 4.55, 4.68, 4.87, 5.04],
-    periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
+    spark: [3.11, 2.94, 3.16, 3.77, 4.25, 4.27, 4.55, 4.68, 4.87, 5.04],
+    periodos: ['feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
     historicoNota: 'dic/dic (INE) · 2026* = nov',
     historico: [{ periodo: '2015', valor: 9.44 }, { periodo: '2016', valor: 8.1 }, { periodo: '2017', valor: 6.55 }, { periodo: '2018', valor: 7.96 }, { periodo: '2019', valor: 8.79 }, { periodo: '2020', valor: 9.41 }, { periodo: '2021', valor: 7.96 }, { periodo: '2022', valor: 8.29 }, { periodo: '2023', valor: 5.11 }, { periodo: '2024', valor: 5.49 }, { periodo: '2025', valor: 3.65 }, { periodo: '2026*', valor: 5.04 }],
     fecha: '2026-11-30',
     periodicidad: 'mensual',
-    source: 'INE · IPC noviembre 2026',
+    source: 'INE · IPC',
     asof: 'nov 2026',
-    def: 'Variación del IPC en los últimos 12 meses (INE, publicado el 3-dic). Noviembre 2026: 5,04% (0,30% en el mes), el máximo en unos 17 meses y el cuarto mes consecutivo por encima del centro de la meta del BCU (4,5%), aunque dentro del rango 3%–6%. Acumulado del año 5,14%. Las mayores incidencias del mes: restaurantes y alojamiento (+0,08 pp) y alimentos (+0,07 pp; subieron carne y frutas). La subyacente sin frutas, verduras ni combustibles fue ~4,66% i/a (El Observador; otra nota da 4,62%). Cinve proyecta 5,3% al cierre de 2026, menos de 5% desde mayo y menos de 4,5% recién en septiembre de 2027.',
+    def: 'Variación del IPC en 12 meses (INE, publicado el 3-dic-2026): 5,04% en noviembre de 2026. En el mes, 0,30%; en el año, 5,14%. La meta del BCU es 4,5%, con un rango de tolerancia de 3% a 6%. Contexto al 24-dic-2026: noviembre fue el máximo desde mayo de 2025 y el cuarto mes seguido sobre el centro de la meta. La subyacente que sigue el BCU está en 4,8%, empujada por la carne. El BCU anticipa una suba transitoria, con techo cerca de 6% en febrero y descenso desde marzo; Cinve proyecta 5,3% para el cierre de 2026.',
     extra: { label: 'vs centro de la meta', value: '+0,54 pp', tone: 'neg' },
   },
   {
     id: 'pib',
     label: 'PIB',
-    value: 1.5,
+    value: 1.49,
     unit: '% i/a',
     fmt: pct1,
-    delta: 2.0,
+    delta: 2,
     deltaLabel: '+2,0 pp',
     sentiment: 'pos',
-    // BCU, PIB i/a trimestral: 1T25 3,6 · 2T 2,3 · 3T 1,2 · 4T 0,1 · 1T26 0,9 · 2T26 −0,5 · 3T26 1,5
-    spark: [3.6, 2.3, 1.2, 0.1, 0.9, -0.5, 1.5],
-    periodos: ['1T25', '2T25', '3T25', '4T25', '1T26', '2T26', '3T26'],
-    historicoNota: 'variación anual, base 2016 (BCU) · 2026* = 3T i/a',
-    historico: [{ periodo: '2015', valor: 0.4 }, { periodo: '2016', valor: 1.7 }, { periodo: '2017', valor: 1.6 }, { periodo: '2018', valor: 0.5 }, { periodo: '2019', valor: 0.9 }, { periodo: '2020', valor: -7.4 }, { periodo: '2021', valor: 5.8 }, { periodo: '2022', valor: 4.6 }, { periodo: '2023', valor: 0.8 }, { periodo: '2024', valor: 3.3 }, { periodo: '2025', valor: 1.8 }, { periodo: '3T26*', valor: 1.5 }],
+    spark: [4.12, 3.97, 2.3, 0.97, 0.07, 0.99, -0.47, 1.49],
+    periodos: ['4T24', '1T25', '2T25', '3T25', '4T25', '1T26', '2T26', '3T26'],
+    historicoNota: 'variación anual, base 2016 (BCU) · 3T26* = variación interanual',
+    historico: [{ periodo: '2015', valor: 0.4 }, { periodo: '2016', valor: 1.7 }, { periodo: '2017', valor: 1.7 }, { periodo: '2018', valor: 0.2 }, { periodo: '2019', valor: 0.9 }, { periodo: '2020', valor: -7.4 }, { periodo: '2021', valor: 5.8 }, { periodo: '2022', valor: 4.6 }, { periodo: '2023', valor: 0.8 }, { periodo: '2024', valor: 3.3 }, { periodo: '2025', valor: 1.8 }, { periodo: '3T26*', valor: 1.49 }],
     fecha: '2026-09-30',
     periodicidad: 'trimestral',
     source: 'BCU · Cuentas Nacionales',
     asof: '3T 2026',
-    def: 'PIB, variación interanual del 3T 2026: +1,5% (+1,1% desestacionalizado vs 2T, cuya caída se revisó a −0,6%). Revierte el −0,5% del 2T; en nueve meses suma +0,7%. Empujaron electricidad, gas y agua (+9,8%), construcción (+6,0%), industria (+3,5%, por la refinería) y agro (+1,3%); cayeron comercio, alojamiento y comidas (−0,9%) y transporte y comunicaciones (−0,1%). Por el gasto, la inversión creció +14% y el consumo de los hogares apenas +0,8%; las exportaciones cayeron −4,6% en volumen y las importaciones subieron +7,0%. El Gobierno sigue viendo ~1,3–1,4% en 2026 y los analistas 1,0%: para llegar, el 4T tendría que crecer ~3% o ~2% i/a respectivamente (cálculo del tablero, sobre una base baja: 4T25 +0,1%).',
+    def: 'PIB, variación interanual (BCU): +1,5% en el 3T 2026 y +1,1% frente al trimestre anterior, sin estacionalidad. Lideraron electricidad, gas y agua (+9,8%), construcción (+6,0%) e industria manufacturera (+3,5%); cayeron comercio, alojamiento y comidas (−0,9%) y transporte y TIC (−0,1%). Contexto al 24-dic-2026: revierte la caída del 2T y en nueve meses suma +0,7%. La inversión creció 14% y el consumo de los hogares apenas 0,8%; las exportaciones cayeron 4,6% en volumen. La refinería explica parte de la suba industrial. Para 2026 los analistas esperan 1,0% y el Gobierno 1,3–1,4%: el 4T tendría que crecer ~2% o ~3% i/a (cálculo del tablero). El 23-dic el BCU revisó levemente al alza su proyección.',
     extra: { label: 'trimestral', value: '+1,1%', tone: 'pos' },
   },
   {
     id: 'tpm',
     label: 'Tasa de política',
-    value: 6.0,
+    value: 6.25,
     unit: '%',
     fmt: pct2,
-    delta: 0,
-    deltaLabel: 'mantuvo',
+    delta: 0.25,
+    deltaLabel: '+25 pb',
     sentiment: 'neutral',
-    // decisiones del COPOM: mantuvo 5,75 (mar, may, 1-jul, 18-ago) · subió a 6,00 (8-oct) · mantuvo (16-nov)
-    spark: [5.75, 5.75, 5.75, 5.75, 6.0, 6.0],
-    periodos: ['mar', 'may', '1-jul', '18-ago', '8-oct', '16-nov'],
+    spark: [5.75, 5.75, 5.75, 5.75, 5.75, 6, 6, 6.25],
+    periodos: ['3-mar', '21-abr', '26-may', '1-jul', '18-ago', '8-oct', '16-nov', '23-dic'],
+    fechas: ['2026-03-03', '2026-04-21', '2026-05-26', '2026-07-01', '2026-08-18', '2026-10-08', '2026-11-16', '2026-12-23'],
     historicoNota: 'TPM a fin de año; antes de sep-2020 no había tasa de política',
-    historico: [{ periodo: '2020', valor: 4.5 }, { periodo: '2021', valor: 5.75 }, { periodo: '2022', valor: 11.5 }, { periodo: '2023', valor: 9.0 }, { periodo: '2024', valor: 8.75 }, { periodo: '2025', valor: 7.5 }, { periodo: '2026*', valor: 6.0 }],
-    fecha: '2026-11-16',
+    historico: [{ periodo: '2020', valor: 4.5 }, { periodo: '2021', valor: 5.75 }, { periodo: '2022', valor: 11.5 }, { periodo: '2023', valor: 9 }, { periodo: '2024', valor: 8.75 }, { periodo: '2025', valor: 7.5 }, { periodo: '2026', valor: 6.25 }],
+    fecha: '2026-12-23',
     periodicidad: 'mensual',
     source: 'BCU · COPOM',
-    asof: '16 nov',
-    def: 'Tasa de Política Monetaria. El COPOM la subió 25 pb a 6,00% el 8-oct-2026 (unánime, primera suba desde abr-2025, sorprendió al consenso) como medida preventiva ante dos meses de inflación sobre el centro de la meta, y la mantuvo el 16-nov con «riesgos equilibrados»: ve la inflación transitoriamente sobre 4,5% por petróleo y alimentos, y descarta presiones generalizadas. Próxima reunión: 23-dic. La mediana de los operadores financieros espera una suba a 6,25%, sin cambios en febrero y otros 25 pb en marzo; en la plaza hay quien la posterga al 1T-27. La Reserva Federal (4,00–4,25%), el BCE (2,75%) y el Banco de Japón ya subieron en diciembre.',
-    extra: { label: '1ª suba desde 2025', value: '', tone: 'neutral' },
+    asof: '23 dic',
+    def: 'Tasa de Política Monetaria (BCU): 6,25% desde el 23-dic-2026, cuando el COPOM la subió 25 pb. La decisión anterior, del 16-nov-2026, la había dejado en 6,00%. Contexto al 24-dic-2026: es la segunda suba en tres reuniones y la esperaba el mercado. El BCU dice que sigue reduciendo el estímulo: la tasa está ~0,8 puntos por debajo de la neutral (la diaria). Ve la inflación subir de forma transitoria sin salir del rango, bajar desde el 2T-27 y converger a 4,5% más despacio que antes, con riesgos equilibrados y sesgo al alza en el corto plazo. Próxima reunión: 11-feb-2027; después, 17-mar, 5-may, 9-jun, 28-jul, 2-set, 21-oct y 22-dic.',
+    extra: { label: 'vs. un año antes', value: '−1,25 pp', tone: 'neutral' },
   },
   {
     id: 'ipc_mensual',
@@ -104,72 +104,72 @@ export const KPIS: Kpi[] = [
     delta: -0.29,
     deltaLabel: '−0,29 pp',
     sentiment: 'pos',
-    spark: [0.7, 0.07, 0.24, 0.54, 0.59, 0.3],
-    periodos: ['may', 'jul', 'ago', 'sep', 'oct', 'nov'],
+    spark: [0.35, 0.41, 0.54, 0.7, 0.37, 0.07, 0.24, 0.54, 0.59, 0.3],
+    periodos: ['feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
     fecha: '2026-11-30',
     periodicidad: 'mensual',
     source: 'INE · IPC',
     asof: 'nov 2026',
-    def: 'Variación mensual del IPC (INE). Noviembre 2026: 0,30%, tras 0,59% en octubre y 0,54% en septiembre. Acumulado del año 5,14%. Sin frutas, verduras, combustibles, tarifados ni administrados, el mes fue 0,45% (4,79% i/a, El Litoral). La nafta bajó 3,8% en diciembre; en enero suben las tarifas públicas (Antel 4,2%, UTE propuso 4,6%, OSE más de 5%). El IPC de diciembre se publica ~5-ene.',
+    def: 'Variación mensual del IPC (INE): 0,30% en noviembre de 2026; en el año acumula 5,14%. Contexto al 24-dic-2026: la nafta bajó 3,8% en diciembre; en enero suben las tarifas públicas (Antel 4,2%, OSE más de 5%; UTE propuso 4,6%). El IPC de diciembre se publica en los primeros días de enero.',
   },
   {
     id: 'expectativas_inflacion',
     label: 'Expectativas 24m',
-    value: 4.57,
+    value: 4.54,
     unit: '%',
     fmt: pct2,
-    delta: 0.03,
-    deltaLabel: '+0,03 pp',
+    delta: -0.03,
+    deltaLabel: '−0,03 pp',
     sentiment: 'neutral',
-    spark: [4.5, 4.51, 4.54, 4.57],
-    periodos: ['may', 'jun', 'oct', 'nov'],
-    fecha: '2026-11-13',
+    spark: [4.5, 4.5, 4.51, 4.51, 4.51, 4.55, 4.54, 4.57, 4.54],
+    periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    fecha: '2026-12-15',
     periodicidad: 'mensual',
     source: 'BCU · encuesta de expectativas',
-    asof: 'nov 2026',
-    def: 'Expectativas de inflación a 24 meses (horizonte de política) según el comunicado del COPOM del 16-nov: analistas 4,57%, operadores financieros 4,6%, empresas ~5%. Siguen cerca del centro de la meta pese al repunte del IPC; a 12 meses los analistas esperan 4,6% (oct). La encuesta de diciembre (14-dic) llevó la mediana para el cierre de 2026 a 5,10% (5,07% en noviembre) y los operadores ven 4,65% en 2027; el dato a 24 meses de esa edición no se pudo corroborar, por lo que se mantiene el de noviembre.',
-    extra: { label: 'ancladas cerca de 4,5%', value: '', tone: 'pos' },
+    asof: 'dic 2026',
+    def: 'Inflación esperada a 24 meses, el horizonte de política (BCU, mediana de los analistas): 4,54% en la encuesta de diciembre de 2026. A 12 meses esperan 4,56% y para el cierre de 2026, 5,10%. Contexto al 24-dic-2026: siguen cerca del centro de la meta pese al IPC en 5%. Según el comunicado del 23-dic, a dos años los operadores financieros esperan 4,6% y las empresas 5%; las expectativas a un año se moderaron.',
+    extra: { label: 'vs centro de la meta', value: '+0,04 pp', tone: 'pos' },
   },
   {
     id: 'tipo_cambio',
     label: 'Dólar',
-    value: 41.413,
+    value: 41.3,
     fmt: tc,
-    delta: 1.5,
-    deltaLabel: '+1,5% en dic',
+    delta: -0.1523,
+    deltaLabel: '−0,2%',
     sentiment: 'neutral',
-    // BCU interbancario (web service oficial): 30-nov 40,784 · 4-dic 41,233 · 10-dic 41,540 · 15-dic 41,806 (máx. del año) · 18-dic 41,524 · 21-dic 41,413
-    spark: [40.22, 40.27, 40.24, 40.19, 40.61, 40.784, 41.233, 41.54, 41.806, 41.524, 41.413],
-    periodos: ['26-jun', 'jul', 'ago', 'oct', '13-nov', '30-nov', '4-dic', '10-dic', '15-dic', '18-dic', '21-dic'],
+    spark: [40.22, 40.27, 40.24, 40.19, 40.61, 40.784, 41.233, 41.54, 41.806, 41.524, 41.413, 41.454, 41.363, 41.3],
+    periodos: ['26-jun', 'jul', 'ago', 'oct', '13-nov', '30-nov', '4-dic', '10-dic', '15-dic', '18-dic', '21-dic', '22-dic', '23-dic', '24-dic'],
+    fechas: ['2026-06-26', '2026-07-31', '2026-08-29', '2026-10-30', '2026-11-13', '2026-11-30', '2026-12-04', '2026-12-10', '2026-12-15', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24'],
     historicoNota: 'cierre de diciembre (interbancario BCU) · 2015–2019 s/d',
-    historico: [{ periodo: '2020', valor: 42.34 }, { periodo: '2021', valor: 44.695 }, { periodo: '2022', valor: 40.071 }, { periodo: '2023', valor: 39.022 }, { periodo: '2024', valor: 44.066 }, { periodo: '2025', valor: 39.04 }, { periodo: '2026*', valor: 41.41 }],
-    fecha: '2026-12-21',
+    historico: [{ periodo: '2020', valor: 42.34 }, { periodo: '2021', valor: 44.695 }, { periodo: '2022', valor: 40.071 }, { periodo: '2023', valor: 39.022 }, { periodo: '2024', valor: 44.066 }, { periodo: '2025', valor: 39.04 }, { periodo: '2026*', valor: 41.3 }],
+    fecha: '2026-12-24',
     periodicidad: 'diaria',
-    fechas: ['2026-06-26', '2026-07-31', '2026-08-29', '2026-10-30', '2026-11-13', '2026-11-30', '2026-12-04', '2026-12-10', '2026-12-15', '2026-12-18', '2026-12-21'],
     source: 'BCU · interbancario',
-    asof: '21 dic',
-    def: 'Tipo de cambio interbancario peso/dólar (BCU): $41,413 al 21-dic-2026. Encadena cuatro bajas desde el máximo del año ($41,806 el 15-dic, −0,9%); en diciembre sube 1,5% y en 2026 acumula +6,1% (mínimo: $37,454 el 23-ene). El peso acompaña el fortalecimiento global del dólar, con la Reserva Federal subiendo la tasa a 4,00–4,25% el 9-dic. Los analistas esperan $41,15 a fin de 2026, $42,00 en 2027 y $43,00 en 2028 (mediana, encuesta del BCU de diciembre). El Gobierno descartó intervenir en el mercado cambiario.',
+    asof: '24 dic',
+    def: 'Dólar interbancario (BCU): $41,300 al 24-dic-2026, +1,3% en lo que va de diciembre y +5,8% en 2026. Rango del año: entre $37,454 (23-ene) y $41,806 (15-dic). Contexto al 24-dic-2026: cedió 1,2% desde el máximo del 15-dic. Los analistas esperan $41,15 a fin de 2026, $42,00 en 2027 y $43,00 en 2028 (mediana, encuesta del BCU de diciembre). La Reserva Federal subió su tasa a 4,00–4,25% el 9-dic y el Gobierno descartó intervenir en el mercado cambiario.',
     extra: { label: 'máximo del año', value: '$41,81', tone: 'neutral' },
   },
   {
     id: 'reservas',
     label: 'Reservas',
-    value: 18216,
+    value: 18527,
     unit: 'M USD',
     fmt: miles,
-    delta: -336,
-    deltaLabel: '−336 M',
+    delta: -533,
+    deltaLabel: '−533 M',
     sentiment: 'neutral',
-    spark: [18463, 18243, 18474, 17699, 17486, 18552, 18216],
-    periodos: ['abr', 'may', 'jun*', 'jul', 'ago', 'sep', 'oct'],
-    historicoNota: 'activos de reserva a fin de año, US$ M · 2026* = oct',
-    historico: [{ periodo: '2015', valor: 15630 }, { periodo: '2016', valor: 13470 }, { periodo: '2017', valor: 15959 }, { periodo: '2018', valor: 15560 }, { periodo: '2019', valor: 14504 }, { periodo: '2020', valor: 16250 }, { periodo: '2021', valor: 16963 }, { periodo: '2022', valor: 15100 }, { periodo: '2023', valor: 16200 }, { periodo: '2024', valor: 17370 }, { periodo: '2025', valor: 18978 }, { periodo: '2026*', valor: 18216 }],
-    fecha: '2026-10-31',
+    spark: [18463, 18243, 17699, 17486, 18552, 18216, 17981, 19060, 18527],
+    periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', '23-dic'],
+    fechas: ['2026-04-30', '2026-05-29', '2026-06-30', '2026-07-31', '2026-08-31', '2026-09-30', '2026-10-30', '2026-11-30', '2026-12-23'],
+    historicoNota: 'activos de reserva a fin de año, US$ M · 2026* = 23-dic',
+    historico: [{ periodo: '2015', valor: 15634 }, { periodo: '2016', valor: 13472 }, { periodo: '2017', valor: 15963 }, { periodo: '2018', valor: 15557 }, { periodo: '2019', valor: 14505 }, { periodo: '2020', valor: 16217 }, { periodo: '2021', valor: 16953 }, { periodo: '2022', valor: 15144 }, { periodo: '2023', valor: 16254 }, { periodo: '2024', valor: 17374 }, { periodo: '2025', valor: 18993 }, { periodo: '2026*', valor: 18527 }],
+    fecha: '2026-12-23',
     periodicidad: 'mensual',
-    source: 'BCU (vía Trading Economics)',
-    asof: 'oct 2026',
-    def: 'Activos de reserva del BCU, fin de mes: US$18.216 M en octubre 2026, tras recuperarse a US$18.552 M en septiembre desde el mínimo de agosto (US$17.486 M). Récord: US$19.948 M (feb-2026). *jun = dato del 25-jun. Confianza media: serie tomada de Trading Economics, pendiente de cotejo con la planilla del BCU. Noviembre: s/d (sin corroborar al 22-dic).',
-    extra: { label: 'vs récord', value: '−US$1.732 M', tone: 'neutral' },
+    source: 'BCU · activos de reserva',
+    asof: '23 dic',
+    def: 'Activos de reserva del BCU: US$18.527 M al 23-dic-2026. Cierre de noviembre de 2026: US$19.060 M. Récord diario: US$21.082 M (11-dic-2025).',
+    extra: { label: 'vs récord', value: '−US$2.555 M', tone: 'neutral' },
   },
   {
     id: 'desempleo',
@@ -180,16 +180,16 @@ export const KPIS: Kpi[] = [
     delta: 0.4,
     deltaLabel: '+0,4 pp',
     sentiment: 'neg',
-    spark: [7.5, 7.6, 7.0, 7.0, 7.2, 7.1, 6.5, 6.9],
-    periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
+    spark: [7.4, 7.8, 7.5, 7.6, 7, 7, 7.2, 7.1, 6.5, 6.9],
+    periodos: ['feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
     historicoNota: 'promedio anual (INE ECH) · 2021 s/d (cambio de encuesta) · 2026* = nov',
     historico: [{ periodo: '2015', valor: 7.5 }, { periodo: '2016', valor: 7.8 }, { periodo: '2017', valor: 7.9 }, { periodo: '2018', valor: 8.3 }, { periodo: '2019', valor: 8.9 }, { periodo: '2020', valor: 10.4 }, { periodo: '2022', valor: 7.9 }, { periodo: '2023', valor: 8.3 }, { periodo: '2024', valor: 8.2 }, { periodo: '2025', valor: 7.5 }, { periodo: '2026*', valor: 6.9 }],
     fecha: '2026-11-30',
     periodicidad: 'mensual',
     source: 'INE · ECH',
     asof: 'nov 2026',
-    def: 'Tasa de desempleo (INE, ECH, publicado el 21-dic). Noviembre 2026: 6,9%, +0,4 pp sobre octubre (6,5%, el mínimo desde diciembre de 2014) y −0,4 pp i/a: unas 131.500 personas. Subió porque más gente salió a buscar trabajo, no porque se perdiera empleo: la actividad pasó a 64,5% (+0,5 pp) y el empleo a 60,1% (+0,3 pp). Trimestre móvil sep-nov: 6,8% (6,9% en ago-oct). Mujeres 8,3%, hombres 5,6%, jóvenes 24,1%. Subempleo 9,1% y no registro en la seguridad social 21,0% (20,6% en octubre).',
-    extra: { label: 'empleo', value: '60,1%', tone: 'pos' },
+    def: 'Tasa de desempleo (INE, Encuesta Continua de Hogares, 21-dic-2026): 6,9% en noviembre de 2026. La tasa de empleo fue 60,1% y la de actividad 64,5%. Contexto al 24-dic-2026: sube desde el mínimo de octubre (6,5%, el menor desde diciembre de 2014) porque más gente salió a buscar trabajo, no porque se perdiera empleo: son unas 131.500 personas. Trimestre móvil set-nov: 6,8%. Mujeres 8,3%, hombres 5,6%, jóvenes 24,1%. Subempleo 9,1%; no registro en la seguridad social 21,0%.',
+    extra: { label: 'empleo', value: '60,1%', tone: 'neutral' },
   },
   {
     id: 'salario_real',
@@ -197,18 +197,18 @@ export const KPIS: Kpi[] = [
     value: 1.02,
     unit: '% i/a',
     fmt: pct2,
-    delta: -0.23,
-    deltaLabel: '−0,23 pp',
+    delta: -0.22,
+    deltaLabel: '−0,22 pp',
     sentiment: 'neg',
-    spark: [2.05, 1.9, 1.29, 0.88, 1.25, 1.02],
-    periodos: ['feb', 'abr', 'may', 'jun', 'sep', 'oct'],
+    spark: [2.05, 2.33, 1.9, 1.3, 0.87, 1.38, 1.28, 1.24, 1.02],
+    periodos: ['feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'],
     historicoNota: 'variación del promedio anual (IMS/IPC) · 2019 s/d · 2026* = oct i/a',
-    historico: [{ periodo: '2015', valor: 1.6 }, { periodo: '2016', valor: 1.6 }, { periodo: '2017', valor: 3.0 }, { periodo: '2018', valor: 0.2 }, { periodo: '2020', valor: -1.7 }, { periodo: '2021', valor: -1.5 }, { periodo: '2022', valor: -0.6 }, { periodo: '2023', valor: 3.7 }, { periodo: '2024', valor: 2.6 }, { periodo: '2025', valor: 1.1 }, { periodo: '2026*', valor: 1.02 }],
+    historico: [{ periodo: '2015', valor: 1.6 }, { periodo: '2016', valor: 1.6 }, { periodo: '2017', valor: 3 }, { periodo: '2018', valor: 0.2 }, { periodo: '2020', valor: -1.7 }, { periodo: '2021', valor: -1.5 }, { periodo: '2022', valor: -0.6 }, { periodo: '2023', valor: 3.7 }, { periodo: '2024', valor: 2.6 }, { periodo: '2025', valor: 1.1 }, { periodo: '2026*', valor: 1.02 }],
     fecha: '2026-10-31',
     periodicidad: 'mensual',
-    source: 'INE · IMS',
+    source: 'INE · IMS e IPC',
     asof: 'oct 2026',
-    def: 'Salario real (IMS deflactado por IPC), variación interanual. Octubre 2026: +1,02% (nominal +5,94%); en el mes −0,48% real y +0,51% acumulado en el año (INE, publicado el 30-nov; el real, vía Búsqueda). La ganancia de poder de compra se desaceleró desde +2,05% en febrero a medida que subió la inflación. Noviembre se publica el 30-dic. El salario mínimo sube a $26.300 el 1-ene-2027 (+3,6%) y a $27.150 en julio (+3,2%).',
+    def: 'Salario real, variación interanual: +1,02% en octubre de 2026. El Índice Medio de Salarios (INE, 30-nov-2026) subió 5,94% en 12 meses y los precios 4,87%. Contexto al 24-dic-2026: la mejora se desaceleró desde 2,3% en marzo, a medida que subió la inflación. El salario mínimo pasa a $26.300 el 1-ene-2027 (+3,6%) y a $27.150 en julio (+3,2%). El dato de noviembre sale el 30-dic.',
   },
   {
     id: 'pobreza',
@@ -221,14 +221,15 @@ export const KPIS: Kpi[] = [
     sentiment: 'pos',
     spark: [17.7, 14.8],
     periodos: ['1S25', '1S26'],
+    fechas: ['2025-06-30', '2026-06-30'],
     historicoNota: 'personas, método 2017 (INE) · años sin dato omitidos · 2026* = 1S',
     historico: [{ periodo: '2019', valor: 17.3 }, { periodo: '2023', valor: 19.7 }, { periodo: '2024', valor: 17.3 }, { periodo: '2025', valor: 16.6 }, { periodo: '2026*', valor: 14.8 }],
     fecha: '2026-06-30',
     periodicidad: 'semestral',
     source: 'INE · ECH (pobreza)',
     asof: '1S 2026',
-    def: 'Incidencia de la pobreza en personas (INE, método 2017). 1S 2026: 14,8%, frente a 17,7% un año antes: unas 95.000 personas salieron de la pobreza y es el mínimo de la serie. Hogares 11,6%; indigencia 1,2%. Pobreza en menores de 6 años 24,9% (vs 32,4%, cifra difundida por Presidencia en base al INE).',
-    extra: { label: 'mínimo de la serie', value: '', tone: 'pos' },
+    def: 'Personas bajo la línea de pobreza (INE, método del ingreso): 14,8% en el primer semestre de 2026, frente a 17,7% un año antes. En hogares, 11,6%. Contexto al 24-dic-2026: es el mínimo de la serie; unas 95.000 personas salieron de la pobreza en un año. Indigencia: 1,2%. En menores de 6 años, 24,9% frente a 32,4% un año antes (Presidencia con datos del INE).',
+    extra: { label: 'hogares', value: '11,6%', tone: 'neutral' },
   },
   {
     id: 'novillo',
@@ -259,15 +260,15 @@ export const KPIS: Kpi[] = [
     delta: 3,
     deltaLabel: '+3% i/a',
     sentiment: 'pos',
-    spark: [1219, 1155, 1398, 1089, 1100],
-    periodos: ['jul', 'ago*', 'sep', 'oct', 'nov'],
+    spark: [995, 1025, 1127, 944, 1142, 1307, 1219, 1121, 1398, 1089, 1100],
+    periodos: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov'],
     historicoNota: 'anual, US$ M (Uruguay XXI, c/zonas francas) · 2015, 2016 y 2020 s/d · 2026 en curso: ene-nov 12.524',
     historico: [{ periodo: '2017', valor: 9058 }, { periodo: '2018', valor: 9088 }, { periodo: '2019', valor: 9119 }, { periodo: '2021', valor: 11549 }, { periodo: '2022', valor: 13356 }, { periodo: '2023', valor: 11518 }, { periodo: '2024', valor: 12845 }, { periodo: '2025', valor: 13493 }],
     fecha: '2026-11-30',
     periodicidad: 'mensual',
     source: 'Uruguay XXI (c/zonas francas)',
     asof: 'nov 2026',
-    def: 'Exportaciones de bienes (solicitudes, incluye zonas francas). Noviembre 2026: US$1.100 M (+3% i/a); acumulado ene-nov US$12.524 M (+1%; EFE publicó 12.554, pero 12.524 cuadra con ene-oct más noviembre). Lideró la carne bovina (US$278 M, +4%), seguida de celulosa (US$139 M, −8%) y lácteos (US$89 M). Brasil volvió a ser el primer destino (17%, +43% por vehículos) y China cayó 30% sin envíos de soja. En el acumulado, los lácteos desplazan a la soja al tercer lugar. OPYPA estima las exportaciones agroindustriales de 2026 en ~US$10.000 M (−4%) y las de 2027 en ~US$11.000 M. *ago estimado por diferencia de acumulados.',
+    def: 'Exportaciones de bienes (Uruguay XXI, solicitudes, incluye zonas francas): US$1.100 M en noviembre de 2026, +3% interanual. En el año suman US$12.524 M (+1%). Contexto al 24-dic-2026: lideró la carne bovina (US$278 M, +4%), seguida de celulosa (US$139 M, −8%) y lácteos (US$89 M). Brasil fue el primer destino (17%) y China cayó 30%, sin envíos de soja. OPYPA estima las exportaciones agroindustriales de 2026 en ~US$10.000 M (−4%) y las de 2027 en ~US$11.000 M.',
     extra: { label: 'ene-nov', value: 'US$12.524 M', tone: 'neutral' },
   },
   {
@@ -278,37 +279,37 @@ export const KPIS: Kpi[] = [
     fmt: pct1,
     delta: 0,
     deltaLabel: 'sin cambio',
-    sentiment: 'neg',
+    sentiment: 'neutral',
     spark: [-4.6, -4.3, -4.3, -4.4, -4.7, -4.7, -4.7],
     periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'],
     historicoNota: 'SPG, % del PIB; sin FSS desde 2018; hasta 2019 PIB base 2005 · 2026* = 12m oct',
-    historico: [{ periodo: '2015', valor: -3.5 }, { periodo: '2016', valor: -4.0 }, { periodo: '2017', valor: -3.5 }, { periodo: '2018', valor: -4.2 }, { periodo: '2019', valor: -4.7 }, { periodo: '2020', valor: -6.0 }, { periodo: '2021', valor: -4.1 }, { periodo: '2022', valor: -3.4 }, { periodo: '2023', valor: -3.6 }, { periodo: '2024', valor: -4.1 }, { periodo: '2025', valor: -4.8 }, { periodo: '2026*', valor: -4.7 }],
+    historico: [{ periodo: '2015', valor: -3.5 }, { periodo: '2016', valor: -4 }, { periodo: '2017', valor: -3.5 }, { periodo: '2018', valor: -4.2 }, { periodo: '2019', valor: -4.7 }, { periodo: '2020', valor: -6 }, { periodo: '2021', valor: -4.1 }, { periodo: '2022', valor: -3.4 }, { periodo: '2023', valor: -3.6 }, { periodo: '2024', valor: -4.1 }, { periodo: '2025', valor: -4.8 }, { periodo: '2026*', valor: -4.7 }],
     fecha: '2026-10-31',
     periodicidad: 'mensual',
     source: 'MEF',
     asof: '12m oct 2026',
-    def: 'Resultado del Sector Público Global sin ingresos del FSS II (año móvil): −4,7% del PIB a octubre 2026 (MEF, 30-nov), igual que en agosto y septiembre y peor que el −4,3% de mitad de año (con FSS, ≈ −4,3%). Gobierno Central-BPS −4,1% sin FSS (−3,7% con FSS; meta 2026: −4,1%). El gasto primario está quieto (egresos 28,8% del PIB, ingresos 27,5%), pero los intereses del GC-BPS siguen subiendo (2,4% del PIB). La DGI sumó en noviembre su segundo mes en alza (+4,7% real). El dato a noviembre se publica ~29-dic.',
+    def: 'Resultado del Sector Público Global en 12 meses, sin los ingresos del FSS II (MEF): −4,7% del PIB a octubre de 2026. Gobierno Central y BPS: −4,1% sin FSS y −3,7% con FSS. Los intereses sumaron 2,4% del PIB. Contexto al 24-dic-2026: tercer mes seguido en −4,7%, peor que el −4,3% de mitad de año. El gasto primario está quieto (28,8% del PIB) y suben los intereses. La meta de 2026 para Gobierno Central y BPS es −4,1%. El dato a noviembre sale hacia fin de diciembre.',
     extra: { label: 'GC-BPS', value: '−4,1%', tone: 'neg' },
   },
   {
     id: 'deuda',
     label: 'Deuda bruta',
-    value: 73.2,
+    value: 72.5,
     unit: '% PIB',
     fmt: pct1,
-    delta: -1.9,
-    deltaLabel: '−1,9 pp',
-    sentiment: 'neutral',
-    spark: [66.4, 75.1, 73.2],
-    periodos: ['2024', '2025', 'mar-26'],
-    historicoNota: 'deuda bruta SPG, % del PIB (BCU, base 2016) · 2015–2018 s/d · 2026* = mar',
-    historico: [{ periodo: '2019', valor: 59.9 }, { periodo: '2020', valor: 74.5 }, { periodo: '2021', valor: 69.8 }, { periodo: '2022', valor: 67.1 }, { periodo: '2023', valor: 67.4 }, { periodo: '2024', valor: 66.4 }, { periodo: '2025', valor: 75.1 }, { periodo: '2026*', valor: 73.2 }],
-    fecha: '2026-03-31',
+    delta: -0.4,
+    deltaLabel: '−0,4 pp',
+    sentiment: 'pos',
+    spark: [70.9, 72.1, 72.7, 72.6, 70.1, 70.7, 71.3, 72.9, 72.5],
+    periodos: ['jun-24', 'sep-24', 'dic-24', 'mar-25', 'jun-25', 'sep-25', 'dic-25', 'mar-26', 'jun-26'],
+    historicoNota: 'deuda bruta SPG, % del PIB (BCU, informe de finanzas públicas) · 2026* = jun',
+    historico: [{ periodo: '2016', valor: 56.6 }, { periodo: '2017', valor: 60 }, { periodo: '2018', valor: 62 }, { periodo: '2019', valor: 63.4 }, { periodo: '2020', valor: 75.1 }, { periodo: '2021', valor: 71.6 }, { periodo: '2022', valor: 65.3 }, { periodo: '2023', valor: 67.8 }, { periodo: '2024', valor: 72.7 }, { periodo: '2025', valor: 71.3 }, { periodo: '2026*', valor: 72.5 }],
+    fecha: '2026-06-30',
     periodicidad: 'trimestral',
-    source: 'BCU · MEF/UGD',
-    asof: 'mar 2026',
-    def: 'Deuda bruta del Sector Público Global: 73,2% del PIB (US$63.861 M) a marzo 2026; neta 54,0%; 59% en moneda nacional. La del Gobierno Central (MEF) fue 61,2% bruta / 57,6% neta a junio (oficial) y ~62,5% / 58,2% a septiembre (estimación del MEF). Sin dato nuevo del SPG al 22-dic. En 2026 el 92% de los bonos emitidos (US$4.403 M de US$4.802 M) se colocó en moneda nacional: desdolarización récord.',
-    extra: { label: 'neta', value: '54,0%', tone: 'neutral' },
+    source: 'BCU · informe de finanzas públicas',
+    asof: 'jun 2026',
+    def: 'Deuda bruta del Sector Público Global (BCU): 72,5% del PIB a junio de 2026; descontados los activos, la neta es 45,8%. El 59% está en moneda nacional. Contexto al 24-dic-2026: son US$64.489 M. El ancla de la regla fiscal (65% del PIB) se mide sobre la deuda neta del Gobierno Central y BPS, que el MEF ubica en 57,6% a junio. En 2026 el 92% de los bonos emitidos (US$4.403 M de US$4.802 M) se colocó en moneda nacional.',
+    extra: { label: 'neta', value: '45,8%', tone: 'neutral' },
   },
   {
     id: 'embi',
@@ -351,26 +352,27 @@ export const KPIS: Kpi[] = [
   {
     id: 'cuenta_corriente',
     label: 'Cuenta corriente',
-    value: -0.8,
+    value: -0.77,
     unit: '% PIB',
     fmt: pct1,
-    delta: -0.3,
-    deltaLabel: '−0,3 pp',
+    delta: -0.6,
+    deltaLabel: '−0,6 pp',
     sentiment: 'neutral',
-    spark: [1.3, -0.6, -2.4, -3.5, -3.0, -0.8, -0.5, -0.8],
-    periodos: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '12m jun-26'],
+    spark: [-1.47, -0.92, -0.71, -0.77, -0.79, -0.1, -0.28, -0.21, -0.77],
+    periodos: ['2T24', '3T24', '4T24', '1T25', '2T25', '3T25', '4T25', '1T26', '2T26'],
     historicoNota: '% del PIB (BCU) · 2016–2018 de ediciones anteriores · 2026* = 12m a jun',
-    historico: [{ periodo: '2016', valor: 0.8 }, { periodo: '2017', valor: 1.6 }, { periodo: '2018', valor: -0.5 }, { periodo: '2019', valor: 1.3 }, { periodo: '2020', valor: -0.6 }, { periodo: '2021', valor: -2.4 }, { periodo: '2022', valor: -3.5 }, { periodo: '2023', valor: -3.0 }, { periodo: '2024', valor: -0.8 }, { periodo: '2025', valor: -0.5 }, { periodo: '2026*', valor: -0.8 }],
+    historico: [{ periodo: '2016', valor: 0.8 }, { periodo: '2017', valor: 1.6 }, { periodo: '2018', valor: -0.5 }, { periodo: '2019', valor: 1.3 }, { periodo: '2020', valor: -0.6 }, { periodo: '2021', valor: -2.4 }, { periodo: '2022', valor: -3.5 }, { periodo: '2023', valor: -3 }, { periodo: '2024', valor: -0.71 }, { periodo: '2025', valor: -0.28 }, { periodo: '2026*', valor: -0.77 }],
     fecha: '2026-06-30',
     periodicidad: 'trimestral',
     source: 'BCU · Balanza de Pagos',
     asof: '12m jun 2026',
-    def: 'Saldo de la cuenta corriente de la balanza de pagos en % del PIB. Tras el déficit de 2022–2023 (−3,5% y −3,0%) volvió a niveles mínimos (−0,8% en los 12 meses a junio de 2026): no hay restricción externa. El dato del 3T se publica el 30-dic.',
+    def: 'Saldo de la cuenta corriente de la balanza de pagos en los últimos 12 meses (BCU): −US$689 M a junio de 2026, −0,8% del PIB en dólares (cada trimestre a su tipo de cambio promedio). Contexto al 24-dic-2026: tras los déficits de 2022 y 2023 (−3,5% y −3,0%) volvió a niveles bajos: no hay restricción externa. El dato del 3T se publica el 30-dic.',
+    extra: { label: 'saldo 12 meses', value: '−US$689 M', tone: 'neutral' },
   },
 ];
 
 // ─────────────────────────────────────────────────────────────────────
-// MÓDULO AGRO — complejo agroexportador (módulo estrella, 22-dic-2026)
+// MÓDULO AGRO — complejo agroexportador (módulo estrella, 24-dic-2026)
 // var. de precio: vs el corte de jun-2026 del tablero salvo indicación.
 // ─────────────────────────────────────────────────────────────────────
 export const AGRO: AgroData = {
@@ -431,7 +433,7 @@ export const AGRO: AgroData = {
   novilloPrecio: 5.68,
   novilloVar: 0.2,
   faena: 50.3,
-  faenaPeriodo: 'sem al 19-dic: 50.313 cab; acum. 2026 2,03 M (−13,4% i/a)',
+  faenaPeriodo: 'sem al 19-dic: 50.313 cab; acum. 2026 2,02 M (−13,4% i/a)',
   destinos: [
     { pais: 'China', valor: 20 },
     { pais: 'Brasil', valor: 15 },
@@ -498,20 +500,24 @@ export const MERCADOS: MercadosData = {
 // ─────────────────────────────────────────────────────────────────────
 export const ACTIVIDAD: ActividadData = {
   pib: {
-    varInteranual: 1.5, anual2025: 1.8, trimestral: 1.1,
-    series: [3.6, 2.3, 1.2, 0.1, 0.9, -0.5, 1.5],
-    periodos: ['1T25', '2T25', '3T25', '4T25', '1T26', '2T26', '3T26'],
+    varInteranual: 1.49, anual2025: 1.8, trimestral: 1.11,
+    series: [4.12, 3.97, 2.3, 0.97, 0.07, 0.99, -0.47, 1.49],
+    periodos: ['4T24', '1T25', '2T25', '3T25', '4T25', '1T26', '2T26', '3T26'],
     asof: '3T 2026', source: 'BCU · Cuentas Nacionales',
   },
   industria: { varInteranual: 7.4, varMensual: 3.5, asof: 'oct 2026', source: 'INE · IVFIM (+5,2% sin refinería)' },
-  // PIB por sector, var. i/a 3T 2026 (BCU · Cuentas Nacionales; servicios financieros s/d)
+  // PIB por sector, var. i/a 3T 2026 (BCU · Cuentas Nacionales, precios constantes)
   pibSectores: [
-    { label: 'Electricidad, gas y agua', value: 9.8 },
-    { label: 'Construcción', value: 6.0 },
-    { label: 'Industria manufacturera', value: 3.5 },
-    { label: 'Agro, pesca y minería', value: 1.3 },
-    { label: 'Transporte y TIC', value: -0.1 },
-    { label: 'Comercio, alojamiento y comidas', value: -0.9 },
+    { label: 'Electricidad, gas y agua', value: 9.79 },
+    { label: 'Construcción', value: 5.96 },
+    { label: 'Industria manufacturera', value: 3.45 },
+    { label: 'Servicios profesionales', value: 2.45 },
+    { label: 'Servicios financieros', value: 2.4 },
+    { label: 'Agro, pesca y minería', value: 1.35 },
+    { label: 'Administración pública', value: 0.91 },
+    { label: 'Salud, educación y otros', value: 0.4 },
+    { label: 'Transporte y TIC', value: -0.14 },
+    { label: 'Comercio, alojamiento y comidas', value: -0.94 },
   ],
   // IPC noviembre 2026 — incidencia de cada rubro en la variación mensual (pp; INE vía El Observador)
   ipcRubros: [
@@ -549,7 +555,7 @@ export const ACTIVIDAD: ActividadData = {
     salarioRealPeriodo: 'oct 2026',
     pobreza: 14.8,
     pobrezaPeriodo: '1S 2026',
-    source: 'INE · ECH / IMS / pobreza',
+    source: 'INE · ECH',
   },
 };
 
@@ -597,6 +603,7 @@ export const ENERGIA: EnergiaData = {
 export const EXTERNO: ExternoData = {
   commodities: [
     { id: 'novillo', label: 'Novillo gordo (carcasa)', value: 5.68, unit: 'USD/kg', chgMensual: -5.5, chgAnual: null, polarity: 'up', source: 'ACG · INAC', asof: 'sem 51', nota: 'Variación vs el récord de US$6,01 de inicios de noviembre; subió un centavo tras seis semanas de baja.' },
+    { id: 'novillo_inac', label: 'Novillo, promedio INAC', value: 5.95, unit: 'USD/kg', chgMensual: null, chgAnual: null, polarity: 'up', source: 'INAC · precios de hacienda', asof: 'sem al 19-dic', nota: 'Promedio de negocios en 4ª balanza; −0,8% en la semana' },
     { id: 'carne_export', label: 'Carne (precio medio export)', value: 6411, unit: 'USD/ton', chgMensual: 2.7, chgAnual: null, polarity: 'up', source: 'INAC', asof: 'nov 2026', nota: 'Récord mensual (octubre: 6.240); los últimos 30 días promedian US$6.491/t.' },
     { id: 'celulosa', label: 'Celulosa (China, est. prensa)', value: 640, unit: 'USD/ton', chgMensual: 3.2, chgAnual: null, polarity: 'up', source: 'Suzano · Bradesco BBI (prensa)', asof: 'dic (est.)', nota: 'Suzano sube US$20/t en China para diciembre; Bradesco BBI estima ~US$640 (FOEX 609). No es la lista oficial.' },
     { id: 'soja', label: 'Soja (CBOT ene-27)', value: 12.95, unit: 'USD/bushel', chgMensual: null, chgAnual: null, polarity: 'up', source: 'CBOT (Brownfield)', asof: '21 dic', nota: '+3,2% desde el 7-dic (12,55) y +17% desde junio (US$11,10); subió casi 5% en tres días.' },
@@ -604,8 +611,8 @@ export const EXTERNO: ExternoData = {
     { id: 'leche', label: 'Leche en polvo entera (GDT)', value: 3743, unit: 'USD/ton', chgMensual: -8.3, chgAnual: null, polarity: 'up', source: 'GlobalDairyTrade', asof: 'GDT 418 · 15-dic', nota: '−3,3% vs el evento anterior; variación vs el evento 416 (17-nov, US$4.081). Próximo: 5-ene.' },
     { id: 'arroz', label: 'Arroz (precio export)', value: 536, unit: 'USD/ton', chgMensual: null, chgAnual: 18.5, polarity: 'up', source: 'Aduanas vía Blasina', asof: 'nov 2026', nota: 'Promedio de noviembre; las fuentes no coinciden del todo (confianza media-baja).' },
   ],
-  // Balanza en base aduanera del BCU (exp. cumplidas s/zonas francas); valores aprox.
-  balanza: { exportaciones: 1140, importaciones: 1180, saldo: -35, periodo: 'sep 2026 · base BCU (aprox.)', source: 'BCU · Comercio Ext. de Bienes · ene-sep −US$1.260 M' },
+  // Cuadro 1 del informe mensual del BCU: exportaciones e importaciones FOB, sin zonas francas.
+  balanza: { exportaciones: 844, importaciones: 1331, saldo: -487, periodo: 'oct 2026 · FOB, sin zonas francas', source: 'BCU · Comercio Exterior de Bienes · 12 meses −US$1.971 M' },
   // Participación en las exportaciones de noviembre 2026 (Uruguay XXI; EE.UU. ~15%, monto s/d).
   destinos: [
     { pais: 'Brasil', valor: 17 },
@@ -625,7 +632,7 @@ export const EXTERNO: ExternoData = {
     source: 'Mintur · Exante',
   },
   ied: { valorUsd: null, pctPib: 0.5, asof: '2025', source: 'BCU vía UCU (Indicadores de Coyuntura)' },
-  cuentaCorriente: { pctPib: -0.8, periodo: '12m a jun 2026', source: 'BCU · Balanza de Pagos (−US$689 M)' },
+  cuentaCorriente: { pctPib: -0.77, periodo: '12m a jun 2026', source: 'BCU · Balanza de Pagos (−US$689 M)' },
   competitividad: {
     tcrBrecha: -9.9,
     tcrNota:
@@ -636,7 +643,7 @@ export const EXTERNO: ExternoData = {
     asof: '2025 · nov 2026',
     source: 'BCU · UCU',
   },
-  deuda: { brutaPct: 73.2, totalUsd: 63861, asof: 'mar 2026', source: 'BCU · MEF/UGD' },
+  deuda: { brutaPct: 72.5, totalUsd: 64489, asof: 'jun 2026', source: 'BCU · informe de finanzas públicas' },
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -647,10 +654,11 @@ export const FISCAL: FiscalData = {
     pctPib: -4.7, periodo: '12m oct 2026 · sin FSS II',
     series: [-4.6, -4.3, -4.3, -4.4, -4.7, -4.7, -4.7],
     periodos: ['abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'],
-    source: 'MEF',
+    source: 'MEF · resultado del sector público',
   },
-  // Estimación del tablero: GC-BPS −4,1% sin FSS + intereses GC-BPS 2,4% del PIB (MEF, 12m oct).
-  resultadoPrimario: { pctPib: -1.7, periodo: 'est. 12m oct · GC-BPS', source: 'MEF (estimación del tablero)' },
+  // GC-BPS sin FSS II (−4,1%) más los intereses que pagó (2,4% del PIB).
+  resultadoPrimario: { pctPib: -1.7, periodo: '12m oct 2026 · GC-BPS sin FSS II', source: 'MEF (resultado más intereses)' },
+  interesesPct: 2.4,
   reglaFiscal: {
     resultadoEstructural: -3.9,
     topeGastoReal: 5.7,
@@ -660,21 +668,45 @@ export const FISCAL: FiscalData = {
       'Evaluación 2025: 2 de 3 pilares cumplidos (estructural −3,9% y endeudamiento neto bajo el tope de US$3.450 M; el gasto real creció 5,7% y superó el tope). Para 2026 la nueva regla (Ley 20.446) fija un resultado estructural de −4,0% del PIB y un ancla de deuda neta de 65% (el MEF proyecta 63,5% en 2029). El Consejo Fiscal Autónomo (jul-2026) advirtió que, si se materializan los riesgos, el estructural podría desviarse ~0,5% del PIB de la meta.',
     source: 'MEF · Consejo Fiscal Autónomo',
   },
-  deuda: { brutaPct: 73.2, netaPct: 54.0, monedaLocalPct: 59, asof: 'mar 2026', source: 'BCU · MEF/UGD' },
-  recaudacion: { varRealInteranual: 4.7, periodo: 'nov 2026', source: 'DGI · bruta $63.796 M (+4,7% real): IVA +9,8% (importaciones +17,9%), IRAE +0,9%, IRPF +0,5%, IMESI −4,8%. Segundo mes en alza; ene-nov +1,9%' },
-  tasaPolitica: { valor: 6.0, nombre: 'Tasa de Política Monetaria (TPM)', asof: 'COPOM 16-nov-2026', source: 'BCU' },
-  reservas: { valorUsd: 18216, asof: 'oct 2026', source: 'BCU (vía Trading Economics)' },
-  baseMonetaria: { valorMM: 113072, asof: 'may 2026', source: 'BCU · Emisión (sin actualizar)' },
-  expectativas: { inflacion12m: 4.6, inflacion24m: 4.57, asof: 'oct–nov 2026', source: 'BCU · encuesta de expectativas (analistas)' },
+  deuda: {
+    brutaPct: 72.5, netaPct: 45.8, monedaLocalPct: 59, asof: 'jun 2026', source: 'BCU · informe de finanzas públicas',
+    // el ancla de 65% (Ley 20.446, decreto 141/2026) se mide sobre esta deuda, no sobre la del SPG
+    netaGcPct: 57.6, netaGcAsof: 'jun 2026',
+  },
+  recaudacion: { varRealInteranual: 4.7, periodo: 'nov 2026', source: 'DGI · recaudación bruta' },
+  tasaPolitica: { valor: 6.25, nombre: 'Tasa de Política Monetaria (TPM)', asof: 'COPOM 23-dic-2026', source: 'BCU' },
+  reservas: { valorUsd: 18527, asof: '23-dic-2026', source: 'BCU · activos de reserva (dato diario)' },
+  baseMonetaria: { valorMM: 178633, asof: '23-dic-2026', source: 'BCU · base monetaria (dato diario)' },
+  expectativas: { inflacion12m: 4.56, inflacion24m: 4.54, asof: 'dic 2026', source: 'BCU · encuesta de expectativas (mediana de analistas)' },
 };
 
 // ─────────────────────────────────────────────────────────────────────
 // MÓDULO D — Feed de noticias (titulares reales nov–dic 2026; orden recencia).
-// mins = minutos antes del corte (22-dic-2026 09:00 UYT).
+// mins = minutos antes del corte (24-dic-2026 09:00 UYT).
 // ─────────────────────────────────────────────────────────────────────
 export const NOTICIAS: Noticia[] = [
   {
-    id: 'n01', t: '−4h', mins: 240, fuente: 'El Observador', tag: 'Sectorial',
+    id: 'n21', t: '−8h', mins: 505, fuente: 'la diaria', tag: 'Económico',
+    titular: 'La inflación pierde su contrapeso y el BCU eleva la tasa de interés',
+    resumen: 'El COPOM subió la tasa de 6% a 6,25%, la segunda suba en tres reuniones y la que esperaba el mercado.',
+    breaking: true,
+    url: 'https://ladiaria.com.uy/economia/articulo/2026/12/la-inflacion-pierde-su-contrapeso-y-el-bcu-eleva-la-tasa-de-interes/',
+    body: 'El Comité de Política Monetaria del BCU elevó el 23 de diciembre la tasa de referencia en 25 puntos básicos, a 6,25%. Los operadores y los analistas anticipaban la suba, la segunda en tres reuniones, tras un ciclo de recortes que la había llevado de 9,25% a 5,75% entre julio de 2025 y marzo de 2026. La inflación está en 5,04%, la más alta desde mayo de 2025, y la tasa sigue unos 0,8 puntos por debajo del nivel neutral.',
+    keywords: ['COPOM', 'TPM', 'BCU', 'Inflación'],
+    relacionados: ['Tasa de política', 'IPC interanual'],
+  },
+  {
+    id: 'n22', t: '−11h', mins: 703, fuente: 'Ámbito', tag: 'Económico',
+    titular: 'Guillermo Tolosa anticipó que la inflación tocará un techo en febrero y comenzará a bajar desde marzo',
+    resumen: 'El presidente del BCU la ve acercarse a 6% en febrero, sin superarlo, y muy cerca de 4,5% a fines de 2027.',
+    breaking: false,
+    url: 'https://www.ambito.com/uruguay/economia/guillermo-tolosa-anticipo-que-la-inflacion-tocara-un-techo-febrero-y-comenzara-bajar-marzo-n6359340',
+    body: 'Tras la reunión del COPOM, el presidente del BCU, Guillermo Tolosa, atribuyó la suba reciente de la inflación a precios puntuales, sobre todo la carne, los pasajes aéreos y las verduras. El aumento del próximo trimestre sería un efecto estadístico: salen de la comparación los registros bajos de comienzos de 2026. La convergencia a 4,5% será más gradual de lo previsto.',
+    keywords: ['BCU', 'Inflación', 'Carne', 'COPOM'],
+    relacionados: ['Tasa de política', 'IPC interanual'],
+  },
+  {
+    id: 'n01', t: '−2d', mins: 3120, fuente: 'El Observador', tag: 'Sectorial',
     titular: 'Energía solar: UTE prevé construir tres nuevos parques de su propiedad con una inversión cercana a los US$ 90 millones',
     resumen: 'Son 126 MW en Durazno, Cerro Largo y Artigas; los tres llamados a licitación ya están en marcha.',
     breaking: false,
@@ -684,7 +716,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Energía'],
   },
   {
-    id: 'n02', t: '−12h', mins: 694, fuente: 'Ámbito', tag: 'Político',
+    id: 'n02', t: '−2d', mins: 3574, fuente: 'Ámbito', tag: 'Político',
     titular: 'Orsi defendió la búsqueda de petróleo en el mar tras el freno judicial: «El país merece más recursos»',
     resumen: 'Una cautelar del 15-dic suspendió la prospección sísmica en la plataforma marítima.',
     breaking: false,
@@ -694,7 +726,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Energía'],
   },
   {
-    id: 'n03', t: '−12h', mins: 729, fuente: 'Blasina y Asociados', tag: 'Sectorial',
+    id: 'n03', t: '−2d', mins: 3609, fuente: 'Blasina y Asociados', tag: 'Sectorial',
     titular: 'Vuelven a subir los precios en el mercado del gordo, con la mirada puesta en las medidas sindicales',
     resumen: 'El novillo pasó de US$5,67 a US$5,68 tras seis semanas de ajuste; la faena superó las 50 mil cabezas.',
     breaking: false,
@@ -704,17 +736,17 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Novillo', 'Agroexportador'],
   },
   {
-    id: 'n04', t: '−15h', mins: 914, fuente: 'Ámbito', tag: 'Social',
+    id: 'n04', t: '−2d', mins: 3794, fuente: 'Ámbito', tag: 'Social',
     titular: 'El mercado laboral dio marcha atrás: subió el desempleo tras tocar su menor nivel en casi 12 años',
     resumen: 'El desempleo pasó de 6,5% a 6,9% en noviembre, con más empleo (60,1%) y más gente buscando trabajo (64,5%).',
-    breaking: true,
+    breaking: false,
     url: 'https://www.ambito.com/uruguay/economia/el-mercado-laboral-dio-marcha-atras-subio-el-desempleo-tocar-su-menor-nivel-casi-12-anos-n6358264',
     body: 'La tasa de desempleo subió a 6,9% en noviembre desde 6,5% en octubre, el menor nivel en casi 12 años. El empleo aumentó 0,3 puntos, a 60,1%, y la actividad 0,5 puntos, a 64,5%: el aumento responde a que más personas salieron a buscar trabajo. Hay unas 131.500 personas desocupadas; la tasa es de 8,3% entre las mujeres, 5,6% entre los hombres y 24,1% entre los jóvenes.',
     keywords: ['Desempleo', 'Empleo', 'INE', 'ECH'],
     relacionados: ['Desempleo'],
   },
   {
-    id: 'n05', t: '−16h', mins: 981, fuente: 'Ámbito', tag: 'Económico',
+    id: 'n05', t: '−2d', mins: 3861, fuente: 'Ámbito', tag: 'Económico',
     titular: 'El dólar cayó por cuarta jornada consecutiva, pero se mantuvo por encima de los $ 41',
     resumen: 'El interbancario cerró en $41,413; en diciembre sube 1,5% y en el año 6,1%.',
     breaking: false,
@@ -724,7 +756,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Tipo de cambio'],
   },
   {
-    id: 'n06', t: '−17h', mins: 1019, fuente: 'El Observador', tag: 'Sectorial',
+    id: 'n06', t: '−2d', mins: 3899, fuente: 'El Observador', tag: 'Sectorial',
     titular: 'La medida de la FOICA rodeando la Navidad: dos paros nacionales de 24 horas en los frigoríficos',
     resumen: 'Serán el 24 y el 26 de diciembre; en enero no se faenará ganado de corral.',
     breaking: false,
@@ -734,7 +766,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Novillo', 'Agroexportador'],
   },
   {
-    id: 'n07', t: '−18h', mins: 1053, fuente: 'El Observador', tag: 'Económico',
+    id: 'n07', t: '−2d', mins: 3933, fuente: 'El Observador', tag: 'Económico',
     titular: 'UTE aprobó proponer una suba promedio de 4,6% en las tarifas desde enero',
     resumen: 'Falta el aval de Economía y la OPP; Antel ya anunció 4,2% y OSE subiría más de 5%.',
     breaking: false,
@@ -744,17 +776,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Energía', 'IPC interanual'],
   },
   {
-    id: 'n08', t: '−20h', mins: 1200, fuente: 'Ámbito', tag: 'Económico',
-    titular: 'El mercado descuenta una suba de tasas en el corto plazo, en la previa del último Copom del año',
-    resumen: 'El BCU decide el 23-dic; la duda es si sube a 6,25% ahora o en el primer trimestre de 2027.',
-    breaking: false,
-    url: 'https://www.ambito.com/uruguay/finanzas/el-mercado-descuenta-una-suba-tasas-el-corto-plazo-la-previa-del-ultimo-copom-del-ano-n6358079',
-    body: 'El Banco Central define el 23 de diciembre la tasa de política monetaria, hoy en 6,00%. El mercado anticipa una suba, aunque hay dudas sobre si será en esta reunión o en el primer trimestre de 2027. Pesan la inflación en 5,04%, el dólar en máximos del año y las subas de la Reserva Federal, el BCE y el Banco de Japón.',
-    keywords: ['BCU', 'TPM', 'COPOM', 'Tasa de interés'],
-    relacionados: ['TPM'],
-  },
-  {
-    id: 'n09', t: '−5d', mins: 7020, fuente: 'MGAP', tag: 'Sectorial',
+    id: 'n09', t: '−6d', mins: 9900, fuente: 'MGAP', tag: 'Sectorial',
     titular: 'El MGAP presentó el 34° Anuario de OPYPA, con el desempeño agropecuario de 2026 y las proyecciones para 2027',
     resumen: 'El PIB agropecuario caería 0,6% en 2026 y crecería 2,1% en 2027; las exportaciones llegarían a ~US$11.000 M.',
     breaking: false,
@@ -764,7 +786,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Agroexportador', 'PIB · actividad'],
   },
   {
-    id: 'n10', t: '−5d', mins: 7080, fuente: 'El Observador', tag: 'Sectorial',
+    id: 'n10', t: '−6d', mins: 9960, fuente: 'El Observador', tag: 'Sectorial',
     titular: 'Última subasta internacional de lácteos con caída en los valores de lo que Uruguay exporta',
     resumen: 'La leche en polvo entera bajó 3,3%, a US$3.743 por tonelada, en el evento 418 del GDT.',
     breaking: false,
@@ -774,7 +796,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Agroexportador'],
   },
   {
-    id: 'n11', t: '−6d', mins: 8350, fuente: 'Montevideo Portal', tag: 'Económico',
+    id: 'n11', t: '−7d', mins: 11230, fuente: 'Montevideo Portal', tag: 'Económico',
     titular: 'La recaudación de DGI creció el 4,7% en noviembre, con el IVA como principal motor',
     resumen: 'Segundo mes en alza; el IVA creció 9,8% real y el de importaciones 17,9%.',
     breaking: false,
@@ -784,7 +806,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Resultado fiscal'],
   },
   {
-    id: 'n12', t: '−6d', mins: 8880, fuente: 'El Observador', tag: 'Económico',
+    id: 'n12', t: '−8d', mins: 11760, fuente: 'El Observador', tag: 'Económico',
     titular: 'Con una inversión inicial de hasta US$ 2.400 millones, HIF apuesta a exportar combustibles sintéticos a partir de 2031',
     resumen: 'El Gobierno y HIF firmaron el acuerdo marco: la planta va a un predio de ANCAP y empieza por 250 MW eólicos.',
     breaking: false,
@@ -794,7 +816,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Energía'],
   },
   {
-    id: 'n13', t: '−7d', mins: 9541, fuente: 'Búsqueda', tag: 'Económico',
+    id: 'n13', t: '−8d', mins: 12421, fuente: 'Búsqueda', tag: 'Económico',
     titular: 'La economía repuntó en el tercer trimestre: el PIB creció 1,5% frente a igual período del año anterior',
     resumen: 'Subió 1,1% frente al trimestre previo; empujaron la energía, la construcción y la refinería, y cayó el comercio.',
     breaking: false,
@@ -804,7 +826,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['PIB · actividad'],
   },
   {
-    id: 'n14', t: '−7d', mins: 9555, fuente: 'Ámbito', tag: 'Económico',
+    id: 'n14', t: '−8d', mins: 12435, fuente: 'Ámbito', tag: 'Económico',
     titular: 'La industria aceleró su crecimiento al 7,4% en octubre, pero sigue perdiendo empleo',
     resumen: 'Sin la refinería creció 5,2%; el personal ocupado cayó 0,9%.',
     breaking: false,
@@ -814,7 +836,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['PIB · actividad'],
   },
   {
-    id: 'n15', t: '−15d', mins: 21600, fuente: 'Prensa Mercosur', tag: 'Político',
+    id: 'n15', t: '−17d', mins: 24480, fuente: 'Prensa Mercosur', tag: 'Político',
     titular: 'Se celebró la LXIX Cumbre de Presidentes del MERCOSUR en Montevideo',
     resumen: 'Uruguay traspasó la presidencia pro tempore a Argentina; el reparto de las cuotas del acuerdo con la UE sigue pendiente.',
     breaking: false,
@@ -824,7 +846,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Externo & comercio'],
   },
   {
-    id: 'n16', t: '−19d', mins: 27360, fuente: 'El Observador', tag: 'Económico',
+    id: 'n16', t: '−21d', mins: 30240, fuente: 'El Observador', tag: 'Económico',
     titular: 'La inflación en Uruguay volvió a acelerarse y llegó a 5,04% interanual en noviembre',
     resumen: 'El IPC subió 0,30% en el mes y 5,04% en 12 meses, el máximo en unos 17 meses; la subyacente quedó en 4,66%.',
     breaking: false,
@@ -834,7 +856,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['IPC interanual', 'IPC mensual'],
   },
   {
-    id: 'n17', t: '−21d', mins: 30300, fuente: 'la diaria', tag: 'Económico',
+    id: 'n17', t: '−23d', mins: 33180, fuente: 'la diaria', tag: 'Económico',
     titular: 'Las exportaciones de noviembre alcanzaron los 1.100 millones de dólares y aumentaron 3% interanual',
     resumen: 'Según Uruguay XXI, ene-nov suma US$12.524 M (+1%); la carne lideró el mes y Brasil fue el primer destino.',
     breaking: false,
@@ -844,7 +866,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Exportaciones', 'Agroexportador'],
   },
   {
-    id: 'n18', t: '−21d', mins: 30360, fuente: 'Debate', tag: 'Sectorial',
+    id: 'n18', t: '−23d', mins: 33240, fuente: 'Debate', tag: 'Sectorial',
     titular: 'La nafta Súper baja a $87,01 en diciembre y el Gobierno evita una suba del gasoil',
     resumen: 'La nafta baja 3,8% y el gasoil queda congelado, aunque la paridad de importación subió 22%.',
     breaking: false,
@@ -854,7 +876,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Energía', 'IPC mensual'],
   },
   {
-    id: 'n19', t: '−33d', mins: 47520, fuente: 'Somos Uruguay', tag: 'Económico',
+    id: 'n19', t: '−35d', mins: 50400, fuente: 'Somos Uruguay', tag: 'Económico',
     titular: 'Uruguay emitió un bono global por 1.250 millones de euros',
     resumen: 'Primera emisión en euros desde 2005: vencimiento 2034, cupón 4,75% y rendimiento 4,754%.',
     breaking: false,
@@ -864,7 +886,7 @@ export const NOTICIAS: Noticia[] = [
     relacionados: ['Mercados', 'Deuda bruta'],
   },
   {
-    id: 'n20', t: '−41d', mins: 59040, fuente: 'Investing.com', tag: 'Económico',
+    id: 'n20', t: '−43d', mins: 61920, fuente: 'Investing.com', tag: 'Económico',
     titular: 'S&P reafirma la calificación BBB+ de Uruguay con perspectiva estable',
     resumen: 'S&P ratificó la nota soberana en moneda extranjera y local; espera un déficit del gobierno general de ~3,7% del PIB en 2026.',
     breaking: false,
@@ -876,38 +898,37 @@ export const NOTICIAS: Noticia[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────────────
-// MÓDULO E — Agenda (hitos reales, ventana 22-dic-2026 → 27-ene-2027).
-// d = días desde el corte (22-dic). «estim.» = fecha estimada por calendario
+// MÓDULO E — Agenda (hitos reales, ventana 24-dic-2026 → 11-feb-2027).
+// d = días desde el corte (24-dic). «estim.» = fecha estimada por calendario
 // habitual de la fuente.
 // ─────────────────────────────────────────────────────────────────────
 export const EVENTOS: Evento[] = [
-  { d: 1, tag: 'BCU', title: 'COPOM · decisión de la tasa de política', tone: 'accent' },
-  { d: 1, tag: 'EE.UU.', title: 'PCE de noviembre y PIB 3T', tone: 'neutral' },
-  { d: 2, tag: 'Agro', title: 'Paros de la FOICA en frigoríficos (24 y 26-dic)', tone: 'neg' },
-  { d: 7, tag: 'MEF', title: 'Resultado fiscal a noviembre (estim.)', tone: 'accent' },
-  { d: 8, tag: 'INE', title: 'Salario real · noviembre', tone: 'info' },
-  { d: 8, tag: 'BCU', title: 'Cuentas internacionales · 3T 2026', tone: 'info' },
-  { d: 8, tag: 'MIEM', title: 'Precios de combustibles de enero (estim.)', tone: 'neutral' },
-  { d: 10, tag: 'Tarifas', title: 'Rigen las nuevas tarifas de UTE, Antel y OSE', tone: 'neutral' },
-  { d: 13, tag: 'Uruguay XXI', title: 'Exportaciones de diciembre y cierre 2026 (estim.)', tone: 'info' },
-  { d: 14, tag: 'INE', title: 'IPC diciembre · cierre 2026 (estim.)', tone: 'accent' },
-  { d: 14, tag: 'GDT', title: 'Remate de lácteos · evento 419', tone: 'info' },
-  { d: 36, tag: 'Fed', title: 'Decisión del FOMC (EE.UU.)', tone: 'neutral' },
-  { d: 36, tag: 'Brasil', title: 'Copom · decisión de la Selic (13,75%)', tone: 'neutral' },
+  { d: 2, tag: 'Agro', title: 'Segundo paro de la FOICA en frigoríficos', tone: 'neg' },
+  { d: 5, tag: 'MEF', title: 'Resultado fiscal a noviembre (estim.)', tone: 'accent' },
+  { d: 6, tag: 'INE', title: 'Salario real · noviembre', tone: 'info' },
+  { d: 6, tag: 'BCU', title: 'Cuentas internacionales · 3T 2026', tone: 'info' },
+  { d: 6, tag: 'MIEM', title: 'Precios de combustibles de enero (estim.)', tone: 'neutral' },
+  { d: 8, tag: 'Tarifas', title: 'Rigen las nuevas tarifas de UTE, Antel y OSE', tone: 'neutral' },
+  { d: 11, tag: 'Uruguay XXI', title: 'Exportaciones de diciembre y cierre 2026 (estim.)', tone: 'info' },
+  { d: 12, tag: 'INE', title: 'IPC diciembre · cierre 2026 (estim.)', tone: 'accent' },
+  { d: 12, tag: 'GDT', title: 'Remate de lácteos · evento 419', tone: 'info' },
+  { d: 34, tag: 'Fed', title: 'Decisión del FOMC (EE.UU.)', tone: 'neutral' },
+  { d: 34, tag: 'Brasil', title: 'Copom · decisión de la Selic (13,75%)', tone: 'neutral' },
+  { d: 49, tag: 'BCU', title: 'COPOM · decisión de la tasa de política', tone: 'accent' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────
-// MÓDULO F — Fuentes (última publicación relevante al 22-dic-2026)
+// MÓDULO F — Fuentes (`last` = fecha del dato más nuevo, igual que en la ingesta)
 // ─────────────────────────────────────────────────────────────────────
 export const FUENTES: Fuente[] = [
-  { id: 'ine', name: 'INE · IPC/empleo/pobreza', latency: 180, status: 'ok', last: '21 dic' },
-  { id: 'bcu', name: 'BCU · TPM/PIB/TC/reservas', latency: 150, status: 'live', last: '21 dic' },
-  { id: 'mef', name: 'MEF · fiscal/deuda', latency: 320, status: 'ok', last: '15 dic' },
-  { id: 'inac', name: 'INAC · carne/faena', latency: 90, status: 'live', last: '21 dic' },
-  { id: 'uruguayxxi', name: 'Uruguay XXI · comercio', latency: 240, status: 'ok', last: '1 dic' },
-  { id: 'dgi', name: 'DGI · recaudación', latency: 300, status: 'ok', last: '16 dic' },
-  { id: 'adme', name: 'ADME/UTE · energía', latency: 60, status: 'ok', last: '4 dic' },
-  { id: 'jpm', name: 'JP Morgan · EMBI', latency: 380, status: 'ok', last: '5 dic' },
+  { id: 'ine', name: 'INE · IPC/empleo/pobreza', latency: 180, status: 'ok', last: '30 nov' },
+  { id: 'bcu', name: 'BCU · TPM/PIB/TC/reservas', latency: 150, status: 'live', last: '24 dic' },
+  { id: 'mef', name: 'MEF · fiscal/deuda', latency: 320, status: 'ok', last: '31 oct' },
+  { id: 'inac', name: 'INAC · carne/faena', latency: 90, status: 'live', last: '19 dic' },
+  { id: 'uruguayxxi', name: 'Uruguay XXI · comercio', latency: 240, status: 'ok', last: '30 nov' },
+  { id: 'dgi', name: 'DGI · recaudación', latency: 300, status: 'ok', last: '30 nov' },
+  { id: 'adme', name: 'ADME/UTE · energía', latency: 60, status: 'ok', last: '30 nov' },
+  { id: 'jpm', name: 'JP Morgan · EMBI', latency: 380, status: 'ok', last: '30 nov' },
   { id: 'rating', name: 'Calificadoras', latency: 410, status: 'ok', last: '13 nov' },
   { id: 'imf', name: 'FMI · WEO (región)', latency: null, status: 'cold', last: 'vía ingesta' },
 ];
@@ -922,19 +943,19 @@ export const ANALISIS: AnalisisData = {
   tesis: {
     titulo: 'La actividad repunta, pero la inflación y el déficit no ceden',
     bajada:
-      'El PIB creció 1,5% en el tercer trimestre y dejó atrás la caída del segundo, aunque el consumo y el comercio van detrás. La inflación sigue en 5,04%, el déficit en 4,7% del PIB y el BCU decide el 23-dic si vuelve a subir la tasa, con el dólar cediendo desde su máximo.',
+      'El PIB creció 1,5% en el tercer trimestre y dejó atrás la caída del segundo, aunque el consumo y el comercio van detrás. Con la inflación en 5,04%, el BCU subió la tasa a 6,25% el 23-dic y espera que los precios sigan acelerándose hasta febrero. El déficit no baja de 4,7% del PIB.',
     puntos: [
       'El PIB creció 1,5% i/a en el 3T: energía, construcción y refinería.',
-      'El BCU decide el 23-dic; los operadores esperan una suba a 6,25%.',
-      'El dólar cede a $41,41 tras el máximo del año ($41,81 el 15-dic).',
+      'El BCU subió la tasa a 6,25%: segunda suba en tres reuniones.',
+      'El dólar cede a $41,30 tras el máximo del año ($41,81 el 15-dic).',
       'Desempleo en 6,9%: sube porque más gente busca trabajo.',
       'La DGI encadena dos meses en alza, pero el déficit sigue en 4,7%.',
       'Agro: trigo récord y más soja anticipan un 2027 con más volumen.',
     ],
   },
   semaforo: [
-    { id: 'precios', dimension: 'Precios', estado: 'neutral', score: 3, tendencia: 'empeora', ancla: 'IPC 5,04% i/a (nov)', lectura: 'Dentro del rango 3–6%, pero cuatro meses sobre el centro (máximo en 17 meses). Los analistas ven 5,1% a fin de año y Cinve 5,3%, con regreso al 4,5% recién en septiembre de 2027. Enero suma tarifas públicas.' },
-    { id: 'monetaria', dimension: 'Credibilidad monetaria', estado: 'pos', score: 4, tendencia: 'estable', ancla: 'TPM 6,00% · exp. 24m 4,57%', lectura: 'Expectativas de analistas y mercado cerca de 4,5% pese al IPC en 5%. El 23-dic el BCU decide con los operadores esperando 6,25%; las expectativas de empresas (~5%) son la señal a vigilar.' },
+    { id: 'precios', dimension: 'Precios', estado: 'neutral', score: 3, tendencia: 'empeora', ancla: 'IPC 5,04% i/a (nov)', lectura: 'Dentro del rango 3–6%, pero cuatro meses sobre el centro (máximo en 17 meses). Los analistas ven 5,1% a fin de año y Cinve 5,3%. El BCU espera un techo cerca de 6% en febrero y el regreso a 4,5% hacia fines de 2027. Enero suma tarifas públicas.' },
+    { id: 'monetaria', dimension: 'Credibilidad monetaria', estado: 'pos', score: 4, tendencia: 'estable', ancla: 'TPM 6,25% · exp. 24m 4,54%', lectura: 'El BCU volvió a subir la tasa y las expectativas a dos años de analistas (4,5%) y operadores (4,6%) siguen cerca de la meta pese al IPC en 5%. Las de las empresas (5%) son la señal a vigilar.' },
     { id: 'actividad', dimension: 'Actividad', estado: 'neutral', score: 3, tendencia: 'mejora', ancla: 'PIB 3T +1,5% i/a · +1,1% t/t', lectura: 'Revirtió la caída del 2T, pero con factores puntuales: refinería, energía e inversión en obras. El consumo (+0,8%) y el comercio (−0,9%) siguen flojos. Cerrar 2026 en 1,3% exige ~3% i/a en el 4T.' },
     { id: 'empleo', dimension: 'Empleo e ingresos', estado: 'pos', score: 4, tendencia: 'estable', ancla: 'Desempleo 6,9% (nov) · empleo 60,1%', lectura: 'El desempleo sube desde el mínimo de octubre, pero con más empleo (+0,3 pp) y más gente buscando trabajo. Sigue por debajo de un año atrás; el salario real se desacelera (+1,0% i/a).' },
     { id: 'fiscal', dimension: 'Fiscal', estado: 'neg', score: 2, tendencia: 'estable', ancla: 'SPG −4,7% PIB (12m oct) · DGI +4,7% real', lectura: 'El déficit sigue en 4,7% del PIB: el gasto primario está quieto, pero los intereses suben (2,4% del PIB). La recaudación creció por segundo mes, apoyada en el IVA de importaciones.' },
@@ -955,8 +976,8 @@ export const ANALISIS: AnalisisData = {
   ],
   escenarios: [
     {
-      id: 'base', nombre: 'Recuperación gradual', probabilidad: 60, pib2027: 1.9, ipc2027: 4.4,
-      narrativa: 'Cosecha normal y consumo sostienen la recuperación; la inflación vuelve a la meta a mediados de 2027.',
+      id: 'base', nombre: 'Recuperación gradual', probabilidad: 60, pib2027: 1.9, ipc2027: 4.5,
+      narrativa: 'Cosecha normal y consumo sostienen la recuperación; la inflación toca techo en febrero y vuelve a la meta hacia fines de 2027.',
       gatillos: ['PIB 4T-26 (marzo) por encima de 2% i/a', 'IPC i/a vuelve bajo 5% hacia mayo', 'La recaudación sostiene dos meses en alza'],
     },
     {
@@ -966,8 +987,8 @@ export const ANALISIS: AnalisisData = {
     },
     {
       id: 'riesgo', nombre: 'Estanflación leve', probabilidad: 20, pib2027: 0.8, ipc2027: 5.4,
-      narrativa: 'Petróleo y dólar fuertes dejan la inflación en 5–5,5%, el BCU sube más y el déficit no baja.',
-      gatillos: ['IPC i/a supera 5,5%', 'Dólar sobre $42 con traslado a precios', 'Déficit SPG > 5% del PIB', 'Brent sobre US$100'],
+      narrativa: 'Petróleo y dólar fuertes dejan la inflación en 5–5,5% a fin de 2027, el BCU sube por encima de la tasa neutral y el déficit no baja.',
+      gatillos: ['IPC i/a supera 6% o no baja desde marzo', 'Dólar sobre $42 con traslado a precios', 'Déficit SPG > 5% del PIB', 'Brent sobre US$100'],
     },
   ],
   riesgos: [
@@ -977,7 +998,7 @@ export const ANALISIS: AnalisisData = {
     { titulo: 'Conflicto en la industria frigorífica', detalle: 'La FOICA para el 24 y el 26-dic y no faenará ganado de corral en enero: puede frenar la faena justo cuando se recuperaba (50.313 cabezas en la semana) y la carne es el primer producto de exportación.', tipo: 'riesgo', impacto: 'medio', horizonte: '1T-27' },
     { titulo: 'Repliegue de China', detalle: 'China no compró soja en octubre ni en noviembre y sus compras cayeron 30% en el mes; Brasil volvió a ser el primer destino. Menor demanda china presiona precios y obliga a redirigir volúmenes.', tipo: 'riesgo', impacto: 'medio', horizonte: '2027' },
     { titulo: 'Volatilidad regional', detalle: 'Argentina entró en recesión técnica (3T −1,6%) y su actividad se estancó en octubre: riesgo para el turismo y el comercio de frontera en plena temporada (Salto sigue ~25% más cara que Concordia).', tipo: 'riesgo', impacto: 'medio', horizonte: 'temporada 26-27' },
-    { titulo: 'Atraso cambiario persistente', detalle: 'El dólar subió a $41,41 (+6,1% en 2026) y alivia algo, pero con inflación de 5% la desalineación del TCR (−9,9% a 2025) sigue pesando sobre exportadores no-commodity.', tipo: 'riesgo', impacto: 'bajo', horizonte: 'estructural' },
+    { titulo: 'Atraso cambiario persistente', detalle: 'El dólar subió a $41,30 (+5,8% en 2026) y alivia algo, pero con inflación de 5% la desalineación del TCR (−9,9% a 2025) sigue pesando sobre exportadores no-commodity.', tipo: 'riesgo', impacto: 'bajo', horizonte: 'estructural' },
     { titulo: 'Recuperación de la cosecha', detalle: 'Trigo con rinde récord (más de 5.040 kg/ha), colza +56% y la mayor área de soja en 12 años (~1,3 M ha): OPYPA proyecta un PIB agropecuario de +2,1% en 2027 y ~US$1.000 M más de exportaciones agroindustriales.', tipo: 'oportunidad', impacto: 'alto', horizonte: '2027' },
     { titulo: 'Acuerdo Mercosur-UE', detalle: 'Rige en forma provisional desde el 1-may-2026: en el primer Consejo (3-dic) las exportaciones de Uruguay a la UE crecían 12%. España ya es el segundo destino bajo el acuerdo (13,3%). La cumbre del 4-dic no logró repartir las cuotas (carne, arroz, lácteos) dentro del Mercosur.', tipo: 'oportunidad', impacto: 'alto', horizonte: '2027' },
     { titulo: 'Ola de inversión verde y digital', detalle: 'La inversión ya creció 14% en el 3T. HIF firmó el 15-dic su acuerdo marco (US$2.000–2.400 M iniciales, desde 250 MW eólicos), Solaria proyecta 500 MW de centros de datos y UTE licita 126 MW solares.', tipo: 'oportunidad', impacto: 'medio', horizonte: '2027-29' },
@@ -988,24 +1009,24 @@ export const ANALISIS: AnalisisData = {
     mercados: 'El crédito es el ancla: ratings ratificados, calendario de deuda de 2026 completo y un spread de 86 pb, el menor de la región.',
     actividad: 'El PIB creció 1,5% en el 3T por energía, construcción y refinería; con el consumo flojo, cerrar 2026 en 1,3% exige ~3% i/a en el 4T.',
     energia: 'Matriz 99% renovable; HIF firmó su acuerdo de inversión, UTE licita tres parques solares y las tarifas subirían 4,6% en enero.',
-    externo: 'Sin restricción externa; la carne lidera las exportaciones, Brasil es el primer destino y el dólar cede a $41,41 desde su máximo.',
-    fiscal: 'El déficit sigue en 4,7% con intereses en alza; la DGI crece por segundo mes y el BCU decide la tasa el 23-dic.',
+    externo: 'Sin restricción externa; la carne lidera las exportaciones, Brasil es el primer destino y el dólar cede a $41,30 desde su máximo.',
+    fiscal: 'El déficit sigue en 4,7% con intereses en alza; la DGI crece por segundo mes y la deuda que mide el ancla (57,6% del PIB) sigue bajo el límite de 65%.',
   },
   kpiLecturas: {
-    ipc_interanual: 'Ya supera el 4,9% que el IPOM proyectaba para el cierre de 2026; los analistas esperan 5,10% y Cinve 5,3%. Lo clave es que no contamine las expectativas.',
+    ipc_interanual: 'Ya supera el 4,9% que el IPOM proyectaba para el cierre de 2026; los analistas esperan 5,10% y Cinve 5,3%. El BCU ve un techo cerca de 6% en febrero; lo clave es que no contamine las expectativas.',
     pib: 'Rebote tras la sequía, apoyado en refinería, energía y obras; el consumo casi no crece. Para cerrar 2026 en 1,3% el 4T debería crecer ~3% i/a.',
-    tpm: 'Tasa real ex-ante ~1,4 pp: postura moderadamente contractiva. El 23-dic hay decisión; los operadores esperan 6,25%.',
+    tpm: 'Tasa real ex-ante de 1,7 puntos: todavía expansiva, unos 0,8 por debajo de la neutral. El BCU dice que sigue retirando estímulo; la próxima decisión es el 11 de febrero.',
     ipc_mensual: 'Bajó a 0,30% tras dos meses sobre 0,5%; la nafta ayuda en diciembre, pero enero trae tarifas públicas y un gasoil congelado por ajustar.',
-    expectativas_inflacion: 'El ancla aguanta: 24m en 4,57% pese al IPC en 5,04%. Las expectativas de empresas (~5%) son el eslabón débil.',
-    tipo_cambio: 'Tocó $41,81 el 15-dic, máximo del año, y cedió cuatro ruedas hasta $41,41. Los analistas lo ven en $41,15 a fin de año y $42 en 2027.',
-    reservas: 'Cobertura holgada; la variación mensual responde a movimientos del Tesoro y encajes más que a presión cambiaria.',
+    expectativas_inflacion: 'El ancla aguanta: 24 meses en 4,54% pese al IPC en 5,04%. Las expectativas de las empresas (5%) son el eslabón débil.',
+    tipo_cambio: 'Tocó $41,81 el 15-dic, máximo del año, y desde entonces cedió hasta $41,30. Los analistas lo ven en $41,15 a fin de año y $42 en 2027.',
+    reservas: 'Bajan US$533 M en diciembre tras el salto de noviembre (US$19.060 M) y están 12% por debajo del récord de hace un año. Con el peso en flotación, no hay un tipo de cambio que defender.',
     desempleo: 'Sube desde el mínimo de octubre porque más gente busca trabajo: el empleo también creció, a 60,1%. La tendencia trimestral sigue en baja (6,8%).',
     salario_real: 'Se desacelera a +1,0%: salarios nominales ~6% contra una inflación de 5%. Riesgo para el consumo de 2027.',
     pobreza: 'Mínimo histórico apoyado en el empleo y las transferencias; la Rendición focaliza recursos en primera infancia.',
     novillo: 'Encontró piso en US$5,68 tras seis semanas de baja: sigue siendo un precio de escasez (faena −13%). El riesgo inmediato es el conflicto en los frigoríficos.',
     exportaciones: 'Valor apenas positivo (+1% ene-nov): el precio de la carne hace el trabajo y Brasil vuelve a liderar los destinos.',
     resultado_fiscal: 'Atascado en 4,7%: el gasto primario está quieto pero los intereses suben. La DGI ayuda por segundo mes; la meta estructural de −4,0% está en riesgo.',
-    deuda: 'Nivel alto pero de mejor calidad: más en pesos y a mayor plazo. El ancla de deuda neta (65%) es el límite a vigilar.',
+    deuda: 'Nivel alto pero de mejor calidad: más en pesos y a mayor plazo. El ancla (65%) se mide sobre la deuda neta de Gobierno Central y BPS: 57,6% a junio, a 7,4 puntos del límite.',
     embi: 'Subió 28 pb desde junio con el riesgo regional (86 pb en noviembre), pero sigue siendo el menor spread de la región.',
   },
 };

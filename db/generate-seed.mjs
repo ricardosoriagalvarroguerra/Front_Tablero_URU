@@ -197,7 +197,7 @@ const IND_META = {
   ubi_hist: { cat: 'mercados', per: 'anual', fuente: 'rafap', dec: 0, unidad: 'pb' },
   cuenta_corriente: { cat: 'externo', per: 'anual', fuente: 'bcu', dec: 1, unidad: '% PIB' },
   resultado_fiscal: { cat: 'fiscal', per: 'mensual', fuente: 'mef', dec: 1, unidad: '% PIB' },
-  deuda: { cat: 'fiscal', per: 'anual', fuente: 'mef', dec: 1, unidad: '% PIB' },
+  deuda: { cat: 'fiscal', per: 'anual', fuente: 'bcu', dec: 1, unidad: '% PIB' },
   reservas: { cat: 'monetario', per: 'mensual', fuente: 'bcu', dec: 0, unidad: 'M USD' },
 };
 w('INSERT INTO indicadores (codigo, nombre, unidad, categoria, sentido, decimales, definicion, asof, periodicidad, fuente_id, extra_label, extra_valor, extra_tono, historico_nota) VALUES');
@@ -383,12 +383,14 @@ pm('fiscal', 'result_global_pct', F.resultadoGlobal.pctPib, null, '% PIB', F.res
 pm('fiscal', 'result_global_periodo', null, F.resultadoGlobal.periodo);
 pm('fiscal', 'result_primario_pct', F.resultadoPrimario.pctPib, null, '% PIB', F.resultadoPrimario.periodo, F.resultadoPrimario.source);
 pm('fiscal', 'result_primario_periodo', null, F.resultadoPrimario.periodo);
+pm('fiscal', 'intereses_pct', F.interesesPct, null, '% PIB', F.resultadoPrimario.periodo, F.resultadoGlobal.source);
 pm('fiscal', 'regla_estructural', F.reglaFiscal.resultadoEstructural, null, '% PIB', null, F.reglaFiscal.source);
 pm('fiscal', 'regla_gasto', F.reglaFiscal.topeGastoReal, null, '%', null, F.reglaFiscal.source);
 pm('fiscal', 'regla_deuda_tope', F.reglaFiscal.deudaNetaTope, null, 'USD M', null, F.reglaFiscal.source);
 pm('fiscal', 'regla_cumple', F.reglaFiscal.cumple == null ? null : (F.reglaFiscal.cumple ? 1 : 0), null, null, null, F.reglaFiscal.source, F.reglaFiscal.nota);
 pm('fiscal', 'deuda_bruta_pct', F.deuda.brutaPct, null, '% PIB', F.deuda.asof, F.deuda.source);
 pm('fiscal', 'deuda_neta_pct', F.deuda.netaPct, null, '% PIB', F.deuda.asof, F.deuda.source);
+pm('fiscal', 'deuda_neta_gc_pct', F.deuda.netaGcPct, null, '% PIB', F.deuda.netaGcAsof, 'MEF');
 pm('fiscal', 'deuda_moneda_local_pct', F.deuda.monedaLocalPct, null, '%', F.deuda.asof, F.deuda.source);
 pm('fiscal', 'recaudacion_var_real', F.recaudacion.varRealInteranual, null, '% real i/a', F.recaudacion.periodo, F.recaudacion.source);
 pm('fiscal', 'recaudacion_periodo', null, F.recaudacion.periodo);

@@ -9,7 +9,7 @@ export function Actividad({ d, C, K, openKpi, openChart }: TabProps) {
   const cruce = pib != null && des != null && pib < 0 === des.delta < 0;
   return (
     <TabGrid areas={['l l l', 'k k k', 'h p s', 'u w m']} cols="1fr 1fr 1fr" rows="auto auto minmax(0, 1fr) minmax(0, 1fr)">
-      <Lead area="l" title={pib != null && des ? `El PIB ${pib < 0 ? 'cae' : 'crece'} ${n(Math.abs(pib), 1)}% interanual${cruce ? ', pero' : ' y'} el desempleo ${des.delta < 0 ? 'baja' : 'sube'} a ${n(des.value, 1)}%` : 'Actividad y empleo'}>
+      <Lead area="l" fecha={d.analisis.asof} title={pib != null && des ? `El PIB ${pib < 0 ? 'cae' : 'crece'} ${n(Math.abs(pib), 1)}% interanual${cruce ? ', pero' : ' y'} el desempleo ${des.delta < 0 ? 'baja' : 'sube'} a ${n(des.value, 1)}%` : 'Actividad y empleo'}>
         {d.analisis.lecturas.actividad}
       </Lead>
       <Area area="k">

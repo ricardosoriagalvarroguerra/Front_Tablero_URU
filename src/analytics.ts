@@ -7,6 +7,11 @@ import type { Kpi, FiscalData, Estado } from './types';
 
 /** Meta de inflación del BCU: rango 3%–6%, centro 4,5% (horizonte 24 meses). */
 export const META = { piso: 3, centro: 4.5, techo: 6 } as const;
+/**
+ * Tasa real neutral (la que ni estimula ni frena), en % anual. Con la TPM en 6,25% y la inflación
+ * esperada a 12 meses en 4,56%, el BCU quedó ~0,8 puntos por debajo de la neutral (la diaria, 24-dic-2026).
+ */
+export const NEUTRAL_REAL = 2.5;
 /** Crecimiento potencial de referencia: Comité de Expertos del MEF (2026). */
 export const POTENCIAL = 1.9;
 
@@ -35,8 +40,7 @@ export function derivados(kpis: Kpi[], fiscal: FiscalData): Derivado[] {
   const e24 = fiscal.expectativas.inflacion24m ?? val(kpis, 'expectativas_inflacion');
   const des = val(kpis, 'desempleo');
   const pib = val(kpis, 'pib');
-  const rg = fiscal.resultadoGlobal.pctPib;
-  const rp = fiscal.resultadoPrimario.pctPib;
+  const it = fiscal.interesesPct;
 
   const out: Derivado[] = [];
 
@@ -49,15 +53,15 @@ export function derivados(kpis: Kpi[], fiscal: FiscalData): Derivado[] {
       value: r,
       unit: 'pp',
       formula: `TPM ${c(tpm, 2)}% − expectativa 12m ${c(e12, 2)}%`,
-      estado: r >= 1.5 ? 'pos' : r >= 0 ? 'neutral' : 'neg',
+      estado: r >= NEUTRAL_REAL - 0.5 ? 'pos' : r >= 0 ? 'neutral' : 'neg',
       lectura:
-        r >= 2
-          ? 'Postura contractiva: la tasa supera holgadamente la inflación esperada; frena crédito y consumo.'
-          : r >= 1
-            ? 'Postura moderadamente contractiva, consistente con llevar la inflación al centro de la meta.'
+        r > NEUTRAL_REAL + 0.5
+          ? `Postura contractiva: la tasa real supera la neutral (~${c(NEUTRAL_REAL)}%); frena crédito y consumo.`
+          : r >= NEUTRAL_REAL - 0.5
+            ? `Postura cercana a la neutral (~${c(NEUTRAL_REAL)}%).`
             : r >= 0
-              ? 'Postura cercana a neutral: poco margen si la inflación sigue subiendo.'
-              : 'Tasa real negativa: la política monetaria es expansiva frente a la inflación esperada.',
+              ? `Postura todavía expansiva: la tasa real está ${c(NEUTRAL_REAL - r)} puntos por debajo de la neutral (~${c(NEUTRAL_REAL)}%).`
+              : 'Tasa real negativa: la política monetaria es claramente expansiva frente a la inflación esperada.',
     });
   }
 
@@ -90,7 +94,7 @@ export function derivados(kpis: Kpi[], fiscal: FiscalData): Derivado[] {
       label: 'Anclaje de expectativas 24m',
       value: a,
       unit: 'pp',
-      formula: `Expectativa 24m ${c(e24, 2)}% − centro ${c(META.centro)}%`,
+      formula: `Exp. 24m ${c(e24, 2)}% − centro ${c(META.centro)}%`,
       estado: Math.abs(a) <= 0.3 ? 'pos' : Math.abs(a) <= 0.8 ? 'neutral' : 'neg',
       lectura:
         Math.abs(a) <= 0.3
@@ -120,17 +124,16 @@ export function derivados(kpis: Kpi[], fiscal: FiscalData): Derivado[] {
     });
   }
 
-  // 5. Esfuerzo fiscal: intereses implícitos = primario − global.
-  if (rg != null && rp != null) {
-    const it = rp - rg;
+  // 5. Esfuerzo fiscal: lo que cuesta la deuda.
+  if (it != null) {
     out.push({
       id: 'intereses',
-      label: 'Carga de intereses implícita',
+      label: 'Carga de intereses',
       value: it,
       unit: '% PIB',
-      formula: `Primario ${sg(rp)}% − global ${sg(rg)}%`,
+      formula: 'Gob. Central y BPS, 12m',
       estado: it <= 2.5 ? 'neutral' : 'neg',
-      lectura: `La deuda cuesta ~${c(it)} pp del PIB por año en intereses: aun con primario equilibrado persistiría un déficit global.`,
+      lectura: `La deuda le cuesta al Gobierno Central y BPS ${c(it)}% del PIB por año en intereses: aun con primario equilibrado habría déficit.`,
     });
   }
 

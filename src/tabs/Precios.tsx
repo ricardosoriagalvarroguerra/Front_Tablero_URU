@@ -10,7 +10,7 @@ export function Precios({ d, C, K, openKpi, openChart }: TabProps) {
   const dentro = ipc != null && ipc >= META.piso && ipc <= META.techo;
   return (
     <TabGrid areas={['l l l', 'k k k', 'a b s', 'd e s']} cols="1.15fr 1.15fr 1fr" rows="auto auto minmax(0, 1fr) minmax(0, 1fr)">
-      <Lead area="l" title={ipc != null ? `Inflación de ${n(ipc, 2)}%: ${dentro ? 'dentro del rango meta' : 'fuera del rango meta'}, ${n(Math.abs(ipc - META.centro), 2)} puntos ${ipc >= META.centro ? 'sobre' : 'bajo'} el centro` : 'Precios y política monetaria'}>
+      <Lead area="l" fecha={d.analisis.asof} title={ipc != null ? `Inflación de ${n(ipc, 2)}%: ${dentro ? 'dentro del rango meta' : 'fuera del rango meta'}, ${n(Math.abs(ipc - META.centro), 2)} puntos ${ipc >= META.centro ? 'sobre' : 'bajo'} el centro` : 'Precios y política monetaria'}>
         {d.analisis.kpiLecturas.tpm ?? tr?.lectura}
       </Lead>
       <Area area="k">
